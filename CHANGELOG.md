@@ -1,0 +1,18 @@
+# Changelog
+
+## Unreleased
+
+The first version.
+
+- `cargo gc <command>` runs any Cargo command with its output, colors, progress bar and exit
+  code unchanged, then collects its build directory generationally: what no build in the
+  last `--keep` generations (default 8) used is removed. `--max-size` also removes the
+  oldest generations while a profile directory is over a size. `--unused` removes what no
+  command run through cargo gc has used, to reclaim space in a build directory that grew
+  before it. `cargo gc` alone collects without building.
+- Removal only ever costs a rebuild: only recognized units and incremental caches go, only
+  while cargo-gc holds Cargo's locks on the profile directory, one rename per unit,
+  fingerprint first.
+- Both build directory layouts: `build/<package>/<hash>/` (Cargo 1.100 and newer) and
+  `.fingerprint/`, `deps/`, `build/<package>-<hash>/` (older Cargo).
+- macOS, Linux and Windows.

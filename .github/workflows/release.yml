@@ -1,0 +1,89 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          # Keep the binary's glibc baseline compatible with supported LTS hosts.
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - shell: bash
+        run: |
+          python scripts/check-release-version.py "${GITHUB_REF_NAME#v}"
+          cargo test --workspace --locked
+          cargo build --release --locked -p cargo-gc --target ${{ matrix.target }}
+      - name: Package Unix binary
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p package dist
+          cp target/${{ matrix.target }}/release/cargo-gc LICENSE README.md CHANGELOG.md package/
+          tar -czf dist/cargo-gc-${GITHUB_REF_NAME}-${{ matrix.target }}.tar.gz -C package .
+      - name: Package Windows binary
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./scripts/check-windows-binary.ps1 target/${{ matrix.target }}/release/cargo-gc.exe
+          New-Item -ItemType Directory -Path package, dist | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/cargo-gc.exe, LICENSE, README.md, CHANGELOG.md package/
+          Compress-Archive -Path package/* -DestinationPath "dist/cargo-gc-$env:GITHUB_REF_NAME-${{ matrix.target }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+  publish:
+    # Waits for a reviewer on the release environment before anything is published.
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: |
+          python3 scripts/check-release-version.py "${GITHUB_REF_NAME#v}"
+          (cd dist && sha256sum *.tar.gz *.zip) > dist/SHA256SUMS
+          python3 scripts/release-formula.py "${GITHUB_REF_NAME#v}" dist > dist/cargo-gc.rb
+          python3 scripts/release-scoop.py "${GITHUB_REF_NAME#v}" dist > "$RUNNER_TEMP/cargo-gc.json"
+          python3 scripts/release-notes.py "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git switch -c "formula-${GITHUB_REF_NAME}" origin/main
+          mkdir -p Formula bucket
+          cp dist/cargo-gc.rb Formula/cargo-gc.rb
+          cp "$RUNNER_TEMP/cargo-gc.json" bucket/cargo-gc.json
+          git add Formula/cargo-gc.rb bucket/cargo-gc.json
+          git commit -m "chore: update Homebrew formula and Scoop manifest for $GITHUB_REF_NAME"
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
