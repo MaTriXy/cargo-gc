@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T16:09:56.145Z",
+  "question": "How big does debug/ get across nushell's last 100 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "nushell",
+    "repo": "https://github.com/nushell/nushell",
+    "commits": "all",
+    "steps": 100,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5539bbf97173dfab6119a728864c14d6047629c6",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/nushell/nushell",
+      "commits": 100
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 100 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "f4c9f58dcca30d450a01801948db3395abc1de3b",
+      "committedAt": "2026-11-16T07:02:41-06:00",
+      "subject": "docs(math sum): add prepend 0 example for empty lists (#19556)",
+      "changes": null,
+      "plain": {
+        "exitCode": 0,
+        "seconds": 131.603640708,
+        "profileBytes": 6553407488,
+        "incrementalBytes": 2175614976,
+        "units": 807
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 94.18463191700002,
+        "profileBytes": 6550200320,
+        "incrementalBytes": 2176929792,
+        "units": 807
+      }
+    },
+    {
+      "step": 2,
+      "commit": "eea03997d8acd38336c9ff6e9813eb389c8b1fb4",
+      "committedAt": "2026-11-16T07:28:24-06:00",
+      "subject": "fix(flatten): keep list columns after empty nested records (#19515)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.257691749999998,
+        "profileBytes": 6609764352,
+        "incrementalBytes": 2161938432,
+        "units": 807
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.681777541000018,
+        "profileBytes": 6607167488,
+        "incrementalBytes": 2163863552,
+        "units": 807
+      }
+    },
+    {
+      "step": 3,
+      "commit": "46958259e09389860e90dfd9f78bfccf828b4f09",
+      "committedAt": "2026-11-16T08:27:15-06:00",
+      "subject": "bump rust toolchain to 1.98.1 (#19563)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.326110583000002,
+        "profileBytes": 6741946368,
+        "incrementalBytes": 2165145600,
+        "units": 807
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.494455457999953,
+        "profileBytes": 6739009536,
+        "incrementalBytes": 2166730752,
+        "units": 807
+      }
+    },
+    {
+      "step": 4,
+      "commit": "4e0328f49faf3bb150c389a087af188b0810f5b8",
+      "committedAt": "2026-11-16T08:27:45-06:00",
+      "subject": "Bump jiff, nix, parking_lot, sysinfo, ureq and v_htmlescape (#19564)",
+      "changes": {
+        "files": 15,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 56.550627125,
+        "profileBytes": 11434115072,
+        "incrementalBytes": 4303339520,
+        "units": 1022
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 53.538667165999996,
+        "profileBytes": 11430735872,
+        "incrementalBytes": 4304482304,
+        "units": 1022
+      }
+    },
+    {
+      "step": 5,
+      "commit": "cee5b7df4cedbfbbe7d151bf0b21160ff19dbeaa",
+      "committedAt": "2026-11-16T08:54:01-06:00",
+      "subject": "fix(tui): `tui split` no longer hangs with many `1fr` children (#19566)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.094194499999983,
+        "profileBytes": 11451158528,
+        "incrementalBytes": 4303228928,
+        "units": 1022
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.544670791999961,
+        "profileBytes": 11447222272,
+        "incrementalBytes": 4303814656,
+        "units": 1022
+      }
+    },
+    {
+      "step": 6,
+      "commit": "876912d5cf0c1404258453a705850e3cd9adc4d4",
+      "committedAt": "2026-11-16T09:43:15-06:00",
+      "subject": "Fix http response body error message for some content-type (#19121)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.5433885,
+        "profileBytes": 11632783360,
+        "incrementalBytes": 4296052736,
+        "units": 1022
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.060316708000027,
+        "profileBytes": 11628191744,
+        "incrementalBytes": 4295598080,
+        "units": 1022
+      }
+    },
+    {
+      "step": 7,
+      "commit": "9ab8100c82462a3e3294426e3edd7af86570de0d",
+      "committedAt": "2026-11-16T09:47:57-06:00",
+      "subject": "fix(repl): free variables shadowed within one line or in an MCP session, keep the ones still in use (#19550)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 27.902264167000016,
+        "profileBytes": 12230590464,
+        "incrementalBytes": 4295745536,
+        "units": 1022
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 28.255284290999988,
+        "profileBytes": 12221345792,
+        "incrementalBytes": 4297142272,
+        "units": 1022
+      }
+    },
+    {
+      "step": 8,
+      "commit": "0eb9f51b3a3e632a30a8c4fa88bd4944090b5162",
+      "committedAt": "2026-11-16T09:49:01-06:00",
+      "subject": "Add `--tool-help` to `generate completions` so `--help` reaches the command (#19553)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.36610183400003,
+        "profileBytes": 12436209664,
+        "incrementalBytes": 4291260416,
+        "units": 1022
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.877439665999962,
+        "profileBytes": 12427034624,
+        "incrementalBytes": 4292726784,
+        "units": 1022
+      }
+    },
+    {
+      "step": 9,
+      "commit": "492663f1a6bb38f7ebd7c8181346fa05a4380b07",
+      "committedAt": "2026-11-16T10:47:15-06:00",
+      "subject": "Bump rusqlite to 0.43.0 (#19570)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.510620583000012,
+        "profileBytes": 14020653056,
+        "incrementalBytes": 5112745984,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.016337084,
+        "profileBytes": 14009716736,
+        "incrementalBytes": 5112463360,
+        "units": 1032
+      }
+    },
+    {
+      "step": 10,
+      "commit": "4864b13b58d5139d509869dee295e4bf849dc006",
+      "committedAt": "2026-11-16T15:09:22-06:00",
+      "subject": "feat: implement cwd recovery for inaccessible directories (#19523)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.215189750000018,
+        "profileBytes": 14521016320,
+        "incrementalBytes": 5106872320,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.183938208000036,
+        "profileBytes": 14513926144,
+        "incrementalBytes": 5104324608,
+        "units": 1032
+      }
+    },
+    {
+      "step": 11,
+      "commit": "d4aadf72d8c703e57995e7c71ed705b7ff8beec0",
+      "committedAt": "2026-11-16T15:14:35-06:00",
+      "subject": "fix(repl): report the real history session id during startup (#19214)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.169733917000005,
+        "profileBytes": 14515744768,
+        "incrementalBytes": 5100933120,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.11966637500003,
+        "profileBytes": 14511976448,
+        "incrementalBytes": 5100662784,
+        "units": 1032
+      }
+    },
+    {
+      "step": 12,
+      "commit": "97361530d9c562d8636a8443c28a6458cb4b15f3",
+      "committedAt": "2026-11-16T15:29:05-06:00",
+      "subject": "Flag completion: keep the external completer's flags next to an argument completer, and drop carapace duplicates (#19554)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.972074417000054,
+        "profileBytes": 14527631360,
+        "incrementalBytes": 5102891008,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.410317041000002,
+        "profileBytes": 14522531840,
+        "incrementalBytes": 5101576192,
+        "units": 1032
+      }
+    },
+    {
+      "step": 13,
+      "commit": "92d91e1b7a6d01fdcf1e4ca1ad139bcc689e06ba",
+      "committedAt": "2026-11-16T15:30:07-06:00",
+      "subject": "fix(tui): checks and the highlight stay on their rows when a filter changes (#19568)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.008787708000048,
+        "profileBytes": 14577082368,
+        "incrementalBytes": 5105168384,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.075237000000081,
+        "profileBytes": 14572777472,
+        "incrementalBytes": 5104648192,
+        "units": 1032
+      }
+    },
+    {
+      "step": 14,
+      "commit": "bec440831269fe8bc98df9ed64e50852474ccd9f",
+      "committedAt": "2026-11-16T15:51:54-06:00",
+      "subject": "feat(help): enable command name completions after help (#19549)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.303671124999994,
+        "profileBytes": 14744375296,
+        "incrementalBytes": 5088768000,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.183279624999965,
+        "profileBytes": 14750576640,
+        "incrementalBytes": 5087924224,
+        "units": 1032
+      }
+    },
+    {
+      "step": 15,
+      "commit": "7271436da875b8afbce55ed9db430aa7942bfeec",
+      "committedAt": "2026-11-16T16:11:34-06:00",
+      "subject": "test(matrix): add examples test for `matrix into-nu` (#19572)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.730869542000001,
+        "profileBytes": 14752010240,
+        "incrementalBytes": 5082271744,
+        "units": 1032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.654343250000035,
+        "profileBytes": 14733623296,
+        "incrementalBytes": 5081808896,
+        "units": 1032
+      }
+    },
+    {
+      "step": 16,
+      "commit": "4e65e6311616e1ac3b2d62e139dd20c33f7716f1",
+      "committedAt": "2026-11-16T16:17:50-06:00",
+      "subject": "pin notify so we don't need --locked (#19573)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.36432579199993,
+        "profileBytes": 16278376448,
+        "incrementalBytes": 5905743872,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.24296554100001,
+        "profileBytes": 16258650112,
+        "incrementalBytes": 5903953920,
+        "units": 1037
+      }
+    },
+    {
+      "step": 17,
+      "commit": "5e8f309bbd72258abb47507eb83e060614c449ef",
+      "committedAt": "2026-11-17T07:48:18-06:00",
+      "subject": "feat(tui): `tui table --column-sizes` sets column widths (#19560)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.84394849999994,
+        "profileBytes": 16334884864,
+        "incrementalBytes": 5905133568,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.539725208000047,
+        "profileBytes": 16315478016,
+        "incrementalBytes": 5903671296,
+        "units": 1037
+      }
+    },
+    {
+      "step": 18,
+      "commit": "0190aab1c48debed0c642cb29a41c7a41e7b9d95",
+      "committedAt": "2026-11-17T07:50:18-06:00",
+      "subject": "allow passing `null` directly to flag value (#19483)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.830801708000013,
+        "profileBytes": 16330715136,
+        "incrementalBytes": 5887270912,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.092359582999954,
+        "profileBytes": 16308408320,
+        "incrementalBytes": 5887414272,
+        "units": 1037
+      }
+    },
+    {
+      "step": 19,
+      "commit": "eeb47a8101283b0a9b1ad5ee42e8eccf45a864a2",
+      "committedAt": "2026-11-17T08:03:25-06:00",
+      "subject": "fix(help): align find/first/last help with behavior (#19580)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.484263125000055,
+        "profileBytes": 16454172672,
+        "incrementalBytes": 5889986560,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.554277832999942,
+        "profileBytes": 16437788672,
+        "incrementalBytes": 5891547136,
+        "units": 1037
+      }
+    },
+    {
+      "step": 20,
+      "commit": "e4bbe2eefb0ade975ae3285100707847f2349ec5",
+      "committedAt": "2026-11-17T09:37:39-06:00",
+      "subject": "fix(dc-glob): `glob` expands `...` like the other file commands (#19582)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.233759542000016,
+        "profileBytes": 16708472832,
+        "incrementalBytes": 5897383936,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.45721004200005,
+        "profileBytes": 16692039680,
+        "incrementalBytes": 5898895360,
+        "units": 1037
+      }
+    },
+    {
+      "step": 21,
+      "commit": "0eb4c03d0527656c78bd2299aee06980a4c3d46a",
+      "committedAt": "2026-11-17T10:28:40-06:00",
+      "subject": "fix(http): honor --allow-errors for transport-level failures (#19263)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.426428542000007,
+        "profileBytes": 16923140096,
+        "incrementalBytes": 5894074368,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.472255750000011,
+        "profileBytes": 16906059776,
+        "incrementalBytes": 5894938624,
+        "units": 1037
+      }
+    },
+    {
+      "step": 22,
+      "commit": "ebeb7e85a4f156dc1f41253e8f032aeefa96884c",
+      "committedAt": "2026-11-17T11:23:30-06:00",
+      "subject": "Make `transpose` linear instead of quadratic (#19534)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.709467500000027,
+        "profileBytes": 17194500096,
+        "incrementalBytes": 5897383936,
+        "units": 1037
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.795526958000032,
+        "profileBytes": 17175920640,
+        "incrementalBytes": 5899264000,
+        "units": 1037
+      }
+    },
+    {
+      "step": 23,
+      "commit": "f2158cf406809dcfd4d17ff2f034340e21c9d543",
+      "committedAt": "2026-11-17T16:02:07-06:00",
+      "subject": "Bump libz-sys to 1.1.33 to clear RUSTSEC-2026-0544 (#19585)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 39.42168645799998,
+        "profileBytes": 18897956864,
+        "incrementalBytes": 6722265088,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.668652917,
+        "profileBytes": 18869800960,
+        "incrementalBytes": 6715629568,
+        "units": 1049
+      }
+    },
+    {
+      "step": 24,
+      "commit": "3899f91facf75ebc275bcdffae0f541e51e0e817",
+      "committedAt": "2026-11-18T06:20:33-06:00",
+      "subject": "docs(print): explain how to keep values in the pipeline (#19579)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.925631292000063,
+        "profileBytes": 18877489152,
+        "incrementalBytes": 6704046080,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.619012584000011,
+        "profileBytes": 18865385472,
+        "incrementalBytes": 6710906880,
+        "units": 1049
+      }
+    },
+    {
+      "step": 25,
+      "commit": "632406a9d67810ca1968067dce55d3c89ac49c83",
+      "committedAt": "2026-11-18T06:25:34-06:00",
+      "subject": "build(deps): bump hustcer/milestone-action from 3.2 to 3.3 (#19586)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2659467909999658,
+        "profileBytes": 18877489152,
+        "incrementalBytes": 6704046080,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3252122499999823,
+        "profileBytes": 18865385472,
+        "incrementalBytes": 6702559232,
+        "units": 1049
+      }
+    },
+    {
+      "step": 26,
+      "commit": "a5300b998f617f9362de9ca9dd68957c04420cb9",
+      "committedAt": "2026-11-18T06:26:04-06:00",
+      "subject": "build(deps): bump taiki-e/install-action from 2.90.3 to 2.90.4 (#19588)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.219029666999937,
+        "profileBytes": 18876248064,
+        "incrementalBytes": 6702907392,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2941806660000001,
+        "profileBytes": 18857037824,
+        "incrementalBytes": 6702559232,
+        "units": 1049
+      }
+    },
+    {
+      "step": 27,
+      "commit": "a64b5ca57e31b9521856a7b80407da8820e66777",
+      "committedAt": "2026-11-18T06:26:24-06:00",
+      "subject": "build(deps): bump crate-ci/typos from 1.52.0 to 1.52.2 (#19589)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2743079170000273,
+        "profileBytes": 18876248064,
+        "incrementalBytes": 6702907392,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2551791669999948,
+        "profileBytes": 18857037824,
+        "incrementalBytes": 6702559232,
+        "units": 1049
+      }
+    },
+    {
+      "step": 28,
+      "commit": "5e4599a70b14310d01a8ab4b18bb0140f2ab9dc5",
+      "committedAt": "2026-11-18T06:26:42-06:00",
+      "subject": "build(deps): bump hustcer/setup-nu from 3.29 to 3.30 (#19587)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2642782080000035,
+        "profileBytes": 18876248064,
+        "incrementalBytes": 6702907392,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1418548329999902,
+        "profileBytes": 18857037824,
+        "incrementalBytes": 6702559232,
+        "units": 1049
+      }
+    },
+    {
+      "step": 29,
+      "commit": "ab0ca72acc60139a8daaa46df7ff8a59c54cbf44",
+      "committedAt": "2026-11-18T06:28:57-06:00",
+      "subject": "Add table --no-headers (#19578)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.875829999999958,
+        "profileBytes": 18957074432,
+        "incrementalBytes": 6696824832,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.181543333000038,
+        "profileBytes": 18937901056,
+        "incrementalBytes": 6697533440,
+        "units": 1049
+      }
+    },
+    {
+      "step": 30,
+      "commit": "aa9df9f40e7528e9a44cd9bb796da29f069eb3de",
+      "committedAt": "2026-11-18T06:31:33-06:00",
+      "subject": "fix(filters): honor --strict when rows parameter is provided to last (#19576)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.594044166999868,
+        "profileBytes": 19115786240,
+        "incrementalBytes": 6698340352,
+        "units": 1049
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.7006234579999,
+        "profileBytes": 19096195072,
+        "incrementalBytes": 6698700800,
+        "units": 1049
+      }
+    },
+    {
+      "step": 31,
+      "commit": "dae0a4367faca08db82f0c9dabbbe967fbc7f340",
+      "committedAt": "2026-11-18T07:06:08-06:00",
+      "subject": "build(deps): bump serde-saphyr from 2.0.0 to 2.1.1 (#19590)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 45.69057899999991,
+        "profileBytes": 23403393024,
+        "incrementalBytes": 8867213312,
+        "units": 1158
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 50.087230584000004,
+        "profileBytes": 23349493760,
+        "incrementalBytes": 8834138112,
+        "units": 1158
+      }
+    }
+  ],
+  "stoppedEarly": "5.6 GiB free before step 32, under the 10 GiB minimum"
+}

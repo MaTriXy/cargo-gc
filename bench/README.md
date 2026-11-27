@@ -2,18 +2,21 @@
 
 ## Target growth
 
-**Question.** How big does a build directory get as a project takes its real dependency
-updates, with plain Cargo and with cargo gc?
+**Question.** How big does a build directory get as a project's history moves forward, with
+plain Cargo and with cargo gc?
 
 **Baseline.** Plain `cargo build`, the same Cargo, in its own target directory.
 
-**Method.** `target-growth.ts` clones a project and replays its last N commits that changed
-`Cargo.lock` on the first-parent history, oldest first. At each commit it runs the command
+**Method.** `target-growth.ts` clones a project and replays its last N commits on the
+first-parent history, oldest first: those that changed `Cargo.lock` (`--commits lockfile`, the
+default), or every one (`--commits all`), as working on the project does. At each commit it
+runs the command
 once plain (`cargo build --locked`) and once through cargo gc (`cargo-gc gc build --locked`,
 as Cargo runs it), each in its own target directory, one after the other. After each
 command it records:
 
-- the profile directory's allocated size (`du -sk`),
+- the profile directory's allocated size (`du -sk`), and how much of it is `incremental/`,
+- what changed since the previous step: whether `Cargo.lock` did, and how many `Cargo.toml`,
 - its units: `build/<package>/<hash>/` directories, in Cargo's split layout (1.100 and newer),
 - the command's exit code and wall-clock time, from one run.
 
@@ -30,7 +33,12 @@ bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --steps 24 --ca
 Flags: `--steps`, `--command` (default `build --locked`), `--profile` (default `debug`),
 `--keep` (default 8), `--cargo`, `--cargo-gc` (default `target/release/cargo-gc`) and
 `--work` (default `/tmp/cargo-gc-bench`, where the clone and both target directories go; a
-run refuses to reuse target directories).
+run refuses to reuse target directories). A run stops, and says why in `stoppedEarly`, when
+the work directory's disk has less than `--min-free-gib` (default 10) free: plain Cargo's
+build directory can fill a disk.
+
+Results before `schemaVersion` 2 have no `commits`, `changes`, `incrementalBytes` or
+`stoppedEarly`; they were all `--commits lockfile` runs.
 
 **Caveats.**
 
@@ -41,5 +49,7 @@ run refuses to reuse target directories).
   profile changes, and switching branches are others; they are not replayed here.
 - Units are counted for the split layout only.
 
-`results/2026-11-27-bat.json` backs the chart on https://cargo-gc.leostera.dev and the
-numbers in the README.
+The runs in `SOURCES` (sites/cargo-gc.leostera.dev/src/growth.ts) back the table on
+https://cargo-gc.leostera.dev and the one in the README, which
+`bun run --cwd sites/cargo-gc.leostera.dev readme-table` prints. They must share their
+number of updates, command, profile and `--keep`, as one caption describes them.
