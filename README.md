@@ -91,7 +91,10 @@ workspace crates included, and their incremental caches, whatever `--keep` says.
 from what Cargo already writes: its log names each unit's package and version, each unit's
 fingerprint names the rustc that built it and the units it was built on, and the lock files
 are those above the packages a run built from source. What it cannot read, it leaves to
-generations.
+generations. Replaying 61 consecutive commits of
+[nushell](https://github.com/nushell/nushell), `target/debug` ended at 6.9 GiB through
+cargo-gc, and never went above 8.6 GiB, against 32.0 GiB with plain Cargo; a clean build takes
+6.1 GiB.
 
 **Generations.** This borrows the generational store from
 [oxc_cache](https://github.com/oxc-project/oxc/pull/30098): every artifact carries the newest
@@ -132,11 +135,12 @@ Both build directory layouts are supported: `build/<package>/<hash>/` in newer C
 
 ## Overhead
 
-A no-op `cargo build -p oxfmt` in the [oxc](https://github.com/oxc-project/oxc) repository,
-with 2,142 artifacts in `target/debug`, takes 206ms through cargo-gc against 173ms without
-(medians of 40 runs on an Apple M4 Pro with 12 cores, under load from other builds). Cargo's
-extra logging accounts for about 4ms; the rest is cargo-gc looking at the profile directory,
-which grows with its size. Any build that compiles something hides it.
+A no-op `cargo build --locked` of nushell, with 917 units and 6.9 GiB in `target/debug`,
+takes 952ms through cargo-gc against 945ms without (medians of 60 runs each, in 4 alternating
+rounds, on an Apple M4 Pro with 12 cores, with other processes busy). A run that compiled
+nothing new only lists the profile directory and reads cargo-gc's state; after one that did,
+cargo-gc also reads the fingerprints of every unit. Any build that compiles something hides
+it.
 
 ## Limitations
 

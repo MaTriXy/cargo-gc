@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T16:54:44.973Z",
+  "generatedAt": "2026-11-27T19:46:18.535Z",
   "question": "How big does debug/ get across nushell's last 100 commits, built one after another, with plain Cargo and with cargo gc?",
   "config": {
     "name": "nushell",
@@ -21,7 +21,7 @@
   "provenance": {
     "cargoGc": {
       "version": "cargo-gc 0.1.0",
-      "commit": "ecf89f65424ca30392babca258474c364eb9c885",
+      "commit": "a0393d206122f9c625af92499af9ad37130b9c01",
       "dirty": false
     },
     "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
@@ -54,16 +54,16 @@
       "changes": null,
       "plain": {
         "exitCode": 0,
-        "seconds": 105.916694041,
-        "profileBytes": 6552023040,
-        "incrementalBytes": 2177937408,
+        "seconds": 83.663512125,
+        "profileBytes": 6549233664,
+        "incrementalBytes": 2175975424,
         "units": 807
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 83.20542883300001,
-        "profileBytes": 6547099648,
-        "incrementalBytes": 2173829120,
+        "seconds": 83.55979025,
+        "profileBytes": 6547574784,
+        "incrementalBytes": 2174222336,
         "units": 807
       }
     },
@@ -79,16 +79,16 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 10.083254667,
-        "profileBytes": 6607990784,
-        "incrementalBytes": 2163871744,
+        "seconds": 7.761764750000002,
+        "profileBytes": 6603612160,
+        "incrementalBytes": 2160320512,
         "units": 807
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 10.024684167,
-        "profileBytes": 6532001792,
-        "incrementalBytes": 2158624768,
+        "seconds": 8.043411499999987,
+        "profileBytes": 6533070848,
+        "incrementalBytes": 2159611904,
         "units": 807
       }
     },
@@ -104,16 +104,16 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 11.316267374999995,
-        "profileBytes": 6739886080,
-        "incrementalBytes": 2166792192,
+        "seconds": 9.23229241700002,
+        "profileBytes": 6736592896,
+        "incrementalBytes": 2164326400,
         "units": 807
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 11.357356499999995,
-        "profileBytes": 6537662464,
-        "incrementalBytes": 2164342784,
+        "seconds": 9.556433541999985,
+        "profileBytes": 6535921664,
+        "incrementalBytes": 2162520064,
         "units": 807
       }
     },
@@ -129,17 +129,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 53.362355666999996,
-        "profileBytes": 11430293504,
-        "incrementalBytes": 4303224832,
+        "seconds": 51.657103917,
+        "profileBytes": 11429638144,
+        "incrementalBytes": 4303818752,
         "units": 1022
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 68.49526241600002,
-        "profileBytes": 11227496448,
-        "incrementalBytes": 4300201984,
-        "units": 1022
+        "seconds": 55.86482283300001,
+        "profileBytes": 6623191040,
+        "incrementalBytes": 2182037504,
+        "units": 819
       }
     },
     {
@@ -154,17 +154,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 10.55995199999999,
-        "profileBytes": 11447042048,
-        "incrementalBytes": 4302819328,
+        "seconds": 4.256505000000005,
+        "profileBytes": 11444875264,
+        "incrementalBytes": 4301901824,
         "units": 1022
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 10.787202875000018,
-        "profileBytes": 11226030080,
-        "incrementalBytes": 4292603904,
-        "units": 1022
+        "seconds": 4.298365457999986,
+        "profileBytes": 6622470144,
+        "incrementalBytes": 2181013504,
+        "units": 819
       }
     },
     {
@@ -179,17 +179,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 32.64498279199999,
-        "profileBytes": 11561029632,
-        "incrementalBytes": 4232458240,
+        "seconds": 10.37869558400003,
+        "profileBytes": 11625402368,
+        "incrementalBytes": 4293627904,
         "units": 1022
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 15.908396958000028,
-        "profileBytes": 11159343104,
-        "incrementalBytes": 4235063296,
-        "units": 1022
+        "seconds": 11.019327583000006,
+        "profileBytes": 6614847488,
+        "incrementalBytes": 2173124608,
+        "units": 819
       }
     },
     {
@@ -204,17 +204,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 20.78791283300001,
-        "profileBytes": 12165898240,
-        "incrementalBytes": 4254490624,
+        "seconds": 19.687768207999994,
+        "profileBytes": 12207738880,
+        "incrementalBytes": 4292083712,
         "units": 1022
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 27.944259167000013,
-        "profileBytes": 11179024384,
-        "incrementalBytes": 4254068736,
-        "units": 1022
+        "seconds": 20.18398074999999,
+        "profileBytes": 6611378176,
+        "incrementalBytes": 2168979456,
+        "units": 819
       }
     },
     {
@@ -229,17 +229,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 14.462857041999989,
-        "profileBytes": 12370153472,
-        "incrementalBytes": 4248641536,
+        "seconds": 10.807413125000021,
+        "profileBytes": 12413501440,
+        "incrementalBytes": 4287741952,
         "units": 1022
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 12.88590950000001,
-        "profileBytes": 11175342080,
-        "incrementalBytes": 4250234880,
-        "units": 1022
+        "seconds": 10.884807749999979,
+        "profileBytes": 6606446592,
+        "incrementalBytes": 2163896320,
+        "units": 819
       }
     },
     {
@@ -254,17 +254,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 24.877732541999954,
-        "profileBytes": 13953839104,
-        "incrementalBytes": 5069369344,
+        "seconds": 23.60217624999996,
+        "profileBytes": 13997658112,
+        "incrementalBytes": 5108940800,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 25.014573999999907,
-        "profileBytes": 12758712320,
-        "incrementalBytes": 5070659584,
-        "units": 1032
+        "seconds": 24.235344958000002,
+        "profileBytes": 6612598784,
+        "incrementalBytes": 2170933248,
+        "units": 819
       }
     },
     {
@@ -279,17 +279,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 42.224356540999956,
-        "profileBytes": 14476541952,
-        "incrementalBytes": 5071601664,
+        "seconds": 19.98136941699998,
+        "profileBytes": 14512103424,
+        "incrementalBytes": 5102915584,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 29.12068791599991,
-        "profileBytes": 12755451904,
-        "incrementalBytes": 5066153984,
-        "units": 1032
+        "seconds": 20.56366291700001,
+        "profileBytes": 6609723392,
+        "incrementalBytes": 2166812672,
+        "units": 819
       }
     },
     {
@@ -304,17 +304,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 6.532891165999929,
-        "profileBytes": 14472523776,
-        "incrementalBytes": 5065871360,
+        "seconds": 4.368547041999991,
+        "profileBytes": 14508662784,
+        "incrementalBytes": 5097762816,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 5.0532773750000635,
-        "profileBytes": 12750753792,
-        "incrementalBytes": 5061455872,
-        "units": 1032
+        "seconds": 4.703064416999987,
+        "profileBytes": 6604505088,
+        "incrementalBytes": 2161594368,
+        "units": 819
       }
     },
     {
@@ -329,17 +329,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 5.376262290999992,
-        "profileBytes": 14484033536,
-        "incrementalBytes": 5066702848,
+        "seconds": 4.619312417000009,
+        "profileBytes": 14520254464,
+        "incrementalBytes": 5098676224,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 5.891967416999978,
-        "profileBytes": 12752736256,
-        "incrementalBytes": 5063413760,
-        "units": 1032
+        "seconds": 4.9995982499999805,
+        "profileBytes": 6605443072,
+        "incrementalBytes": 2162507776,
+        "units": 819
       }
     },
     {
@@ -354,17 +354,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 7.01134145800001,
-        "profileBytes": 14534090752,
-        "incrementalBytes": 5069586432,
+        "seconds": 5.926128417,
+        "profileBytes": 14569627648,
+        "incrementalBytes": 5100875776,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 6.332044791999971,
-        "profileBytes": 12756500480,
-        "incrementalBytes": 5066260480,
-        "units": 1032
+        "seconds": 6.13839374999993,
+        "profileBytes": 6608560128,
+        "incrementalBytes": 2164707328,
+        "units": 819
       }
     },
     {
@@ -379,17 +379,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 20.57036058400001,
-        "profileBytes": 14702702592,
-        "incrementalBytes": 5054504960,
+        "seconds": 14.631497790999944,
+        "profileBytes": 14734098432,
+        "incrementalBytes": 5081653248,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 23.073888707999956,
-        "profileBytes": 12740083712,
-        "incrementalBytes": 5049995264,
-        "units": 1032
+        "seconds": 14.979063833000023,
+        "profileBytes": 6590152704,
+        "incrementalBytes": 2146451456,
+        "units": 819
       }
     },
     {
@@ -404,17 +404,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 9.597962666000006,
-        "profileBytes": 14701039616,
-        "incrementalBytes": 5048786944,
+        "seconds": 5.88353029200004,
+        "profileBytes": 14729682944,
+        "incrementalBytes": 5077237760,
         "units": 1032
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 12.02883229099994,
-        "profileBytes": 12735275008,
-        "incrementalBytes": 5045186560,
-        "units": 1032
+        "seconds": 5.841561250000028,
+        "profileBytes": 6585692160,
+        "incrementalBytes": 2141990912,
+        "units": 819
       }
     },
     {
@@ -429,17 +429,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 30.259986665999982,
-        "profileBytes": 16225271808,
-        "incrementalBytes": 5870125056,
+        "seconds": 19.15298333299998,
+        "profileBytes": 16255959040,
+        "incrementalBytes": 5900619776,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 24.29759487499995,
-        "profileBytes": 14260412416,
-        "incrementalBytes": 5867442176,
-        "units": 1037
+        "seconds": 19.172212375000004,
+        "profileBytes": 8111788032,
+        "incrementalBytes": 2965204992,
+        "units": 824
       }
     },
     {
@@ -454,17 +454,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 7.275114874999971,
-        "profileBytes": 16282415104,
-        "incrementalBytes": 5870149632,
+        "seconds": 5.09936354099994,
+        "profileBytes": 16311476224,
+        "incrementalBytes": 5899018240,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 6.39087587499991,
-        "profileBytes": 14259671040,
-        "incrementalBytes": 5866606592,
-        "units": 1037
+        "seconds": 5.387135709000053,
+        "profileBytes": 8111198208,
+        "incrementalBytes": 2964520960,
+        "units": 824
       }
     },
     {
@@ -479,17 +479,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 9.193127582999994,
-        "profileBytes": 16269983744,
-        "incrementalBytes": 5854089216,
+        "seconds": 7.073137707999908,
+        "profileBytes": 16295895040,
+        "incrementalBytes": 5882544128,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 9.682293542,
-        "profileBytes": 14251016192,
-        "incrementalBytes": 5852073984,
-        "units": 1037
+        "seconds": 7.50552124999999,
+        "profileBytes": 8094052352,
+        "incrementalBytes": 2947330048,
+        "units": 824
       }
     },
     {
@@ -504,17 +504,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 12.680702249999973,
-        "profileBytes": 16404103168,
-        "incrementalBytes": 5857402880,
+        "seconds": 10.065451708000037,
+        "profileBytes": 16432898048,
+        "incrementalBytes": 5886005248,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 12.842666332999944,
-        "profileBytes": 14247456768,
-        "incrementalBytes": 5854507008,
-        "units": 1037
+        "seconds": 10.491350124999997,
+        "profileBytes": 8097386496,
+        "incrementalBytes": 2950823936,
+        "units": 824
       }
     },
     {
@@ -529,17 +529,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 19.8298434159999,
-        "profileBytes": 16658702336,
-        "incrementalBytes": 5865099264,
+        "seconds": 16.49520137500006,
+        "profileBytes": 16688975872,
+        "incrementalBytes": 5895180288,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 19.074400000000022,
-        "profileBytes": 14254002176,
-        "incrementalBytes": 5861040128,
-        "units": 1037
+        "seconds": 18.04145108300005,
+        "profileBytes": 8105787392,
+        "incrementalBytes": 2959212544,
+        "units": 824
       }
     },
     {
@@ -554,17 +554,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 13.141364458000055,
-        "profileBytes": 16872984576,
-        "incrementalBytes": 5861404672,
+        "seconds": 11.759344458000037,
+        "profileBytes": 16903761920,
+        "incrementalBytes": 5891989504,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 13.039633250000072,
-        "profileBytes": 14249189376,
-        "incrementalBytes": 5856317440,
-        "units": 1037
+        "seconds": 11.988013082999968,
+        "profileBytes": 8102404096,
+        "incrementalBytes": 2955919360,
+        "units": 824
       }
     },
     {
@@ -579,17 +579,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 13.119436957999948,
-        "profileBytes": 17133199360,
-        "incrementalBytes": 5865803776,
+        "seconds": 11.692721040999983,
+        "profileBytes": 17162338304,
+        "incrementalBytes": 5894750208,
         "units": 1037
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 14.219363207999965,
-        "profileBytes": 14253268992,
-        "incrementalBytes": 5859942400,
-        "units": 1037
+        "seconds": 12.228562582999933,
+        "profileBytes": 8105529344,
+        "incrementalBytes": 2958589952,
+        "units": 824
       }
     },
     {
@@ -604,17 +604,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 30.116875207999954,
-        "profileBytes": 18830471168,
-        "incrementalBytes": 6689456128,
+        "seconds": 28.634994167000055,
+        "profileBytes": 18866323456,
+        "incrementalBytes": 6718971904,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 36.28890545900003,
-        "profileBytes": 15950225408,
-        "incrementalBytes": 6677192704,
-        "units": 1049
+        "seconds": 29.253261375,
+        "profileBytes": 6601871360,
+        "incrementalBytes": 2158104576,
+        "units": 819
       }
     },
     {
@@ -629,17 +629,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 4.29664516700001,
-        "profileBytes": 18818408448,
-        "incrementalBytes": 6677164032,
+        "seconds": 3.5836302079999585,
+        "profileBytes": 18860666880,
+        "incrementalBytes": 6713008128,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 4.273779624999967,
-        "profileBytes": 15945146368,
-        "incrementalBytes": 6672113664,
-        "units": 1049
+        "seconds": 3.757199292000034,
+        "profileBytes": 6595907584,
+        "incrementalBytes": 2152140800,
+        "units": 819
       }
     },
     {
@@ -654,17 +654,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.9281277090000222,
-        "profileBytes": 18818408448,
-        "incrementalBytes": 6677164032,
+        "seconds": 0.8474494999999879,
+        "profileBytes": 18860666880,
+        "incrementalBytes": 6713008128,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.0442162920000264,
-        "profileBytes": 15945146368,
-        "incrementalBytes": 6672113664,
-        "units": 1049
+        "seconds": 1.1897092920000432,
+        "profileBytes": 6595907584,
+        "incrementalBytes": 2152140800,
+        "units": 819
       }
     },
     {
@@ -679,17 +679,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.9449486659999239,
-        "profileBytes": 18818408448,
-        "incrementalBytes": 6677164032,
+        "seconds": 0.8466223750000353,
+        "profileBytes": 18860666880,
+        "incrementalBytes": 6713008128,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.1075593329999829,
-        "profileBytes": 15945146368,
-        "incrementalBytes": 6672113664,
-        "units": 1049
+        "seconds": 1.255505125000025,
+        "profileBytes": 6595907584,
+        "incrementalBytes": 2152140800,
+        "units": 819
       }
     },
     {
@@ -704,17 +704,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.9045229999999282,
-        "profileBytes": 18818408448,
-        "incrementalBytes": 6677164032,
+        "seconds": 0.8526985420000274,
+        "profileBytes": 18860666880,
+        "incrementalBytes": 6713008128,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.057809249999933,
-        "profileBytes": 15945146368,
-        "incrementalBytes": 6672113664,
-        "units": 1049
+        "seconds": 1.2094047910000663,
+        "profileBytes": 6595907584,
+        "incrementalBytes": 2152140800,
+        "units": 819
       }
     },
     {
@@ -729,17 +729,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.848936834000051,
-        "profileBytes": 18818408448,
-        "incrementalBytes": 6677164032,
+        "seconds": 0.8465621249999385,
+        "profileBytes": 18860666880,
+        "incrementalBytes": 6713008128,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.070520957999979,
-        "profileBytes": 15945146368,
-        "incrementalBytes": 6672113664,
-        "units": 1049
+        "seconds": 1.1941450409999816,
+        "profileBytes": 6595907584,
+        "incrementalBytes": 2152140800,
+        "units": 819
       }
     },
     {
@@ -754,17 +754,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 9.191001249999973,
-        "profileBytes": 18899804160,
-        "incrementalBytes": 6671572992,
+        "seconds": 7.686194625000004,
+        "profileBytes": 18943242240,
+        "incrementalBytes": 6708596736,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 10.539480582999996,
-        "profileBytes": 15940911104,
-        "incrementalBytes": 6667333632,
-        "units": 1049
+        "seconds": 9.120865083999933,
+        "profileBytes": 6590898176,
+        "incrementalBytes": 2146586624,
+        "units": 819
       }
     },
     {
@@ -779,17 +779,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 11.947585041000043,
-        "profileBytes": 19056701440,
-        "incrementalBytes": 6671319040,
+        "seconds": 11.012202959000017,
+        "profileBytes": 19100708864,
+        "incrementalBytes": 6708867072,
         "units": 1049
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 11.974748040999984,
-        "profileBytes": 15940993024,
-        "incrementalBytes": 6667182080,
-        "units": 1049
+        "seconds": 11.560787791999989,
+        "profileBytes": 6592208896,
+        "incrementalBytes": 2147540992,
+        "units": 819
       }
     },
     {
@@ -804,17 +804,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 57.864818999999905,
-        "profileBytes": 23343763456,
-        "incrementalBytes": 8838250496,
+        "seconds": 43.45887729199999,
+        "profileBytes": 23393484800,
+        "incrementalBytes": 8881934336,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 54.82307900000014,
-        "profileBytes": 20230549504,
-        "incrementalBytes": 8836616192,
-        "units": 1158
+        "seconds": 41.92092524999997,
+        "profileBytes": 9184083968,
+        "incrementalBytes": 3411230720,
+        "units": 919
       }
     },
     {
@@ -829,17 +829,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 14.598670541999862,
-        "profileBytes": 23462064128,
-        "incrementalBytes": 8826793984,
+        "seconds": 10.326163249999983,
+        "profileBytes": 23509565440,
+        "incrementalBytes": 8868257792,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 13.752899540999904,
-        "profileBytes": 20218220544,
-        "incrementalBytes": 8823803904,
-        "units": 1158
+        "seconds": 11.45798416699993,
+        "profileBytes": 9171468288,
+        "incrementalBytes": 3398131712,
+        "units": 919
       }
     },
     {
@@ -854,17 +854,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 6.747221124999924,
-        "profileBytes": 23461085184,
-        "incrementalBytes": 8825815040,
+        "seconds": 4.0725150829999475,
+        "profileBytes": 23508410368,
+        "incrementalBytes": 8868225024,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 5.611805666000117,
-        "profileBytes": 20217241600,
-        "incrementalBytes": 8822824960,
-        "units": 1158
+        "seconds": 4.269629749999964,
+        "profileBytes": 9171357696,
+        "incrementalBytes": 3398098944,
+        "units": 919
       }
     },
     {
@@ -879,17 +879,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 5.149501707999967,
-        "profileBytes": 23469682688,
-        "incrementalBytes": 8826810368,
+        "seconds": 4.172074208999984,
+        "profileBytes": 23515045888,
+        "incrementalBytes": 8850685952,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 4.227518959000008,
-        "profileBytes": 20218626048,
-        "incrementalBytes": 8824205312,
-        "units": 1158
+        "seconds": 4.539585749999969,
+        "profileBytes": 9155485696,
+        "incrementalBytes": 3383291904,
+        "units": 919
       }
     },
     {
@@ -904,17 +904,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 14.697560666000005,
-        "profileBytes": 23788351488,
-        "incrementalBytes": 8837177344,
+        "seconds": 13.67655766599998,
+        "profileBytes": 23757611008,
+        "incrementalBytes": 8796368896,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 14.563024292000105,
-        "profileBytes": 20229189632,
-        "incrementalBytes": 8834494464,
-        "units": 1158
+        "seconds": 13.860606041999999,
+        "profileBytes": 9154211840,
+        "incrementalBytes": 3382521856,
+        "units": 919
       }
     },
     {
@@ -929,17 +929,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 23.328346875000047,
-        "profileBytes": 24011530240,
-        "incrementalBytes": 8807092224,
+        "seconds": 16.167986291999927,
+        "profileBytes": 23989657600,
+        "incrementalBytes": 8786599936,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 23.32407216600003,
-        "profileBytes": 20215107584,
-        "incrementalBytes": 8809095168,
-        "units": 1158
+        "seconds": 17.647937625000022,
+        "profileBytes": 9135198208,
+        "incrementalBytes": 3362009088,
+        "units": 919
       }
     },
     {
@@ -954,17 +954,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.927736333000008,
-        "profileBytes": 24011530240,
-        "incrementalBytes": 8807092224,
+        "seconds": 0.8558028329999652,
+        "profileBytes": 23989657600,
+        "incrementalBytes": 8786599936,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.0719462919998914,
-        "profileBytes": 20215107584,
-        "incrementalBytes": 8809095168,
-        "units": 1158
+        "seconds": 1.2435969170001335,
+        "profileBytes": 9135198208,
+        "incrementalBytes": 3362009088,
+        "units": 919
       }
     },
     {
@@ -979,17 +979,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.8593994170001242,
-        "profileBytes": 24011530240,
-        "incrementalBytes": 8807092224,
+        "seconds": 0.8541979170001578,
+        "profileBytes": 23989657600,
+        "incrementalBytes": 8786599936,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.0401975420000964,
-        "profileBytes": 20215107584,
-        "incrementalBytes": 8809095168,
-        "units": 1158
+        "seconds": 1.257693750000093,
+        "profileBytes": 9135198208,
+        "incrementalBytes": 3362009088,
+        "units": 919
       }
     },
     {
@@ -1004,17 +1004,17 @@
       },
       "plain": {
         "exitCode": 101,
-        "seconds": 0.20190166600001977,
-        "profileBytes": 24011530240,
-        "incrementalBytes": 8807092224,
+        "seconds": 0.18705654200003483,
+        "profileBytes": 23989657600,
+        "incrementalBytes": 8786599936,
         "units": 1158
       },
       "gc": {
         "exitCode": 101,
-        "seconds": 0.16391695900005288,
-        "profileBytes": 20215107584,
-        "incrementalBytes": 8809095168,
-        "units": 1158
+        "seconds": 0.16841545800003224,
+        "profileBytes": 9135198208,
+        "incrementalBytes": 3362009088,
+        "units": 919
       }
     },
     {
@@ -1029,17 +1029,17 @@
       },
       "plain": {
         "exitCode": 101,
-        "seconds": 0.15827954200003297,
-        "profileBytes": 24011530240,
-        "incrementalBytes": 8807092224,
+        "seconds": 0.16168270799983292,
+        "profileBytes": 23989657600,
+        "incrementalBytes": 8786599936,
         "units": 1158
       },
       "gc": {
         "exitCode": 101,
-        "seconds": 0.16326195800001733,
-        "profileBytes": 20215107584,
-        "incrementalBytes": 8809095168,
-        "units": 1158
+        "seconds": 0.16705937499995344,
+        "profileBytes": 9135198208,
+        "incrementalBytes": 3362009088,
+        "units": 919
       }
     },
     {
@@ -1054,17 +1054,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 12.063630624999991,
-        "profileBytes": 24153018368,
-        "incrementalBytes": 8802988032,
+        "seconds": 9.333522708999924,
+        "profileBytes": 24131416064,
+        "incrementalBytes": 8782766080,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 10.41747979100002,
-        "profileBytes": 20201762816,
-        "incrementalBytes": 8804188160,
-        "units": 1158
+        "seconds": 9.675007915999974,
+        "profileBytes": 9130942464,
+        "incrementalBytes": 3357818880,
+        "units": 919
       }
     },
     {
@@ -1079,17 +1079,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.8520130839999766,
-        "profileBytes": 24153018368,
-        "incrementalBytes": 8802988032,
+        "seconds": 0.8399560839999467,
+        "profileBytes": 24131416064,
+        "incrementalBytes": 8782766080,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.0602838340001182,
-        "profileBytes": 20201762816,
-        "incrementalBytes": 8804188160,
-        "units": 1158
+        "seconds": 1.250234375,
+        "profileBytes": 9130942464,
+        "incrementalBytes": 3357818880,
+        "units": 919
       }
     },
     {
@@ -1104,17 +1104,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 0.8596552500000689,
-        "profileBytes": 24153018368,
-        "incrementalBytes": 8802988032,
+        "seconds": 0.8600422499999404,
+        "profileBytes": 24131416064,
+        "incrementalBytes": 8782766080,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 1.0535021249998826,
-        "profileBytes": 20201762816,
-        "incrementalBytes": 8804188160,
-        "units": 1158
+        "seconds": 1.3037749169999733,
+        "profileBytes": 9130942464,
+        "incrementalBytes": 3357818880,
+        "units": 919
       }
     },
     {
@@ -1129,17 +1129,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 6.0289702920001,
-        "profileBytes": 24146866176,
-        "incrementalBytes": 8796835840,
+        "seconds": 5.680789582999889,
+        "profileBytes": 24125784064,
+        "incrementalBytes": 8777134080,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 6.233189000000013,
-        "profileBytes": 20196577280,
-        "incrementalBytes": 8799002624,
-        "units": 1158
+        "seconds": 5.843224041000009,
+        "profileBytes": 9124982784,
+        "incrementalBytes": 3351859200,
+        "units": 919
       }
     },
     {
@@ -1154,17 +1154,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 3.7600654169998595,
-        "profileBytes": 24147931136,
-        "incrementalBytes": 8796905472,
+        "seconds": 3.248888290999923,
+        "profileBytes": 24126898176,
+        "incrementalBytes": 8777252864,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 3.894649541000137,
-        "profileBytes": 20195794944,
-        "incrementalBytes": 8798220288,
-        "units": 1158
+        "seconds": 3.723564749999903,
+        "profileBytes": 9125101568,
+        "incrementalBytes": 3351977984,
+        "units": 919
       }
     },
     {
@@ -1179,17 +1179,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 10.674751832999988,
-        "profileBytes": 24284721152,
-        "incrementalBytes": 8799932416,
+        "seconds": 10.034242874999997,
+        "profileBytes": 24263602176,
+        "incrementalBytes": 8780193792,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 11.078156042000046,
-        "profileBytes": 20198227968,
-        "incrementalBytes": 8800935936,
-        "units": 1158
+        "seconds": 10.900912125000032,
+        "profileBytes": 9127759872,
+        "incrementalBytes": 3354918912,
+        "units": 919
       }
     },
     {
@@ -1204,17 +1204,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 13.106538625000045,
-        "profileBytes": 24558841856,
-        "incrementalBytes": 8809177088,
+        "seconds": 12.474693291999865,
+        "profileBytes": 24537772032,
+        "incrementalBytes": 8789487616,
         "units": 1158
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 15.152952541999985,
-        "profileBytes": 20208156672,
-        "incrementalBytes": 8810340352,
-        "units": 1158
+        "seconds": 13.213035292000043,
+        "profileBytes": 9137815552,
+        "incrementalBytes": 3364405248,
+        "units": 919
       }
     },
     {
@@ -1229,17 +1229,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 82.04953004200011,
-        "profileBytes": 28096552960,
-        "incrementalBytes": 10859880448,
+        "seconds": 37.27521500000008,
+        "profileBytes": 28135825408,
+        "incrementalBytes": 10898309120,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 76.75518987499993,
-        "profileBytes": 23741034496,
-        "incrementalBytes": 10858778624,
-        "units": 1234
+        "seconds": 40.04925733399997,
+        "profileBytes": 7472812032,
+        "incrementalBytes": 2255122432,
+        "units": 920
       }
     },
     {
@@ -1254,17 +1254,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 17.569643124999946,
-        "profileBytes": 28186333184,
-        "incrementalBytes": 10821369856,
+        "seconds": 9.930328333999961,
+        "profileBytes": 28249300992,
+        "incrementalBytes": 10883809280,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 13.14256479199999,
-        "profileBytes": 23727497216,
-        "incrementalBytes": 10845368320,
-        "units": 1234
+        "seconds": 10.643107249999884,
+        "profileBytes": 7457861632,
+        "incrementalBytes": 2240299008,
+        "units": 920
       }
     },
     {
@@ -1279,17 +1279,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 9.660698415999999,
-        "profileBytes": 28181344256,
-        "incrementalBytes": 10809237504,
+        "seconds": 7.410816832999932,
+        "profileBytes": 28235468800,
+        "incrementalBytes": 10869059584,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 11.792108207999961,
-        "profileBytes": 23724941312,
-        "incrementalBytes": 10832850944,
-        "units": 1234
+        "seconds": 8.423914250000147,
+        "profileBytes": 7443636224,
+        "incrementalBytes": 2226073600,
+        "units": 920
       }
     },
     {
@@ -1304,17 +1304,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 37.38731858399999,
-        "profileBytes": 28971589632,
-        "incrementalBytes": 10852810752,
+        "seconds": 23.876670916999924,
+        "profileBytes": 29007355904,
+        "incrementalBytes": 10888048640,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 39.55329645799985,
-        "profileBytes": 23735934976,
-        "incrementalBytes": 10852794368,
-        "units": 1234
+        "seconds": 25.6701471249999,
+        "profileBytes": 7463669760,
+        "incrementalBytes": 2245095424,
+        "units": 920
       }
     },
     {
@@ -1329,17 +1329,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 27.32528741599992,
-        "profileBytes": 29661257728,
-        "incrementalBytes": 10845929472,
+        "seconds": 22.745443209000165,
+        "profileBytes": 29684977664,
+        "incrementalBytes": 10888777728,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 31.480736874999945,
-        "profileBytes": 23762014208,
-        "incrementalBytes": 10847670272,
-        "units": 1234
+        "seconds": 25.43075770800002,
+        "profileBytes": 7462916096,
+        "incrementalBytes": 2244460544,
+        "units": 920
       }
     },
     {
@@ -1354,17 +1354,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 16.312811749999877,
-        "profileBytes": 29900619776,
-        "incrementalBytes": 10840715264,
+        "seconds": 12.01690699999989,
+        "profileBytes": 29925597184,
+        "incrementalBytes": 10884820992,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 16.37759254100011,
-        "profileBytes": 23757623296,
-        "incrementalBytes": 10843287552,
-        "units": 1234
+        "seconds": 12.455310624999926,
+        "profileBytes": 7458091008,
+        "incrementalBytes": 2239643648,
+        "units": 920
       }
     },
     {
@@ -1379,17 +1379,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 13.761948459000093,
-        "profileBytes": 30025175040,
-        "incrementalBytes": 10835869696,
+        "seconds": 10.403207374999997,
+        "profileBytes": 30047346688,
+        "incrementalBytes": 10877169664,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 15.832029667000054,
-        "profileBytes": 23765270528,
-        "incrementalBytes": 10837053440,
-        "units": 1234
+        "seconds": 10.248289708000142,
+        "profileBytes": 7451529216,
+        "incrementalBytes": 2232807424,
+        "units": 920
       }
     },
     {
@@ -1404,17 +1404,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 16.373187832999974,
-        "profileBytes": 30256930816,
-        "incrementalBytes": 10842157056,
+        "seconds": 11.649309165999991,
+        "profileBytes": 30279643136,
+        "incrementalBytes": 10883997696,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 17.540289332999848,
-        "profileBytes": 23757795328,
-        "incrementalBytes": 10842935296,
-        "units": 1234
+        "seconds": 12.596694957999977,
+        "profileBytes": 7458824192,
+        "incrementalBytes": 2239852544,
+        "units": 920
       }
     },
     {
@@ -1429,17 +1429,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 11.594776667000028,
-        "profileBytes": 30247272448,
-        "incrementalBytes": 10825768960,
+        "seconds": 8.202075542000122,
+        "profileBytes": 30266298368,
+        "incrementalBytes": 10864463872,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 11.796750332999974,
-        "profileBytes": 23729573888,
-        "incrementalBytes": 10825048064,
-        "units": 1234
+        "seconds": 8.50090045899991,
+        "profileBytes": 7440429056,
+        "incrementalBytes": 2221432832,
+        "units": 920
       }
     },
     {
@@ -1454,17 +1454,17 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 15.375023290999932,
-        "profileBytes": 30447923200,
-        "incrementalBytes": 10833588224,
+        "seconds": 12.74741729100002,
+        "profileBytes": 30467604480,
+        "incrementalBytes": 10872107008,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 16.506830917000073,
-        "profileBytes": 23734562816,
-        "incrementalBytes": 10833166336,
-        "units": 1234
+        "seconds": 12.963743124999805,
+        "profileBytes": 7447728128,
+        "incrementalBytes": 2228903936,
+        "units": 920
       }
     },
     {
@@ -1479,19 +1479,94 @@
       },
       "plain": {
         "exitCode": 0,
-        "seconds": 33.9407539580001,
-        "profileBytes": 31344660480,
-        "incrementalBytes": 10864345088,
+        "seconds": 30.67958874999988,
+        "profileBytes": 31388168192,
+        "incrementalBytes": 10906238976,
         "units": 1234
       },
       "gc": {
         "exitCode": 0,
-        "seconds": 39.16539904099982,
-        "profileBytes": 23739318272,
-        "incrementalBytes": 10853163008,
-        "units": 1234
+        "seconds": 31.37885691699991,
+        "profileBytes": 7483965440,
+        "incrementalBytes": 2262335488,
+        "units": 920
+      }
+    },
+    {
+      "step": 59,
+      "commit": "e6ab229a55780cd3c7b9490a52f1245d5c5c2af9",
+      "committedAt": "2026-11-22T11:30:58+01:00",
+      "subject": "fix(prompt): restore the clock in the fallback right prompt (#19613)",
+      "changes": {
+        "files": 6,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.487751500000012,
+        "profileBytes": 31916670976,
+        "incrementalBytes": 11067904000,
+        "units": 1237
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.145840041999937,
+        "profileBytes": 8010387456,
+        "incrementalBytes": 2423906304,
+        "units": 923
+      }
+    },
+    {
+      "step": 60,
+      "commit": "3b036537d251b7025a36c1cfc096bdbeac0bd79d",
+      "committedAt": "2026-11-22T11:31:41+01:00",
+      "subject": "fix(config): let the prompt indicators take a closure again (#19612)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.156316417000024,
+        "profileBytes": 32676438016,
+        "incrementalBytes": 11095175168,
+        "units": 1237
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.983506500000136,
+        "profileBytes": 8036282368,
+        "incrementalBytes": 2450325504,
+        "units": 923
+      }
+    },
+    {
+      "step": 61,
+      "commit": "fed6d48c1822833b85e9a81705a471fbab6f7a06",
+      "committedAt": "2026-11-22T12:27:28+01:00",
+      "subject": "build(deps): bump url to 2.5.9 to clear RUSTSEC-2026-0592 (#19632)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.994720207999926,
+        "profileBytes": 34324193280,
+        "incrementalBytes": 11985293312,
+        "units": 1246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.09358437499986,
+        "profileBytes": 7433043968,
+        "incrementalBytes": 2203275264,
+        "units": 917
       }
     }
   ],
-  "stoppedEarly": "9.9 GiB free before step 59, under the 10 GiB minimum"
+  "stoppedEarly": "9.5 GiB free before step 62, under the 10 GiB minimum"
 }
