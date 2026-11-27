@@ -94,14 +94,25 @@ directory, so they are what ages artifacts: recompiling after an edit, or switch
 configurations and branches cargo-gc has already seen, ages nothing. Units last used many
 dependency bumps ago go; the build for the branch you switch back to stays.
 
+**Object files of earlier compiles.** On macOS, debug builds keep each codegen unit's object
+file next to a unit's outputs, for debuggers and backtraces (`split-debuginfo=unpacked`), and
+rustc names them per invocation and never deletes the old ones. So every recompile after a
+source change leaves another full set of objects in a unit that is still in use: in
+[nushell](https://github.com/nushell/nushell), 24 commits that only changed source grew
+`target/debug` by 2.7 GiB without adding a unit. cargo-gc removes the sets of
+earlier invocations from every unit it keeps, as soon as a later one finished. A set is
+current when one of its objects was written after the unit's last compile started; when
+that cannot be told, everything is kept.
+
 **Safety.** The worst a removal can do is cost a rebuild: Cargo checks every unit's
 fingerprint, and rebuilds whatever is missing.
 
 - Artifacts are removed only while cargo-gc holds Cargo's locks on the profile directory, and
   never while Cargo is building in it. Each unit is moved out in one rename, its fingerprint
   first, so Cargo never sees half a unit.
-- Only units and incremental caches it recognizes are touched: never uplifted binaries,
-  `target/doc`, or anything else in `target/`.
+- Only units and incremental caches it recognizes are touched, and inside units it keeps,
+  only object files of earlier rustc invocations: never uplifted binaries, `target/doc`, or
+  anything else in `target/`.
 - What cargo-gc knows is kept in `<profile>/.cargo-gc/`. If that is lost or unreadable,
   cargo-gc starts over: it adopts what is on disk and removes nothing until it has seen
   generations of its own.
@@ -127,6 +138,8 @@ which grows with its size. Any build that compiles something hides it.
   out and are rebuilt when next needed. The usual case is rust-analyzer's `cargo check`; give
   it its own directory with `"rust-analyzer.cargo.targetDir": true`, or run its check through
   `cargo gc` with `rust-analyzer.check.overrideCommand`.
+- A binary built before a crate it uses was recompiled, and not rebuilt since, loses the
+  debug info of that crate's code, as its objects go: rebuild it to debug it.
 - An incremental cache counts as used when rustc writes it. A crate that is not recompiled
   for `--keep` generations loses its cache, and compiles once from scratch when next edited.
 - The `cargo-gc` name on crates.io is held by a placeholder, so install from Git.

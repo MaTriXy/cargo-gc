@@ -8,6 +8,7 @@ mod cargo_log;
 mod cli;
 mod gc;
 mod layout;
+mod objects;
 mod report;
 mod state;
 mod store;

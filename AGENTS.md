@@ -15,7 +15,8 @@ with the other build directory layout, e.g.
 
 Invariants that must hold (see src/store.rs and its property tests):
 - Removing an artifact may only ever cost a rebuild; never remove what is not a recognized unit
-  or incremental cache, and never remove while Cargo holds the profile directory's locks.
+  or incremental cache, or, inside a kept unit, an object file of a superseded rustc
+  invocation (src/objects.rs), and never remove while Cargo holds the profile directory's locks.
 - Without a size cap, nothing used within the last `keep` generations is removed; the current
   generation is never removed.
 - Cargo's stderr passes through byte for byte, except the log lines cargo-gc asked for.

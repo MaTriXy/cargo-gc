@@ -6,7 +6,8 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
-use crate::layout::{self, ArtifactId, DiskArtifact};
+use crate::layout::{self, ArtifactId, DiskArtifact, UnitId};
+use crate::objects;
 use crate::state::{self, GcDir, Measured, State};
 use crate::store::{Generation, Observation, Retention};
 
@@ -41,6 +42,15 @@ pub enum LastUsed {
     Never,
 }
 
+/// The object files of earlier rustc invocations in one unit that was kept.
+#[derive(Debug, Clone)]
+pub struct Superseded {
+    pub unit: UnitId,
+    pub files: Vec<PathBuf>,
+    /// What removing them frees: hard links to files that stay free nothing.
+    pub bytes: u64,
+}
+
 /// What collecting a profile directory did.
 #[derive(Debug)]
 pub struct Report {
@@ -50,6 +60,8 @@ pub struct Report {
     pub kept: usize,
     /// What was removed, or would be with `dry_run`.
     pub removals: Vec<Removal>,
+    /// Superseded object files removed, or that would be, from units that were kept.
+    pub superseded: Vec<Superseded>,
     /// Removal was due but Cargo held the profile directory.
     pub busy: bool,
     pub dry_run: bool,
@@ -75,30 +87,34 @@ pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Sett
     let looked_at = SystemTime::now();
     let disk = scan_disk(profile)?;
     let mut removals = observe_and_plan(&mut state, &disk, run, settings.retention);
+    let superseded = plan_superseded(profile, &removals)?;
     state.observed_at = Some(looked_at);
     let generation = state.store.generation();
-    let report = |removals, kept, busy, warnings| Report {
+    let report = |removals, superseded, kept, busy, warnings| Report {
         profile: profile.into(),
         generation,
         kept,
         removals,
+        superseded,
         busy,
         dry_run: false,
         warnings,
     };
 
+    let due = !removals.is_empty() || !superseded.is_empty();
     let cargo_locks = match cargo_locks {
-        Some(locks) if !removals.is_empty() => locks,
+        Some(locks) if due => locks,
         held_by_cargo => {
             state.save(&gc_dir.state_file())?;
-            let busy = held_by_cargo.is_none() && !removals.is_empty();
-            return Ok(report(removals, disk.len(), busy, warnings));
+            let busy = held_by_cargo.is_none() && due;
+            return Ok(report(removals, superseded, disk.len(), busy, warnings));
         }
     };
 
     let trash = Trash::new(gc_dir.trash());
     let planned: Vec<ArtifactId> = removals.iter().map(|removal| removal.artifact.clone()).collect();
     let removed = move_to_trash(&planned, &disk, &trash, &mut warnings);
+    let superseded = remove_superseded(superseded, &mut warnings);
     drop(cargo_locks);
     removals.retain(|removal| removed.contains(&removal.artifact));
     state.store.forget(&removed);
@@ -108,7 +124,7 @@ pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Sett
         warnings.push(format!("could not empty {}: {err}", trash.dir.display()));
     }
     remove_empty_package_dirs(profile, &removed);
-    Ok(report(removals, disk.len() - removed.len(), false, warnings))
+    Ok(report(removals, superseded, disk.len() - removed.len(), false, warnings))
 }
 
 /// What collecting would remove, without writing anything. A profile directory cargo-gc
@@ -118,11 +134,13 @@ fn dry_run(profile: &Path, gc_dir: &GcDir, run: Option<&RunEvidence>, retention:
     let (mut state, warnings) = load_state(gc_dir);
     let disk = scan_disk(profile)?;
     let removals = observe_and_plan(&mut state, &disk, run, retention);
+    let superseded = plan_superseded(profile, &removals)?;
     Ok(Report {
         profile: profile.into(),
         generation: state.store.generation(),
         kept: disk.len() - removals.len(),
         removals,
+        superseded,
         busy: false,
         dry_run: true,
         warnings,
@@ -227,6 +245,56 @@ fn allocated(metadata: &fs::Metadata) -> u64 {
 #[cfg(not(unix))]
 fn allocated(metadata: &fs::Metadata) -> u64 {
     metadata.len()
+}
+
+/// The superseded object files in units that stay: those of removed units go with them.
+fn plan_superseded(profile: &Path, removals: &[Removal]) -> io::Result<Vec<Superseded>> {
+    let removed: BTreeSet<&UnitId> = removals
+        .iter()
+        .filter_map(|removal| match &removal.artifact {
+            ArtifactId::Unit(unit) => Some(unit),
+            ArtifactId::Incremental(_) => None,
+        })
+        .collect();
+    Ok(objects::scan(profile)?
+        .into_iter()
+        .filter(|unit| !removed.contains(&unit.unit))
+        .filter_map(|unit| {
+            let files: Vec<PathBuf> =
+                objects::superseded(&unit).into_iter().map(|object| object.path.clone()).collect();
+            if files.is_empty() {
+                return None;
+            }
+            let bytes = objects::freed_bytes(&files.iter().map(PathBuf::as_path).collect::<Vec<_>>());
+            Some(Superseded { unit: unit.unit, files, bytes })
+        })
+        .collect())
+}
+
+/// Deletes superseded object files. Cargo never reads them, so each file can go on its own;
+/// a unit where any could not counts as freeing nothing, so the report never overstates.
+fn remove_superseded(planned: Vec<Superseded>, warnings: &mut Vec<String>) -> Vec<Superseded> {
+    planned
+        .into_iter()
+        .filter_map(|mut set| {
+            let mut failed = 0;
+            set.files.retain(|path| match fs::remove_file(path) {
+                Ok(()) => true,
+                Err(err) if err.kind() == io::ErrorKind::NotFound => false,
+                Err(err) => {
+                    if failed == 0 {
+                        warnings.push(format!("left object files of {} behind: {}: {err}", set.unit, path.display()));
+                    }
+                    failed += 1;
+                    false
+                }
+            });
+            if failed > 0 {
+                set.bytes = 0;
+            }
+            (!set.files.is_empty()).then_some(set)
+        })
+        .collect()
 }
 
 /// Moves each planned artifact into the trash, its fingerprint first. Returns the artifacts

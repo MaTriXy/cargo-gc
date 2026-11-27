@@ -35,8 +35,10 @@ impl Printer {
         let profile = display(&report.profile);
         let (units, caches): (Vec<_>, Vec<_>) =
             report.removals.iter().partition(|removal| matches!(removal.artifact, ArtifactId::Unit(_)));
-        let bytes: u64 = report.removals.iter().map(|removal| removal.bytes).sum();
-        let what = describe(units.len(), caches.len(), bytes);
+        let objects: usize = report.superseded.iter().map(|set| set.files.len()).sum();
+        let bytes: u64 = report.removals.iter().map(|removal| removal.bytes).sum::<u64>()
+            + report.superseded.iter().map(|set| set.bytes).sum::<u64>();
+        let what = describe(units.len(), caches.len(), objects, bytes);
 
         if report.dry_run || self.verbosity == Verbosity::Verbose {
             for removal in &report.removals {
@@ -48,10 +50,16 @@ impl Printer {
                 };
                 self.status(status, &format!("{} ({}, {last_used})", removal.artifact, human_bytes(removal.bytes)));
             }
+            for set in &report.superseded {
+                let status = if report.dry_run { "Would remove" } else { "Removing" };
+                let files = set.files.len();
+                let noun = if files == 1 { "object file" } else { "object files" };
+                self.status(status, &format!("{files} superseded {noun} of {} ({})", set.unit, human_bytes(set.bytes)));
+            }
         }
         let generation = report.generation.get();
         let kept = report.kept;
-        if report.removals.is_empty() {
+        if report.removals.is_empty() && report.superseded.is_empty() {
             if self.verbosity != Verbosity::Quiet || report.dry_run {
                 self.status(
                     "Clean",
@@ -82,7 +90,7 @@ impl Printer {
     }
 }
 
-fn describe(units: usize, caches: usize, bytes: u64) -> String {
+fn describe(units: usize, caches: usize, objects: usize, bytes: u64) -> String {
     let plural = |n: usize, one: &str, many: &str| format!("{n} {}", if n == 1 { one } else { many });
     let mut parts = Vec::new();
     if units > 0 {
@@ -91,7 +99,15 @@ fn describe(units: usize, caches: usize, bytes: u64) -> String {
     if caches > 0 {
         parts.push(plural(caches, "incremental cache", "incremental caches"));
     }
-    format!("{}, {}", parts.join(" and "), human_bytes(bytes))
+    if objects > 0 {
+        parts.push(plural(objects, "superseded object file", "superseded object files"));
+    }
+    let listed = match parts.split_last() {
+        Some((last, [])) => last.clone(),
+        Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
+        None => String::new(),
+    };
+    format!("{listed}, {}", human_bytes(bytes))
 }
 
 /// Like Cargo: `1.4GiB`.
@@ -137,7 +153,9 @@ mod tests {
 
     #[test]
     fn removals_are_described_by_kind() {
-        assert_eq!(describe(1, 0, 1024), "1 stale unit, 1.0KiB");
-        assert_eq!(describe(3, 2, 0), "3 stale units and 2 incremental caches, 0B");
+        assert_eq!(describe(1, 0, 0, 1024), "1 stale unit, 1.0KiB");
+        assert_eq!(describe(3, 2, 0, 0), "3 stale units and 2 incremental caches, 0B");
+        assert_eq!(describe(0, 0, 256, 1 << 20), "256 superseded object files, 1.0MiB");
+        assert_eq!(describe(3, 1, 1, 0), "3 stale units, 1 incremental cache and 1 superseded object file, 0B");
     }
 }

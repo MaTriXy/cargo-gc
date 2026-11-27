@@ -10,6 +10,9 @@ The first version.
   oldest generations while a profile directory is over a size. `--unused` removes what no
   command run through cargo gc has used, to reclaim space in a build directory that grew
   before it. `cargo gc` alone collects without building.
+- Object files that later rustc invocations superseded are removed from the units that stay:
+  on macOS, debug builds keep every compile's object files, so editing and rebuilding grew a
+  build directory without bound.
 - Removal only ever costs a rebuild: only recognized units and incremental caches go, only
   while cargo-gc holds Cargo's locks on the profile directory, one rename per unit,
   fingerprint first.

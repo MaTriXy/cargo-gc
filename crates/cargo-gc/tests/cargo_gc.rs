@@ -5,6 +5,8 @@
 //! (and so the other build directory layout), for example:
 //! `CARGO_GC_TEST_CARGO=$(rustup which --toolchain 1.99.1 cargo) cargo test`.
 
+#[cfg(unix)]
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -83,6 +85,37 @@ impl Project {
             .filter(|name| name.strip_prefix(package).and_then(|rest| rest.strip_prefix('-')).is_some_and(is_hash))
             .count();
         split + flat
+    }
+}
+
+#[cfg(unix)]
+impl Project {
+    /// The rustc invocations whose object files each unit holds, by unit: object files are
+    /// `<crate>[-<hash>].<cgu>.<invocation>.rcgu.o`, in a unit's `out/` or the shared `deps/`.
+    fn object_invocations(&self) -> BTreeMap<String, BTreeSet<String>> {
+        let mut units: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        let mut add = |unit: String, name: &str| {
+            let Some(stem) = name.strip_suffix(".rcgu.o") else { return };
+            let Some((_, invocation)) = stem.rsplit_once('.') else { return };
+            units.entry(unit).or_default().insert(invocation.to_owned());
+        };
+        let files = |dir: PathBuf| -> Vec<String> {
+            fs::read_dir(dir)
+                .map(|entries| entries.flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect())
+                .unwrap_or_default()
+        };
+        for package in files(self.profile().join("build")) {
+            for hash in files(self.profile().join("build").join(&package)) {
+                for name in files(self.profile().join("build").join(&package).join(&hash).join("out")) {
+                    add(format!("{package}/{hash}"), &name);
+                }
+            }
+        }
+        for name in files(self.profile().join("deps")) {
+            let unit = name.split('.').next().unwrap_or_default().to_owned();
+            add(unit, &name);
+        }
+        units
     }
 }
 
@@ -292,4 +325,47 @@ fn in_a_terminal_cargo_still_colors_its_output() {
     for leak in ["fingerprint", "Caused by", "DEBUG"] {
         assert!(!stderr.contains(leak), "{leak:?} leaked: {stderr:?}");
     }
+}
+
+/// With `split-debuginfo=unpacked`, macOS's default for debug builds, every recompile leaves
+/// the previous invocation's object files in the unit. cargo gc removes those, keeps the
+/// current ones, and the program still builds and runs.
+#[cfg(unix)]
+#[test]
+fn object_files_of_earlier_compiles_are_collected() {
+    let project = Project::new();
+    let unpacked = |program: PathBuf, args: &[&str]| {
+        Run(project.command(program).args(args).env("CARGO_PROFILE_DEV_SPLIT_DEBUGINFO", "unpacked").output().unwrap())
+    };
+    let gc = || PathBuf::from(env!("CARGO_BIN_EXE_cargo-gc"));
+    unpacked(cargo(), &["build"]).ok();
+    project.write("app/src/main.rs", "fn main() {\n    println!(\"{}\", dep::value() * 10);\n}\n");
+    project.write("dep/src/lib.rs", "pub fn value() -> u32 {\n    if cfg!(feature = \"extra\") { 3 } else { 4 }\n}\n");
+    unpacked(cargo(), &["build"]).ok();
+    let before = project.object_invocations();
+    let accumulated = before.values().filter(|invocations| invocations.len() > 1).count();
+    if accumulated == 0 {
+        // rustc deletes earlier objects on this platform, or names them all alike.
+        if cfg!(target_os = "macos") {
+            panic!("macOS rustc should leave earlier objects: {before:?}");
+        }
+        return;
+    }
+
+    let dry = unpacked(gc(), &["gc", "--dry-run"]).ok();
+    assert!(dry.stderr().contains("superseded object file"), "{}", dry.stderr());
+    assert_eq!(project.object_invocations(), before);
+
+    let collected = unpacked(gc(), &["gc", "build"]).ok();
+    assert!(collected.stderr().contains("superseded object file"), "{}", collected.stderr());
+    let after = project.object_invocations();
+    assert_eq!(after.keys().collect::<Vec<_>>(), before.keys().collect::<Vec<_>>(), "a unit lost all its objects");
+    for (unit, invocations) in &after {
+        assert_eq!(invocations.len(), 1, "{unit} still has objects of {invocations:?}");
+        assert!(before[unit].contains(invocations.iter().next().unwrap()));
+    }
+
+    let run = unpacked(gc(), &["gc", "run"]).ok();
+    assert_eq!(run.stdout(), "40\n");
+    assert!(!run.stderr().contains("Compiling"), "collecting objects made Cargo rebuild:\n{}", run.stderr());
 }

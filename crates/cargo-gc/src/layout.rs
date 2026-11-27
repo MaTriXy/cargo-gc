@@ -132,7 +132,7 @@ pub fn unit_of_fingerprint(path: &Path) -> Option<(PathBuf, UnitId)> {
 }
 
 /// Splits `<package>-<hash>`.
-fn split_package_hash(name: &str) -> Option<(&str, UnitHash)> {
+pub(crate) fn split_package_hash(name: &str) -> Option<(&str, UnitHash)> {
     let (package, hash) = name.rsplit_once('-')?;
     if package.is_empty() {
         return None;
@@ -276,7 +276,7 @@ pub fn profile_dirs(build_dir: &Path) -> io::Result<Vec<PathBuf>> {
 
 /// Maps `f` over `items`, in order, on a few threads: scanning a build directory is mostly
 /// waiting for the file system, one stat at a time.
-fn parallel_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
+pub(crate) fn parallel_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
     const MAX_THREADS: usize = 8;
     let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(MAX_THREADS);
     let chunk_len = items.len().div_ceil(threads).max(1);
@@ -288,7 +288,7 @@ fn parallel_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Ve
     })
 }
 
-fn entries(dir: &Path) -> io::Result<Vec<fs::DirEntry>> {
+pub(crate) fn entries(dir: &Path) -> io::Result<Vec<fs::DirEntry>> {
     match fs::read_dir(dir) {
         Ok(read) => read.collect(),
         Err(err) if err.kind() == io::ErrorKind::NotFound => Ok(Vec::new()),
@@ -297,7 +297,7 @@ fn entries(dir: &Path) -> io::Result<Vec<fs::DirEntry>> {
 }
 
 /// The directories in `dir`, not following symlinks.
-fn subdirectories(dir: &Path) -> io::Result<Vec<PathBuf>> {
+pub(crate) fn subdirectories(dir: &Path) -> io::Result<Vec<PathBuf>> {
     let mut dirs = Vec::new();
     for entry in entries(dir)? {
         if entry.file_type()?.is_dir() {
