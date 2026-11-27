@@ -2,8 +2,10 @@
 //!
 //! With `split-debuginfo=unpacked`, the default for debug builds on macOS, rustc keeps each
 //! codegen unit's object file next to a unit's outputs, for debuggers and backtraces to read
-//! debug info from. It names them `<crate>[-<hash>].<cgu>.<invocation>.rcgu.o`, with a suffix
-//! that differs per invocation, and never deletes an earlier invocation's. So every recompile
+//! debug info from. With incremental compilation, also on by default for debug builds, it
+//! names them `<crate>[-<hash>].<cgu>.<invocation>.rcgu.o`, with a suffix that differs per
+//! invocation, and never deletes an earlier invocation's; without, each compile overwrites
+//! `<crate>.<crate>.<hash>-cgu.<n>.rcgu.o`, which this module leaves alone. So every recompile
 //! of a crate, after any change to its sources, leaves another full set of objects in the
 //! same unit: a unit cargo-gc keeps, because builds still use it.
 //!

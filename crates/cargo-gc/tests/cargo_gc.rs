@@ -327,15 +327,21 @@ fn in_a_terminal_cargo_still_colors_its_output() {
     }
 }
 
-/// With `split-debuginfo=unpacked`, macOS's default for debug builds, every recompile leaves
-/// the previous invocation's object files in the unit. cargo gc removes those, keeps the
+/// With incremental compilation and `split-debuginfo=unpacked`, both macOS's defaults for debug
+/// builds, every recompile leaves the previous invocation's object files in the unit. cargo gc removes those, keeps the
 /// current ones, and the program still builds and runs.
 #[cfg(unix)]
 #[test]
 fn object_files_of_earlier_compiles_are_collected() {
     let project = Project::new();
     let unpacked = |program: PathBuf, args: &[&str]| {
-        Run(project.command(program).args(args).env("CARGO_PROFILE_DEV_SPLIT_DEBUGINFO", "unpacked").output().unwrap())
+        Run(project
+            .command(program)
+            .args(args)
+            .env("CARGO_PROFILE_DEV_SPLIT_DEBUGINFO", "unpacked")
+            .env("CARGO_INCREMENTAL", "1")
+            .output()
+            .unwrap())
     };
     let gc = || PathBuf::from(env!("CARGO_BIN_EXE_cargo-gc"));
     unpacked(cargo(), &["build"]).ok();
