@@ -396,6 +396,14 @@ fn object_files_of_earlier_compiles_are_collected() {
     let run = unpacked(gc(), &["gc", "run"]).ok();
     assert_eq!(run.stdout(), "40\n");
     assert!(!run.stderr().contains("Compiling"), "collecting objects made Cargo rebuild:\n{}", run.stderr());
+
+    // Through cargo gc, a run looks in the units it compiled again.
+    project.write("app/src/main.rs", "fn main() {\n    println!(\"{}\", dep::value() * 100);\n}\n");
+    let rebuilt = unpacked(gc(), &["gc", "build"]).ok();
+    assert!(rebuilt.stderr().contains("superseded object file"), "{}", rebuilt.stderr());
+    for (unit, invocations) in project.object_invocations() {
+        assert_eq!(invocations.len(), 1, "{unit} still has objects of {invocations:?}");
+    }
 }
 
 /// A dependency's new version outdates its old one, everything built on it, and their

@@ -83,6 +83,9 @@ pub struct State {
     pub packages: BTreeMap<UnitId, PackageVersion>,
     /// The lock files runs built from, each with the rustc hashes its last run built with.
     pub workspaces: BTreeMap<PathBuf, BTreeSet<u64>>,
+    /// A digest of what finding outdated units depends on, when they were last found and
+    /// removed: while it holds, there are none to find.
+    pub outdated_checked: Option<u64>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -93,6 +96,8 @@ struct StateFile {
     artifacts: Vec<ArtifactRecord>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     workspaces: Vec<WorkspaceRecord>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    outdated_checked: Option<u64>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -161,6 +166,7 @@ impl State {
             sizes,
             packages,
             workspaces: file.workspaces.into_iter().map(|record| (record.lock, record.rustc)).collect(),
+            outdated_checked: file.outdated_checked,
         }
     }
 
@@ -194,6 +200,7 @@ impl State {
             observed_at_ns: self.observed_at.and_then(unix_nanos),
             artifacts,
             workspaces,
+            outdated_checked: self.outdated_checked,
         };
         let bytes = serde_json::to_vec(&file).map_err(io::Error::other)?;
         let tmp = path.with_extension(format!("json.tmp-{}", std::process::id()));

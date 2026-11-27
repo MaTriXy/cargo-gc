@@ -80,23 +80,42 @@ pub fn superseded(unit: &UnitObjects) -> Vec<&Object> {
     unit.objects.iter().filter(|object| !current.contains(object.invocation.as_str())).collect()
 }
 
-/// Every unit in `profile` with objects from more than one invocation, in both layouts.
-pub fn scan(profile: &Path) -> io::Result<Vec<UnitObjects>> {
-    let mut units = scan_split(profile)?;
-    units.extend(scan_flat(profile)?);
+/// Which units to look in. Earlier invocations' objects only appear when rustc compiles a
+/// unit again, so after a run, the units written since the previous one looked are enough.
+#[derive(Debug, Clone, Copy)]
+pub enum Scope<'a> {
+    All,
+    Only(&'a BTreeSet<UnitId>),
+}
+
+/// Every unit in `scope` with objects from more than one invocation, in both layouts.
+pub fn scan(profile: &Path, scope: Scope) -> io::Result<Vec<UnitObjects>> {
+    let mut units = scan_split(profile, scope)?;
+    units.extend(scan_flat(profile, scope)?);
     Ok(units)
 }
 
 /// `build/<package>/<hash>/out/`, with `fingerprint/invoked.timestamp` beside it.
-fn scan_split(profile: &Path) -> io::Result<Vec<UnitObjects>> {
+fn scan_split(profile: &Path, scope: Scope) -> io::Result<Vec<UnitObjects>> {
     let mut unit_dirs = Vec::new();
-    for package_dir in layout::subdirectories(&profile.join("build"))? {
-        let Some(package) = package_dir.file_name().and_then(|name| name.to_str()) else { continue };
-        for unit_dir in layout::subdirectories(&package_dir)? {
-            let Some(hash) = unit_dir.file_name().and_then(|name| name.to_str()).and_then(UnitHash::parse) else {
-                continue;
-            };
-            unit_dirs.push((UnitId { layout: Layout::Split, package: package.to_owned(), hash }, unit_dir));
+    match scope {
+        Scope::Only(units) => {
+            for unit in units.iter().filter(|unit| unit.layout == Layout::Split) {
+                let dir = profile.join("build").join(&unit.package).join(unit.hash.as_str());
+                unit_dirs.push((unit.clone(), dir));
+            }
+        }
+        Scope::All => {
+            for package_dir in layout::subdirectories(&profile.join("build"))? {
+                let Some(package) = package_dir.file_name().and_then(|name| name.to_str()) else { continue };
+                for unit_dir in layout::subdirectories(&package_dir)? {
+                    let Some(hash) = unit_dir.file_name().and_then(|name| name.to_str()).and_then(UnitHash::parse)
+                    else {
+                        continue;
+                    };
+                    unit_dirs.push((UnitId { layout: Layout::Split, package: package.to_owned(), hash }, unit_dir));
+                }
+            }
         }
     }
     let found = layout::parallel_map(&unit_dirs, |(unit, dir)| -> io::Result<Option<UnitObjects>> {
@@ -113,12 +132,24 @@ fn scan_split(profile: &Path) -> io::Result<Vec<UnitObjects>> {
 }
 
 /// `deps/` and `examples/`, shared by every unit, with `.fingerprint/<package>-<hash>/`.
-fn scan_flat(profile: &Path) -> io::Result<Vec<UnitObjects>> {
+fn scan_flat(profile: &Path, scope: Scope) -> io::Result<Vec<UnitObjects>> {
+    let wanted: Option<BTreeSet<&UnitHash>> = match scope {
+        Scope::All => None,
+        Scope::Only(units) => {
+            Some(units.iter().filter(|unit| unit.layout == Layout::Flat).map(|unit| &unit.hash).collect())
+        }
+    };
+    if wanted.as_ref().is_some_and(BTreeSet::is_empty) {
+        return Ok(Vec::new());
+    }
     let mut files: BTreeMap<UnitHash, Vec<(PathBuf, ObjectName)>> = BTreeMap::new();
     for dir in ["deps", "examples"] {
         for entry in layout::entries(&profile.join(dir))? {
             let Some(name) = entry.file_name().to_str().and_then(ObjectName::parse) else { continue };
             let Some(hash) = name.unit_hash.clone() else { continue };
+            if wanted.as_ref().is_some_and(|wanted| !wanted.contains(&hash)) {
+                continue;
+            }
             files.entry(hash).or_default().push((entry.path(), name));
         }
     }

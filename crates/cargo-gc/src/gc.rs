@@ -1,7 +1,9 @@
 //! Collecting one profile directory: observe what a run used, plan, and remove.
 
+use std::collections::hash_map::DefaultHasher;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::hash::{Hash, Hasher};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
@@ -104,8 +106,9 @@ pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Sett
     let cargo_locks = state::try_lock_cargo(profile)?;
     let looked_at = SystemTime::now();
     let disk = scan_disk(profile)?;
-    let mut removals = observe_and_plan(&mut state, profile, &disk, run, settings.retention);
-    let superseded = plan_superseded(profile, &removals)?;
+    let scope = recompiled_since(&disk, run.and(state.observed_at));
+    let Plan { mut removals, checked } = observe_and_plan(&mut state, profile, &disk, run, settings.retention);
+    let superseded = plan_superseded(profile, &removals, objects_scope(&scope))?;
     state.observed_at = Some(looked_at);
     let generation = state.store.generation();
     let report = |removals, superseded, kept, busy, warnings| Report {
@@ -123,8 +126,9 @@ pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Sett
     let cargo_locks = match cargo_locks {
         Some(locks) if due => locks,
         held_by_cargo => {
-            state.save(&gc_dir.state_file())?;
             let busy = held_by_cargo.is_none() && due;
+            state.outdated_checked = if busy { None } else { checked };
+            state.save(&gc_dir.state_file())?;
             return Ok(report(removals, superseded, disk.len(), busy, warnings));
         }
     };
@@ -134,6 +138,8 @@ pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Sett
     let removed = move_to_trash(&planned, &disk, &trash, &mut warnings);
     let superseded = remove_superseded(superseded, &mut warnings);
     drop(cargo_locks);
+    let all_removed = removals.iter().all(|removal| removed.contains(&removal.artifact));
+    state.outdated_checked = if all_removed { checked } else { None };
     removals.retain(|removal| removed.contains(&removal.artifact));
     state.store.forget(&removed);
     state.sizes.retain(|artifact, _| !removed.contains(artifact));
@@ -151,8 +157,9 @@ fn dry_run(profile: &Path, gc_dir: &GcDir, run: Option<&RunEvidence>, retention:
     let _state_lock = if gc_dir.exists() { Some(gc_dir.lock()?) } else { None };
     let (mut state, warnings) = load_state(gc_dir);
     let disk = scan_disk(profile)?;
-    let removals = observe_and_plan(&mut state, profile, &disk, run, retention);
-    let superseded = plan_superseded(profile, &removals)?;
+    let scope = recompiled_since(&disk, run.and(state.observed_at));
+    let removals = observe_and_plan(&mut state, profile, &disk, run, retention).removals;
+    let superseded = plan_superseded(profile, &removals, objects_scope(&scope))?;
     Ok(Report {
         profile: profile.into(),
         generation: state.store.generation(),
@@ -175,6 +182,31 @@ fn scan_disk(profile: &Path) -> io::Result<BTreeMap<ArtifactId, DiskArtifact>> {
     Ok(layout::scan(profile)?.into_iter().map(|artifact| (artifact.id.clone(), artifact)).collect())
 }
 
+/// The units written since `since`, which a run compiled; all of them without a time.
+fn recompiled_since(disk: &BTreeMap<ArtifactId, DiskArtifact>, since: Option<SystemTime>) -> Option<BTreeSet<UnitId>> {
+    let since = since?;
+    Some(
+        disk.values()
+            .filter_map(|artifact| match &artifact.id {
+                ArtifactId::Unit(unit) if artifact.modified.is_some_and(|modified| modified >= since) => {
+                    Some(unit.clone())
+                }
+                _ => None,
+            })
+            .collect(),
+    )
+}
+
+fn objects_scope(units: &Option<BTreeSet<UnitId>>) -> objects::Scope<'_> {
+    units.as_ref().map_or(objects::Scope::All, objects::Scope::Only)
+}
+
+/// What to remove, and the digest to record as checked for outdated units once all of it is.
+struct Plan {
+    removals: Vec<Removal>,
+    checked: Option<u64>,
+}
+
 /// Records the run in `state`, and plans what to remove under `retention`, with sizes.
 fn observe_and_plan(
     state: &mut State,
@@ -182,22 +214,15 @@ fn observe_and_plan(
     disk: &BTreeMap<ArtifactId, DiskArtifact>,
     run: Option<&RunEvidence>,
     retention: Retention,
-) -> Vec<Removal> {
+) -> Plan {
     let observation = observe(disk, run, state.observed_at);
     state.store.observe(&observation, ArtifactId::starts_generation);
     state.sizes.retain(|artifact, _| disk.contains_key(artifact));
-    let units: Vec<UnitId> = disk
-        .keys()
-        .filter_map(|artifact| match artifact {
-            ArtifactId::Unit(unit) => Some(unit.clone()),
-            ArtifactId::Incremental(_) => None,
-        })
-        .collect();
-    let fingerprints = fingerprint::read_all(profile, &units);
-    state.packages.retain(|unit, _| fingerprints.contains_key(unit));
+    state.packages.retain(|unit, _| disk.contains_key(&ArtifactId::Unit(unit.clone())));
     if let Some(run) = run {
-        learn(state, run, &fingerprints);
+        learn(state, profile, disk, run);
     }
+    let current = current(state);
     if retention.max_bytes.is_some() {
         for artifact in disk.values() {
             size_of(artifact, &mut state.sizes);
@@ -218,28 +243,66 @@ fn observe_and_plan(
             (artifact, Why::Aged(last_used))
         })
         .collect();
-    planned.extend(plan_outdated(state, disk, &fingerprints, &observation.used, &planned));
-    planned
+    // Outdated units and extra caches follow from which units and caches there are and what
+    // is current: while those are as they were when none were left, there are none.
+    let inputs = digest(disk.keys(), &current);
+    let checked = if state.outdated_checked == Some(inputs) {
+        // Removing aged units can leave a crate more caches than units.
+        planned.is_empty().then_some(inputs)
+    } else {
+        let units: Vec<UnitId> = disk
+            .keys()
+            .filter_map(|artifact| match artifact {
+                ArtifactId::Unit(unit) => Some(unit.clone()),
+                ArtifactId::Incremental(_) => None,
+            })
+            .collect();
+        let fingerprints = fingerprint::read_all(profile, &units);
+        planned.extend(plan_outdated(state, &current, disk, &fingerprints, &observation.used, &planned));
+        let removed: BTreeSet<&ArtifactId> = planned.iter().map(|(artifact, _)| artifact).collect();
+        Some(digest(disk.keys().filter(|artifact| !removed.contains(artifact)), &current))
+    };
+    let removals = planned
         .into_iter()
         .map(|(artifact, why)| Removal { bytes: size_of(&disk[&artifact], &mut state.sizes), why, artifact })
-        .collect()
+        .collect();
+    Plan { removals, checked }
 }
 
+fn digest<'a>(artifacts: impl Iterator<Item = &'a ArtifactId>, current: &Current) -> u64 {
+    let mut hasher = DefaultHasher::new();
+    for artifact in artifacts {
+        artifact.hash(&mut hasher);
+    }
+    current.hash(&mut hasher);
+    hasher.finish()
+}
+
+/// How many of a run's most recently compiled units say which toolchain built them: a build
+/// rebuilds everything with a new one, so its newest units are built by the one it used.
+const TOOLCHAIN_WITNESSES: usize = 8;
+
 /// Records what the run showed: its units' package versions, the lock files it built from,
-/// and that they now build with the toolchain its units were built by.
-fn learn(state: &mut State, run: &RunEvidence, fingerprints: &BTreeMap<UnitId, Fingerprint>) {
+/// and that they now build with the toolchain its newest units were built by.
+fn learn(state: &mut State, profile: &Path, disk: &BTreeMap<ArtifactId, DiskArtifact>, run: &RunEvidence) {
     for (unit, package) in &run.packages {
-        if fingerprints.contains_key(unit) {
+        if disk.contains_key(&ArtifactId::Unit(unit.clone())) {
             state.packages.insert(unit.clone(), package.clone());
         }
     }
-    let rustc: BTreeSet<u64> = run
+    let mut newest: Vec<(Option<SystemTime>, &UnitId)> = run
         .used
         .iter()
         .filter_map(|artifact| match artifact {
-            ArtifactId::Unit(unit) => fingerprints.get(unit)?.rustc,
+            ArtifactId::Unit(unit) => Some((disk.get(artifact)?.modified, unit)),
             ArtifactId::Incremental(_) => None,
         })
+        .collect();
+    newest.sort_by(|a, b| b.cmp(a));
+    let rustc: BTreeSet<u64> = newest
+        .iter()
+        .take(TOOLCHAIN_WITNESSES)
+        .filter_map(|(_, unit)| fingerprint::read(&fingerprint::dir(profile, unit)).rustc)
         .collect();
     for lock in &run.lockfiles {
         let known = state.workspaces.entry(lock.clone()).or_default();
@@ -278,13 +341,13 @@ fn current(state: &mut State) -> Current {
 /// The outdated units, and the incremental caches beyond what the units left can use, of
 /// what `planned` does not already remove. Nothing `used` is planned.
 fn plan_outdated(
-    state: &mut State,
+    state: &State,
+    current: &Current,
     disk: &BTreeMap<ArtifactId, DiskArtifact>,
     fingerprints: &BTreeMap<UnitId, Fingerprint>,
     used: &BTreeSet<ArtifactId>,
     planned: &[(ArtifactId, Why)],
 ) -> Vec<(ArtifactId, Why)> {
-    let current = current(state);
     let planned: BTreeSet<&ArtifactId> = planned.iter().map(|(artifact, _)| artifact).collect();
     let facts: BTreeMap<ArtifactId, UnitFacts> = fingerprints
         .iter()
@@ -299,7 +362,7 @@ fn plan_outdated(
         })
         .collect();
     let outdated: BTreeSet<ArtifactId> =
-        outdated::outdated(&facts, &current, used).into_iter().filter(|unit| !planned.contains(unit)).collect();
+        outdated::outdated(&facts, current, used).into_iter().filter(|unit| !planned.contains(unit)).collect();
 
     let mut units_left: BTreeMap<String, usize> = BTreeMap::new();
     for (unit, fingerprint) in fingerprints {
@@ -386,7 +449,7 @@ fn allocated(metadata: &fs::Metadata) -> u64 {
 }
 
 /// The superseded object files in units that stay: those of removed units go with them.
-fn plan_superseded(profile: &Path, removals: &[Removal]) -> io::Result<Vec<Superseded>> {
+fn plan_superseded(profile: &Path, removals: &[Removal], scope: objects::Scope) -> io::Result<Vec<Superseded>> {
     let removed: BTreeSet<&UnitId> = removals
         .iter()
         .filter_map(|removal| match &removal.artifact {
@@ -394,7 +457,7 @@ fn plan_superseded(profile: &Path, removals: &[Removal]) -> io::Result<Vec<Super
             ArtifactId::Incremental(_) => None,
         })
         .collect();
-    Ok(objects::scan(profile)?
+    Ok(objects::scan(profile, scope)?
         .into_iter()
         .filter(|unit| !removed.contains(&unit.unit))
         .filter_map(|unit| {

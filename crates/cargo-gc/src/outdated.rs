@@ -44,7 +44,7 @@ pub struct UnitFacts {
 
 /// The package versions and toolchains current builds use. `None` is not known, which
 /// makes nothing outdated.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub struct Current {
     pub packages: Option<BTreeSet<PackageVersion>>,
     pub rustc: Option<BTreeSet<u64>>,
