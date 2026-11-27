@@ -98,11 +98,11 @@ dependency bumps ago go; the build for the branch you switch back to stays.
 file next to a unit's outputs, for debuggers and backtraces (`split-debuginfo=unpacked`), and
 with incremental compilation rustc names them per invocation and never deletes the old ones.
 So every recompile after a source change leaves another full set of objects in a unit that is
-still in use: in [nushell](https://github.com/nushell/nushell), 24 commits that only changed
-source grew `target/debug` by 2.7 GiB without adding a unit. cargo-gc removes the sets of
-earlier invocations from every unit it keeps, as soon as a later one finished. A set is
-current when one of its objects was written after the unit's last compile started; when that
-cannot be told, everything is kept.
+still in use: in [nushell](https://github.com/nushell/nushell), 46 commits that only changed
+source grew `target/debug` by 5.9 GiB without adding a unit; with cargo gc, by none. cargo-gc
+removes the sets of earlier invocations from every unit it keeps, as soon as a later one
+finished. A set is current when one of its objects was written after the unit's last compile
+started; when that cannot be told, everything is kept.
 
 **Safety.** The worst a removal can do is cost a rebuild: Cargo checks every unit's
 fingerprint, and rebuilds whatever is missing.
