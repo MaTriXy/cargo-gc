@@ -4,6 +4,8 @@ import skill from '../../../skills/cargo-gc/SKILL.md?raw';
 export const SITE = 'https://cargo-gc.leostera.dev';
 export const REPO = 'https://github.com/leostera/cargo-gc';
 export const installCommand = `cargo install --git ${REPO} --locked`;
+export const brewTap = `brew tap leostera/cargo-gc ${REPO}`;
+export const brewInstall = 'brew install --HEAD leostera/cargo-gc/cargo-gc';
 
 export const onboardPrompt = `Read ${SITE}/llms.txt and set me up with cargo-gc.`;
 
@@ -24,16 +26,24 @@ Run \`cargo gc --version\`. If it prints \`cargo-gc 0.1.0\` or newer, skip to Se
 
 ## Install
 
-cargo-gc installs from its Git repository with Cargo, from Rust 1.89:
+Choose one. With Cargo, from Rust 1.89:
 
 \`\`\`sh
 ${installCommand}
 cargo gc --version
 \`\`\`
 
-To upgrade, run the same command with \`--force\`.
+Or with Homebrew, on macOS or Linux, which builds it from main:
 
-Do not run \`cargo install cargo-gc\`: that name on crates.io is held by an unrelated placeholder. There are no prebuilt binaries or package-manager installs yet; do not invent a curl-to-shell installer.
+\`\`\`sh
+${brewTap}
+${brewInstall}
+cargo gc --version
+\`\`\`
+
+To upgrade, rerun the Cargo command with \`--force\`, or run \`brew upgrade --fetch-HEAD leostera/cargo-gc/cargo-gc\`. Keep only one of the two installed, so they do not shadow each other on PATH.
+
+Do not run \`cargo install cargo-gc\`: that name on crates.io is held by an unrelated placeholder. There is no tagged release or prebuilt binary yet; do not invent a curl-to-shell installer.
 
 ## Set up
 

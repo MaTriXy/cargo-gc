@@ -62,5 +62,6 @@ export function growthTable(growth: Growth): string {
         `<tr><th scope="row">${p.step}</th><td>${gib(p.plainBytes)}, ${p.plainUnits} units</td><td>${gib(p.gcBytes)}, ${p.gcUnits} units</td></tr>`,
     )
     .join('');
-  return `<table class="sr-only"><caption>${esc(growth.profile)}/ after each dependency update</caption><thead><tr><th scope="col">Update</th><th scope="col">cargo build</th><th scope="col">cargo gc build</th></tr></thead><tbody>${rows}</tbody></table>`;
+  // A table box ignores the height and overflow that hide .sr-only, so a div wraps it.
+  return `<div class="sr-only"><table><caption>${esc(growth.profile)}/ after each dependency update</caption><thead><tr><th scope="col">Update</th><th scope="col">cargo build</th><th scope="col">cargo gc build</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }

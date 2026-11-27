@@ -53,7 +53,7 @@ def formula(version: str, directory: pathlib.Path) -> str:
 
   def install
     if build.head?
-      system "cargo", "install", "--locked", "--path", "crates/cargo-gc", "--root", prefix
+      system "cargo", "install", *std_cargo_args(path: "crates/cargo-gc")
     else
       bin.install "cargo-gc"
     end
@@ -67,7 +67,8 @@ def formula(version: str, directory: pathlib.Path) -> str:
   end
 
   test do
-    assert_match "cargo-gc #{{version}}", shell_output("#{{bin}}/cargo-gc --version")
+    # A HEAD build's version is HEAD-<commit>, so match any release number.
+    assert_match(/^cargo-gc \\d+\\.\\d+\\.\\d+$/, shell_output("#{{bin}}/cargo-gc --version"))
   end
 end
 '''

@@ -33,6 +33,7 @@ class HomebrewFormula(unittest.TestCase):
         self.assertLess(linux.index("on_intel do"), linux.index("x86_64-unknown-linux-gnu"))
         self.assertLess(linux.index("on_arm do"), linux.index("aarch64-unknown-linux-gnu"))
         self.assertIn('shell_output("#{bin}/cargo-gc --version")', text)
+        self.assertIn('std_cargo_args(path: "crates/cargo-gc")', text)
 
     def test_refuses_prereleases_and_missing_archives(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -40,6 +41,22 @@ class HomebrewFormula(unittest.TestCase):
                 release_formula.formula("1.2.3-rc.1", pathlib.Path(directory))
             with self.assertRaises(FileNotFoundError):
                 release_formula.formula("1.2.3", pathlib.Path(directory))
+
+
+    def test_matches_the_formula_that_builds_from_main(self):
+        # Before the first release, Formula/cargo-gc.rb builds HEAD only; the release keeps that path.
+        head = pathlib.Path(__file__).parents[1].joinpath("Formula/cargo-gc.rb").read_text()
+        with tempfile.TemporaryDirectory() as directory:
+            for target in release_formula.TARGETS:
+                pathlib.Path(directory, f"cargo-gc-v1.2.3-{target}.tar.gz").write_bytes(b"x")
+            text = release_formula.formula("1.2.3", pathlib.Path(directory))
+        for line in [
+            'head "https://github.com/leostera/cargo-gc.git", branch: "main"',
+            'system "cargo", "install", *std_cargo_args(path: "crates/cargo-gc")',
+            'assert_match(/^cargo-gc \\d+\\.\\d+\\.\\d+$/, shell_output("#{bin}/cargo-gc --version"))',
+        ]:
+            self.assertIn(line, head)
+            self.assertIn(line, text)
 
 
 class ScoopManifest(unittest.TestCase):

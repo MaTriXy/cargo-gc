@@ -29,8 +29,9 @@ Read AGENTS.md, .github/workflows/{ci,release}.yml and scripts/ before acting.
   `## Unreleased`. `python3 scripts/release-notes.py X.Y.Z` must print it.
 - Update every install instruction together: the README, skills/cargo-gc/SKILL.md if it
   changed, and the website's onboarding (sites/cargo-gc.leostera.dev/src/onboarding.ts),
-  which after the first release can offer the Homebrew tap, the Scoop bucket and the release
-  archives besides `cargo install --git`. Change the site's tests with it.
+  which after the first release can offer the Scoop bucket and the release archives, and
+  drop `--HEAD` from `brew install`: until then Formula/cargo-gc.rb only builds main, and
+  the release replaces it with one that installs the archives. Change the site's tests with it.
 - Run `python3 scripts/check-release-version.py X.Y.Z`.
 
 ## 3. Validate and integrate

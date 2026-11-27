@@ -11,6 +11,13 @@ cargo install --git https://github.com/leostera/cargo-gc --locked
 cargo gc build
 ```
 
+Or with Homebrew, which builds it from main until the first release:
+
+```sh
+brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc
+brew install --HEAD leostera/cargo-gc/cargo-gc
+```
+
 Across [bat](https://github.com/sharkdp/bat)'s last 24 dependency updates, `target/debug` grew
 to 6.6 GiB with `cargo build`, and held 2.8 GiB with `cargo gc build`
 ([chart](https://cargo-gc.leostera.dev), [method](bench/README.md),
