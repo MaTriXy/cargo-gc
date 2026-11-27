@@ -4,14 +4,10 @@
 //! consulted, and removes the units, and incremental caches, that no recent generation used.
 //! See the README for how generations are counted and what is kept.
 
-#[cfg(not(unix))]
-compile_error!("cargo-gc supports Unix (macOS and Linux) for now");
-
 mod cargo_log;
 mod cli;
 mod gc;
 mod layout;
-mod pty;
 mod report;
 mod state;
 mod store;

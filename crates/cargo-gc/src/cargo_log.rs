@@ -13,8 +13,6 @@
 //! This depends on the wording of a debug log line, which Cargo does not promise to keep. If
 //! it changes, a run observes no units, and cargo-gc changes nothing.
 
-use std::ffi::OsStr;
-use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 
 /// The `CARGO_LOG` directive that logs each unit's fingerprint path, and little else: only
@@ -417,7 +415,20 @@ fn fingerprint_path(line: &[u8]) -> Option<PathBuf> {
     let visible = without_ansi(line)?;
     let start = find(&visible, FINGERPRINT_AT)? + FINGERPRINT_AT.len();
     let path = visible[start..].trim_ascii_end();
-    (!path.is_empty()).then(|| PathBuf::from(OsStr::from_bytes(path)))
+    (!path.is_empty()).then(|| path_from_bytes(path))
+}
+
+/// A path as Cargo printed it: raw bytes on Unix, where paths are bytes; text on Windows,
+/// where Cargo prints them as UTF-8.
+#[cfg(unix)]
+fn path_from_bytes(bytes: &[u8]) -> PathBuf {
+    use std::os::unix::ffi::OsStrExt;
+    PathBuf::from(std::ffi::OsStr::from_bytes(bytes))
+}
+
+#[cfg(not(unix))]
+fn path_from_bytes(bytes: &[u8]) -> PathBuf {
+    PathBuf::from(String::from_utf8_lossy(bytes).into_owned())
 }
 
 fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {

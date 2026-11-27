@@ -1,24 +1,32 @@
 //! Runs a Cargo command as if it were run directly, and reads which units it consulted.
 //!
 //! The command gets cargo-gc's stdin and stdout, and a stderr that cargo-gc reads through a
-//! [`LogFilter`]: a pseudo-terminal when cargo-gc's stderr is a terminal, a pipe otherwise.
-//! `CARGO_LOG` asks Cargo to log each unit's fingerprint path, and the filter removes those
-//! lines. Ctrl-C reaches Cargo from the terminal as usual; cargo-gc waits for it to exit and
-//! exits the same way.
+//! [`LogFilter`]. `CARGO_LOG` asks Cargo to log each unit's fingerprint path, and the filter
+//! removes those lines. How stderr is captured so that Cargo still behaves as in a terminal,
+//! and how interrupts are outlived, depends on the platform: see `unix.rs` and `windows.rs`.
+//! Ctrl-C reaches Cargo from the terminal as usual; cargo-gc waits for it to exit and exits
+//! the same way.
 
 use std::ffi::{OsStr, OsString};
-use std::io::{self, IsTerminal, Write};
-use std::os::fd::{AsFd, AsRawFd, OwnedFd};
-use std::os::unix::process::ExitStatusExt;
+use std::io::{self, Read, Write};
 use std::path::PathBuf;
-use std::process::{Command, ExitStatus, Stdio};
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::process::{Child, Command, ExitStatus};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::thread;
-use std::time::SystemTime;
+use std::time::{Duration, SystemTime};
 
 use crate::cargo_log::{self, Echo, LogFilter};
-use crate::pty;
+
+#[cfg(unix)]
+mod pty;
+#[cfg(unix)]
+mod unix;
+#[cfg(unix)]
+use unix as os;
+#[cfg(windows)]
+mod windows;
+#[cfg(windows)]
+use windows as os;
 
 /// What a wrapped Cargo command did.
 pub struct CargoRun {
@@ -29,9 +37,9 @@ pub struct CargoRun {
 }
 
 impl CargoRun {
-    /// Whether the command was stopped by a signal, like Ctrl-C, rather than finishing.
+    /// Whether the command was stopped by an interrupt, like Ctrl-C, rather than finishing.
     pub fn was_interrupted(&self) -> bool {
-        self.status.signal().is_some()
+        os::was_interrupted(self.status)
     }
 }
 
@@ -42,32 +50,16 @@ pub fn run(args: &[OsString]) -> io::Result<CargoRun> {
     let mut command = Command::new(cargo_program(args));
     command.args(args).env("CARGO_LOG", cargo_log);
 
-    let stderr = io::stderr();
-    let (mut child, reader): (_, OwnedFd) = if stderr.is_terminal() {
-        let pty = pty::open_like(stderr.as_fd())?;
-        command.stderr(Stdio::from(pty.secondary));
-        let child = command.spawn()?;
-        (child, pty.primary)
-    } else {
-        command.stderr(Stdio::piped());
-        let mut child = command.spawn()?;
-        let pipe = child.stderr.take().expect("stderr is piped");
-        (child, OwnedFd::from(pipe))
-    };
-    // The command holds our copy of the pseudo-terminal's secondary side: close it, so
-    // reading ends when Cargo and its children close theirs.
-    drop(command);
-    signals::forward_to(child.id());
-
-    let exited = Arc::new(AtomicBool::new(false));
-    let forwarding = {
-        let exited = Arc::clone(&exited);
-        thread::spawn(move || forward_stderr(reader, echo, &exited))
-    };
-    let status = child.wait()?;
-    exited.store(true, Ordering::SeqCst);
-    let fingerprints = forwarding.join().map_err(|_| io::Error::other("stderr forwarding panicked"))?;
+    let (mut child, stderr) = os::spawn_capturing_stderr(command)?;
+    os::outlive_interrupts(child.id());
+    let chunks = read_in_background(stderr);
+    let (status, fingerprints) = forward_stderr(&mut child, &chunks, echo)?;
     Ok(CargoRun { status, fingerprints, started_at })
+}
+
+/// Exits the way `status` says the command exited: with its code, or by its signal.
+pub fn exit_like(status: ExitStatus) -> ! {
+    os::exit_like(status)
 }
 
 /// The `CARGO_LOG` to run Cargo with, and whether its lines reach the terminal: if the
@@ -93,105 +85,59 @@ fn cargo_program(args: &[OsString]) -> OsString {
     }
 }
 
-/// Reads Cargo's stderr until it closes, or until Cargo exited and nothing more arrives,
-/// which a background process that inherited it would otherwise delay forever.
-fn forward_stderr(reader: OwnedFd, echo: Echo, exited: &AtomicBool) -> Vec<PathBuf> {
-    const QUIET_AFTER_EXIT_MS: libc::c_int = 100;
+/// Reads `reader` on a thread of its own, sending each chunk as it arrives. The channel
+/// closes when the reader ends: every writer closed it, or it failed.
+fn read_in_background(mut reader: Box<dyn Read + Send>) -> Receiver<Vec<u8>> {
+    let (chunks, received) = mpsc::channel();
+    thread::spawn(move || {
+        let mut buffer = vec![0u8; 16 * 1024];
+        loop {
+            match reader.read(&mut buffer) {
+                Ok(0) => break,
+                Ok(read) => {
+                    if chunks.send(buffer[..read].to_vec()).is_err() {
+                        break;
+                    }
+                }
+                Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
+                // A pseudo-terminal reports an error, not the end, once every writer closed it.
+                Err(_) => break,
+            }
+        }
+    });
+    received
+}
+
+/// Forwards Cargo's stderr through the filter until it closes, or until Cargo exited and
+/// nothing more arrives, which a background process that inherited stderr would otherwise
+/// delay forever. Returns how Cargo exited, and the fingerprint paths it logged.
+fn forward_stderr(child: &mut Child, chunks: &Receiver<Vec<u8>>, echo: Echo) -> io::Result<(ExitStatus, Vec<PathBuf>)> {
+    const QUIET_AFTER_EXIT: Duration = Duration::from_millis(100);
     let mut filter = LogFilter::new(echo);
-    let mut buffer = [0u8; 16 * 1024];
-    let mut out = Vec::with_capacity(buffer.len());
+    let mut out = Vec::new();
     let mut terminal = io::stderr();
+    let mut exited = None;
     loop {
-        let mut poll = libc::pollfd { fd: reader.as_raw_fd(), events: libc::POLLIN, revents: 0 };
-        // SAFETY: one valid pollfd.
-        let ready = unsafe { libc::poll(&mut poll, 1, QUIET_AFTER_EXIT_MS) };
-        if ready < 0 {
-            if io::Error::last_os_error().kind() == io::ErrorKind::Interrupted {
-                continue;
+        match chunks.recv_timeout(QUIET_AFTER_EXIT) {
+            Ok(chunk) => {
+                out.clear();
+                filter.feed(&chunk, &mut out);
+                // Our stderr going away must not stop Cargo, so keep reading regardless.
+                let _ = terminal.write_all(&out);
             }
-            break;
+            Err(RecvTimeoutError::Disconnected) => break,
+            Err(RecvTimeoutError::Timeout) if exited.is_some() => break,
+            Err(RecvTimeoutError::Timeout) => exited = child.try_wait()?,
         }
-        if ready == 0 {
-            if exited.load(Ordering::SeqCst) {
-                break;
-            }
-            continue;
-        }
-        // SAFETY: reading into a buffer we own, up to its length.
-        let read = unsafe { libc::read(reader.as_raw_fd(), buffer.as_mut_ptr().cast(), buffer.len()) };
-        if read < 0 {
-            match io::Error::last_os_error().kind() {
-                io::ErrorKind::Interrupted | io::ErrorKind::WouldBlock => continue,
-                // A pseudo-terminal reports EIO once every writer closed it.
-                _ => break,
-            }
-        }
-        if read == 0 {
-            break;
-        }
-        out.clear();
-        filter.feed(&buffer[..read as usize], &mut out);
-        // Our stderr going away must not stop Cargo, so keep reading regardless.
-        let _ = terminal.write_all(&out);
     }
     out.clear();
     filter.finish(&mut out);
     let _ = terminal.write_all(&out);
-    filter.fingerprints().to_vec()
-}
-
-/// Exits the way `status` says the command exited: with its code, or by its signal.
-pub fn exit_like(status: ExitStatus) -> ! {
-    if let Some(signal) = status.signal() {
-        signals::reraise(signal);
-    }
-    std::process::exit(status.code().unwrap_or(1))
-}
-
-mod signals {
-    //! While Cargo runs, Ctrl-C and Ctrl-\ reach it from the terminal directly, so cargo-gc
-    //! only outlives them, to report and exit like Cargo did. A termination or hangup sent to
-    //! cargo-gc alone is passed on to Cargo.
-
-    use std::sync::atomic::Ordering;
-
-    use super::AtomicI32;
-
-    static CHILD: AtomicI32 = AtomicI32::new(0);
-
-    extern "C" fn outlive(_: libc::c_int) {}
-
-    extern "C" fn pass_on(signal: libc::c_int) {
-        let child = CHILD.load(Ordering::SeqCst);
-        if child > 0 {
-            // SAFETY: kill is async-signal-safe.
-            unsafe { libc::kill(child, signal) };
-        }
-    }
-
-    pub fn forward_to(child: u32) {
-        CHILD.store(child as i32, Ordering::SeqCst);
-        for (signal, handler) in [
-            (libc::SIGINT, outlive as extern "C" fn(libc::c_int)),
-            (libc::SIGQUIT, outlive),
-            (libc::SIGTERM, pass_on),
-            (libc::SIGHUP, pass_on),
-        ] {
-            // SAFETY: both handlers are async-signal-safe. Handlers, unlike ignored signals,
-            // are reset when a child execs, so nothing Cargo starts inherits them.
-            unsafe { libc::signal(signal, handler as libc::sighandler_t) };
-        }
-    }
-
-    /// Dies by `signal`, as the child did.
-    pub fn reraise(signal: libc::c_int) -> ! {
-        // SAFETY: restoring the default action and raising are always allowed.
-        unsafe {
-            libc::signal(signal, libc::SIG_DFL);
-            libc::raise(signal);
-        }
-        std::process::exit(128 + signal)
-    }
+    let status = match exited {
+        Some(status) => status,
+        None => child.wait()?,
+    };
+    Ok((status, filter.fingerprints().to_vec()))
 }
 
 #[cfg(test)]

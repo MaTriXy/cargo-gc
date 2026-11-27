@@ -254,6 +254,7 @@ fn unused_removes_what_no_tracked_command_used_and_nothing_else() {
 
 /// In a terminal, Cargo's stderr goes through a pseudo-terminal: Cargo still sees a terminal,
 /// so it colors its output, and the log lines are still removed.
+#[cfg(unix)]
 #[test]
 fn in_a_terminal_cargo_still_colors_its_output() {
     use std::io::Read;

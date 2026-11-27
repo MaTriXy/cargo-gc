@@ -3,7 +3,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
@@ -210,12 +209,24 @@ fn size_of(artifact: &DiskArtifact, sizes: &mut BTreeMap<ArtifactId, Measured>) 
 /// once per path, so this can be more than removing them frees.
 fn disk_usage(path: &Path) -> u64 {
     let Ok(metadata) = fs::symlink_metadata(path) else { return 0 };
-    let own = metadata.blocks() * 512;
+    let own = allocated(&metadata);
     if !metadata.is_dir() {
         return own;
     }
     let Ok(entries) = fs::read_dir(path) else { return own };
     own + entries.flatten().map(|entry| disk_usage(&entry.path())).sum::<u64>()
+}
+
+#[cfg(unix)]
+fn allocated(metadata: &fs::Metadata) -> u64 {
+    use std::os::unix::fs::MetadataExt;
+    metadata.blocks() * 512
+}
+
+/// Windows reports no allocation without opening each file, so this is the file's length.
+#[cfg(not(unix))]
+fn allocated(metadata: &fs::Metadata) -> u64 {
+    metadata.len()
 }
 
 /// Moves each planned artifact into the trash, its fingerprint first. Returns the artifacts
