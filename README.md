@@ -4,12 +4,19 @@ Generational garbage collection for Cargo build directories.
 
 `cargo gc build` runs `cargo build`, then removes the build artifacts that no recent generation
 of builds used. `target/` stops growing with every dependency bump, feature change and
-toolchain update, and what you build next stays fresh.
+toolchain update, and what you build next stays fresh. On macOS, Linux and Windows.
 
 ```sh
 cargo install --git https://github.com/leostera/cargo-gc --locked
 cargo gc build
 ```
+
+Across [bat](https://github.com/sharkdp/bat)'s last 24 dependency updates, `target/debug` grew
+to 6.6 GiB with `cargo build`, and held 2.8 GiB with `cargo gc build`
+([chart](https://cargo-gc.leostera.dev), [method](bench/README.md),
+[data](bench/results/2026-11-27-bat.json)).
+
+To set it up with a coding agent, ask it to read https://cargo-gc.leostera.dev/llms.txt.
 
 ## Why
 
@@ -63,9 +70,10 @@ Options go before the Cargo command; everything after it is Cargo's.
 
 **Which units a build uses.** While planning a build, Cargo checks every unit in the graph,
 fresh or not. With `CARGO_LOG=cargo::compiler::fingerprint[prepare_target]=debug`, it logs
-each unit's fingerprint path to stderr. cargo-gc sets that, reads Cargo's stderr through a
-pseudo-terminal, so colors and progress bars behave as they do without it, and removes those
-lines before they reach you. Units that builds outside cargo-gc wrote since it last looked
+each unit's fingerprint path to stderr. cargo-gc sets that, reads Cargo's stderr, and removes
+those lines before they reach you. On macOS and Linux, Cargo's stderr is a pseudo-terminal, so
+colors and progress bars behave as they do without cargo-gc. On Windows, it is a pipe, and
+cargo-gc tells Cargo what a console would: colors, a progress bar, and its width. Units that builds outside cargo-gc wrote since it last looked
 count as used too.
 
 **Generations.** This borrows the generational store from
@@ -104,7 +112,8 @@ which grows with its size. Any build that compiles something hides it.
 
 ## Limitations
 
-- macOS and Linux only, for now.
+- On Windows, programs that `cargo run` and `cargo test` start see a pipe for stderr, not a
+  console, and `--max-size` counts file lengths rather than allocated space.
 - It relies on the wording of one Cargo debug log line. If a Cargo release changes it,
   cargo-gc warns that it saw no units, and removes nothing.
 - Units that only commands outside cargo-gc use, and that those commands do not rebuild, age

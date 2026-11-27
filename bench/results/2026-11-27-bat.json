@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T10:05:34.505Z",
+  "question": "How big does debug/ get across bat's last 24 dependency updates, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "bat",
+    "repo": "https://github.com/sharkdp/bat",
+    "steps": 24,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench"
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "d641ff58ca4fbe2aefa86f3ed6bd17643adaa7c2",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/sharkdp/bat",
+      "commits": 24
+    }
+  },
+  "notes": [
+    "Each step checks out a commit that changed Cargo.lock on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Sizes are allocated bytes (du -sk) of the profile directory, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "15fdc7637a54f13f8c665faf1e2e7729869f7135",
+      "committedAt": "2026-05-06T03:58:05Z",
+      "subject": "Merge pull request #3717 from sharkdp/dependabot/cargo/terminal-colorsaurus-1.0.3",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.855997208,
+        "profileBytes": 756916224,
+        "units": 225
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.0817795,
+        "profileBytes": 757202944,
+        "units": 225
+      }
+    },
+    {
+      "step": 2,
+      "commit": "707b5949fd8f83c2a9d6a0d0e6bc6745ed06262b",
+      "committedAt": "2026-06-01T03:50:11Z",
+      "subject": "Merge pull request #3781 from sharkdp/dependabot/cargo/plist-1.9.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.202469333000001,
+        "profileBytes": 891219968,
+        "units": 230
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5445500829999945,
+        "profileBytes": 891441152,
+        "units": 230
+      }
+    },
+    {
+      "step": 3,
+      "commit": "e490c0f322c5e19734e9712ce2994767b1f0bce6",
+      "committedAt": "2026-06-01T04:24:38Z",
+      "subject": "Merge pull request #3782 from sharkdp/dependabot/cargo/minus-5.7.1",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.199655041999998,
+        "profileBytes": 1168781312,
+        "units": 261
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.334559500000003,
+        "profileBytes": 1169141760,
+        "units": 261
+      }
+    },
+    {
+      "step": 4,
+      "commit": "4cd5db2a782d8e36b7aacf77811ff53f9f5109f7",
+      "committedAt": "2026-06-01T04:44:39Z",
+      "subject": "Merge pull request #3787 from sharkdp/dependabot/cargo/indexmap-2.14.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.438953333000005,
+        "profileBytes": 1338413056,
+        "units": 272
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.457828125,
+        "profileBytes": 1338503168,
+        "units": 272
+      }
+    },
+    {
+      "step": 5,
+      "commit": "01408ce09495ccf7acaf8659c260b54d96470b9e",
+      "committedAt": "2026-06-01T05:00:15Z",
+      "subject": "Merge pull request #3785 from sharkdp/dependabot/cargo/predicates-3.1.4",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7736875419999997,
+        "profileBytes": 1338507264,
+        "units": 272
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8082317919999914,
+        "profileBytes": 1338597376,
+        "units": 272
+      }
+    },
+    {
+      "step": 6,
+      "commit": "af1f53d9a977154216d01435991fe33631b74713",
+      "committedAt": "2026-06-01T05:15:08Z",
+      "subject": "Merge pull request #3786 from sharkdp/dependabot/cargo/nix-0.31.3",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.510959084000002,
+        "profileBytes": 1657241600,
+        "units": 316
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.4714082079999935,
+        "profileBytes": 1657331712,
+        "units": 316
+      }
+    },
+    {
+      "step": 7,
+      "commit": "8f70e0cf00e1bca04df97669d5b50b9bf4608746",
+      "committedAt": "2026-06-27T05:53:22+03:00",
+      "subject": "Merge pull request #3703 from blinxen/master",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.91796016599999,
+        "profileBytes": 2518306816,
+        "units": 538
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.549225166000003,
+        "profileBytes": 2518339584,
+        "units": 538
+      }
+    },
+    {
+      "step": 8,
+      "commit": "c371044276a4fcee51f6252d6d5b9d5c03382e14",
+      "committedAt": "2026-07-29T21:18:39+03:00",
+      "subject": "Merge pull request #3861 from TyceHerrman/fix/cargo-audit-2026-07",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.024778165999989,
+        "profileBytes": 2781458432,
+        "units": 561
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.671812166999996,
+        "profileBytes": 2781552640,
+        "units": 561
+      }
+    },
+    {
+      "step": 9,
+      "commit": "b22be63fec3cf603f45ad7243d63e4d8533f0c21",
+      "committedAt": "2026-07-29T18:50:14Z",
+      "subject": "Merge pull request #3822 from sharkdp/dependabot/cargo/unicode-segmentation-1.13.3",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.025174583999993,
+        "profileBytes": 2926505984,
+        "units": 569
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.059113042000011,
+        "profileBytes": 2927448064,
+        "units": 569
+      }
+    },
+    {
+      "step": 10,
+      "commit": "9710a231d81cbe495f9d56120be2340925ab8f4e",
+      "committedAt": "2026-07-29T19:14:35Z",
+      "subject": "Merge pull request #3819 from sharkdp/dependabot/cargo/bytesize-2.4.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.697022457999992,
+        "profileBytes": 3042304000,
+        "units": 572
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.5872266249999814,
+        "profileBytes": 2902048768,
+        "units": 567
+      }
+    },
+    {
+      "step": 11,
+      "commit": "ea0742babc7a5b0a56b191cfce7d24202ea001d7",
+      "committedAt": "2026-07-29T19:40:36Z",
+      "subject": "Merge pull request #3820 from sharkdp/dependabot/cargo/quote-1.0.46",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.67580575,
+        "profileBytes": 3457777664,
+        "units": 633
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.302483749999984,
+        "profileBytes": 3081039872,
+        "units": 602
+      }
+    },
+    {
+      "step": 12,
+      "commit": "feabb2520969026127f5aa380ff240414878b2aa",
+      "committedAt": "2026-07-29T20:06:40Z",
+      "subject": "Merge pull request #3823 from sharkdp/dependabot/cargo/serde_with-3.21.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.199781875000015,
+        "profileBytes": 3596500992,
+        "units": 639
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.6954989169999894,
+        "profileBytes": 3049979904,
+        "units": 597
+      }
+    },
+    {
+      "step": 13,
+      "commit": "384f2f5d13dbb70b0b75dbc2d911c9012bcc5b09",
+      "committedAt": "2026-07-29T20:23:23Z",
+      "subject": "Merge pull request #3821 from sharkdp/dependabot/cargo/regex-1.12.4",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.455735958000005,
+        "profileBytes": 4042936320,
+        "units": 696
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.510823040999997,
+        "profileBytes": 3176476672,
+        "units": 610
+      }
+    },
+    {
+      "step": 14,
+      "commit": "949f18e23ad992e2f8283254390c64ef5dd9361b",
+      "committedAt": "2026-08-01T02:19:43Z",
+      "subject": "Merge pull request #3868 from sharkdp/dependabot/cargo/proc-macro2-1.0.107",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.704838709000004,
+        "profileBytes": 4459085824,
+        "units": 758
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.975730582999997,
+        "profileBytes": 2927448064,
+        "units": 510
+      }
+    },
+    {
+      "step": 15,
+      "commit": "f04dc80bc787eb1f21c2a6ae75a9254942100114",
+      "committedAt": "2026-08-01T03:06:47Z",
+      "subject": "Merge pull request #3873 from sharkdp/dependabot/cargo/execute-0.3.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9323400839999958,
+        "profileBytes": 4459180032,
+        "units": 758
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9568537500000093,
+        "profileBytes": 2927542272,
+        "units": 510
+      }
+    },
+    {
+      "step": 16,
+      "commit": "7cb212646c9bbd2f5c2184d22f42faec4c29b6c5",
+      "committedAt": "2026-08-01T03:28:34Z",
+      "subject": "Merge pull request #3871 from sharkdp/dependabot/cargo/terminal-colorsaurus-1.0.3",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.5152372500000055,
+        "profileBytes": 4575461376,
+        "units": 761
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.6463630410000043,
+        "profileBytes": 2847068160,
+        "units": 497
+      }
+    },
+    {
+      "step": 17,
+      "commit": "aeb0e4c457e7f1e6791396a7023a5810efa25f00",
+      "committedAt": "2026-08-01T03:47:33Z",
+      "subject": "Merge pull request #3869 from sharkdp/dependabot/cargo/gix-0.86.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.03327358399998,
+        "profileBytes": 5003632640,
+        "units": 834
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.673000999999989,
+        "profileBytes": 3058053120,
+        "units": 557
+      }
+    },
+    {
+      "step": 18,
+      "commit": "2ba8db9c14e5794572f5ea338c2b90404c9769cb",
+      "committedAt": "2026-08-01T04:01:25Z",
+      "subject": "Merge pull request #3874 from sharkdp/dependabot/cargo/minus-5.7.2",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.597091665999993,
+        "profileBytes": 5134757888,
+        "units": 837
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.8725612499999986,
+        "profileBytes": 3072782336,
+        "units": 557
+      }
+    },
+    {
+      "step": 19,
+      "commit": "65c311e9fb752eedce8c62bf26ed96321150afef",
+      "committedAt": "2026-09-01T02:25:57Z",
+      "subject": "Merge pull request #3900 from sharkdp/dependabot/cargo/globset-0.4.20",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.456267374999996,
+        "profileBytes": 5538713600,
+        "units": 893
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.923513540999993,
+        "profileBytes": 3069190144,
+        "units": 552
+      }
+    },
+    {
+      "step": 20,
+      "commit": "036a201df93fa58d43f526cc057dd2bf6f42f5c5",
+      "committedAt": "2026-09-01T02:50:18Z",
+      "subject": "Merge pull request #3901 from sharkdp/dependabot/cargo/indexmap-2.14.1",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.9981730420000385,
+        "profileBytes": 5719502848,
+        "units": 903
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.645750750000007,
+        "profileBytes": 3111407616,
+        "units": 556
+      }
+    },
+    {
+      "step": 21,
+      "commit": "383abc83c8aac1fb80fd716b8eeb3d7676495851",
+      "committedAt": "2026-09-01T03:10:37Z",
+      "subject": "Merge pull request #3904 from sharkdp/dependabot/cargo/bytesize-2.7.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.5975527499999735,
+        "profileBytes": 5835866112,
+        "units": 906
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.6672126249999857,
+        "profileBytes": 2783125504,
+        "units": 502
+      }
+    },
+    {
+      "step": 22,
+      "commit": "0acf9417cd6d9635d927dda9f8e6ab5e57176fa4",
+      "committedAt": "2026-09-01T03:29:44Z",
+      "subject": "Merge pull request #3903 from sharkdp/dependabot/cargo/console-0.16.4",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.5944940420000346,
+        "profileBytes": 5954605056,
+        "units": 909
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7634784169999764,
+        "profileBytes": 2485657600,
+        "units": 443
+      }
+    },
+    {
+      "step": 23,
+      "commit": "fbd9a416e85fa39de9c5f434575e281de560b698",
+      "committedAt": "2026-11-16T06:33:43+02:00",
+      "subject": "Merge pull request #4132 from sharkdp/fix_yanked_transitive_dependency",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.513163750000007,
+        "profileBytes": 6759456768,
+        "units": 1094
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.584124333999993,
+        "profileBytes": 3165675520,
+        "units": 625
+      }
+    },
+    {
+      "step": 24,
+      "commit": "dbc11b6924729c9cdfe9a2555daa1cec2baa90fa",
+      "committedAt": "2026-11-21T07:49:59+02:00",
+      "subject": "Merge pull request #4143 from BlueX888/contrib/sha256-git-diff",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.950367541999964,
+        "profileBytes": 7068397568,
+        "units": 1124
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.788211749999959,
+        "profileBytes": 3052011520,
+        "units": 582
+      }
+    }
+  ]
+}

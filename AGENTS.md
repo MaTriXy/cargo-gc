@@ -1,7 +1,10 @@
 # cargo-gc
 
 One package, cargo-gc: a Cargo subcommand that wraps any Cargo command and collects the build
-directory generationally afterwards. Unix only.
+directory generationally afterwards. macOS, Linux and Windows: the platform-specific parts
+(capturing Cargo's stderr, signals, exit statuses) live in src/wrapper/{unix,windows}.rs.
+Check Windows locally with `cargo clippy --target x86_64-pc-windows-msvc` from a rustup
+toolchain; CI runs the tests there.
 Integration: direct to main, after local tests. Do not publish or tag releases without confirmation.
 Use Twig for sibling working checkouts (`git twig add -b <branch> ../<dir> HEAD`).
 
@@ -19,4 +22,13 @@ Invariants that must hold (see src/store.rs and its property tests):
 When changing the store, plant a bug on purpose and check the property tests catch it.
 
 Overhead claims come from hyperfine runs of real commands against plain Cargo; keep the
-numbers in the README honest and dated by what they measured.
+numbers in the README honest and dated by what they measured. Size claims come from
+bench/target-growth.ts results in bench/results/; the website reads them, and its tests
+check that the README quotes the same numbers.
+
+Other parts:
+- skills/cargo-gc/SKILL.md: how agents use cargo gc; the website's /llms.txt embeds it.
+- sites/cargo-gc.leostera.dev: the website, a Worker (`bun run --cwd sites/cargo-gc.leostera.dev
+  test`, `dev`, `deploy`). Deploy only from clean, synced main, and only with confirmation.
+- Releases: .github/workflows/release.yml on a `v*` tag, gated by the `release` environment;
+  follow .agents/skills/cargo-gc-release/SKILL.md.

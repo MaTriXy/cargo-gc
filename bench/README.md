@@ -1,0 +1,45 @@
+# Benchmarks
+
+## Target growth
+
+**Question.** How big does a build directory get as a project takes its real dependency
+updates, with plain Cargo and with cargo gc?
+
+**Baseline.** Plain `cargo build`, the same Cargo, in its own target directory.
+
+**Method.** `target-growth.ts` clones a project and replays its last N commits that changed
+`Cargo.lock` on the first-parent history, oldest first. At each commit it runs the command
+once plain (`cargo build --locked`) and once through cargo gc (`cargo-gc gc build --locked`,
+as Cargo runs it), each in its own target directory, one after the other. After each
+command it records:
+
+- the profile directory's allocated size (`du -sk`),
+- its units: `build/<package>/<hash>/` directories, in Cargo's split layout (1.100 and newer),
+- the command's exit code and wall-clock time, from one run.
+
+It writes `results/<date>-<project>.json` after every step, with the configuration, the
+cargo-gc commit and whether its sources were dirty, the Cargo and rustc versions, and the
+machine. Each step's Cargo output goes to `<work>/<project>-logs/`.
+
+```sh
+cargo build --release --locked
+bun install --cwd bench
+bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --steps 24 --cargo "$(command -v cargo)"
+```
+
+Flags: `--steps`, `--command` (default `build --locked`), `--profile` (default `debug`),
+`--keep` (default 8), `--cargo`, `--cargo-gc` (default `target/release/cargo-gc`) and
+`--work` (default `/tmp/cargo-gc-bench`, where the clone and both target directories go; a
+run refuses to reuse target directories).
+
+**Caveats.**
+
+- One machine, one run. Sizes are deterministic for a given Cargo and project history;
+  times are not, and the cargo gc build always runs second, with warm caches, so the times
+  are recorded only to show that no step rebuilt much more through cargo gc.
+- Dependency updates are one way a build directory grows. Toolchain updates, feature and
+  profile changes, and switching branches are others; they are not replayed here.
+- Units are counted for the split layout only.
+
+`results/2026-11-27-bat.json` backs the chart on https://cargo-gc.leostera.dev and the
+numbers in the README.

@@ -1,2 +1,7 @@
 /target/
 .DS_Store
+node_modules/
+.cloudflare/
+.wrangler/
+dist/
+__pycache__/

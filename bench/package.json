@@ -1,0 +1,13 @@
+{
+  "name": "cargo-gc-bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "growth": "bun target-growth.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "5.9.3"
+  }
+}
