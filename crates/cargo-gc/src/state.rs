@@ -14,7 +14,7 @@
 //! cargo-gc holds all of them, and it never waits for them: when Cargo is building, removal
 //! waits for the next run.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -22,7 +22,8 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
-use crate::layout::ArtifactId;
+use crate::layout::{ArtifactId, UnitId};
+use crate::outdated::PackageVersion;
 use crate::store::{Entry, Generation, Store};
 
 const FORMAT_VERSION: u32 = 1;
@@ -78,6 +79,10 @@ pub struct State {
     /// When the last run looked at the disk: anything written after it was used since.
     pub observed_at: Option<SystemTime>,
     pub sizes: BTreeMap<ArtifactId, Measured>,
+    /// The package version of each unit a run used, from Cargo's log.
+    pub packages: BTreeMap<UnitId, PackageVersion>,
+    /// The lock files runs built from, each with the rustc hashes its last run built with.
+    pub workspaces: BTreeMap<PathBuf, BTreeSet<u64>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -86,6 +91,14 @@ struct StateFile {
     generation: Generation,
     observed_at_ns: Option<u64>,
     artifacts: Vec<ArtifactRecord>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    workspaces: Vec<WorkspaceRecord>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct WorkspaceRecord {
+    lock: PathBuf,
+    rustc: BTreeSet<u64>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -97,6 +110,8 @@ struct ArtifactRecord {
     ever_used: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     size: Option<Measured>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    package: Option<PackageVersion>,
 }
 
 fn yes() -> bool {
@@ -129,10 +144,14 @@ impl State {
 
     fn from_file(file: StateFile) -> State {
         let mut sizes = BTreeMap::new();
+        let mut packages = BTreeMap::new();
         let mut entries = Vec::with_capacity(file.artifacts.len());
         for record in file.artifacts {
             if let Some(size) = record.size {
                 sizes.insert(record.artifact.clone(), size);
+            }
+            if let (ArtifactId::Unit(unit), Some(package)) = (&record.artifact, record.package) {
+                packages.insert(unit.clone(), package);
             }
             entries.push(Entry { key: record.artifact, stamp: record.stamp, ever_used: record.ever_used });
         }
@@ -140,6 +159,8 @@ impl State {
             store: Store::from_parts(file.generation, entries),
             observed_at: file.observed_at_ns.map(|ns| UNIX_EPOCH + Duration::from_nanos(ns)),
             sizes,
+            packages,
+            workspaces: file.workspaces.into_iter().map(|record| (record.lock, record.rustc)).collect(),
         }
     }
 
@@ -154,13 +175,25 @@ impl State {
                 stamp: entry.stamp,
                 ever_used: entry.ever_used,
                 size: self.sizes.get(entry.key).copied(),
+                package: match entry.key {
+                    ArtifactId::Unit(unit) => self.packages.get(unit).cloned(),
+                    ArtifactId::Incremental(_) => None,
+                },
             })
+            .collect();
+        // Paths are kept as text: one that is not would not round-trip.
+        let workspaces = self
+            .workspaces
+            .iter()
+            .filter(|(lock, _)| lock.to_str().is_some())
+            .map(|(lock, rustc)| WorkspaceRecord { lock: lock.clone(), rustc: rustc.clone() })
             .collect();
         let file = StateFile {
             version: FORMAT_VERSION,
             generation: self.store.generation(),
             observed_at_ns: self.observed_at.and_then(unix_nanos),
             artifacts,
+            workspaces,
         };
         let bytes = serde_json::to_vec(&file).map_err(io::Error::other)?;
         let tmp = path.with_extension(format!("json.tmp-{}", std::process::id()));

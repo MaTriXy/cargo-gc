@@ -2,8 +2,8 @@
 
 Generational garbage collection for Cargo build directories.
 
-`cargo gc build` runs `cargo build`, then removes the build artifacts that no recent generation
-of builds used. `target/` stops growing with every dependency bump, feature change and
+`cargo gc build` runs `cargo build`, then removes the build artifacts your dependencies have
+moved on from, and those no recent generation of builds used. `target/` stops growing with every dependency bump, feature change and
 toolchain update, and what you build next stays fresh. On macOS, Linux and Windows.
 
 ```sh
@@ -83,6 +83,16 @@ colors and progress bars behave as they do without cargo-gc. On Windows, it is a
 cargo-gc tells Cargo what a console would: colors, a progress bar, and its width. Units that builds outside cargo-gc wrote since it last looked
 count as used too.
 
+**Outdated units.** Cargo builds against what `Cargo.lock` says. A unit built from a package
+version no lock file lists any more, or by a toolchain no build uses any more, is only used
+again if an old lock file comes back, and so is everything built on it. After every run,
+cargo-gc removes those: the old version of a bumped dependency, every crate built on it,
+workspace crates included, and their incremental caches, whatever `--keep` says. It reads this
+from what Cargo already writes: its log names each unit's package and version, each unit's
+fingerprint names the rustc that built it and the units it was built on, and the lock files
+are those above the packages a run built from source. What it cannot read, it leaves to
+generations.
+
 **Generations.** This borrows the generational store from
 [oxc_cache](https://github.com/oxc-project/oxc/pull/30098): every artifact carries the newest
 generation that used it, and collection drops what no generation in the last `--keep` used,
@@ -91,8 +101,8 @@ current generation is always kept.
 
 A generation is a run that used a unit no earlier run used. New hashes are what grow a build
 directory, so they are what ages artifacts: recompiling after an edit, or switching between
-configurations and branches cargo-gc has already seen, ages nothing. Units last used many
-dependency bumps ago go; the build for the branch you switch back to stays.
+configurations cargo-gc has already seen, ages nothing. Generations collect what outdated
+units do not cover, like the units of a feature or `RUSTFLAGS` no recent generation used.
 
 **Object files of earlier compiles.** On macOS, debug builds keep each codegen unit's object
 file next to a unit's outputs, for debuggers and backtraces (`split-debuginfo=unpacked`), and
@@ -140,8 +150,16 @@ which grows with its size. Any build that compiles something hides it.
   `cargo gc` with `rust-analyzer.check.overrideCommand`.
 - A binary built before a crate it uses was recompiled, and not rebuilt since, loses the
   debug info of that crate's code, as its objects go: rebuild it to debug it.
+- Switching to a branch whose `Cargo.lock` differs removes what only the other lock file can
+  use, so switching back rebuilds it. Give a long-lived branch its own worktree.
+- Building one target directory with two toolchains, say stable and nightly, removes what the
+  other one built on each switch. Give the second toolchain its own `--target-dir`.
+- Units built before cargo-gc tracked a directory have no known package version, so only
+  generations and `--unused` remove them.
 - An incremental cache counts as used when rustc writes it. A crate that is not recompiled
   for `--keep` generations loses its cache, and compiles once from scratch when next edited.
+  rustc's cache names cannot be traced to units, so a crate keeps as many caches as it has
+  units left, the newest: when two crates share a name, a wrong guess costs the same.
 - The `cargo-gc` name on crates.io is held by a placeholder, so install from Git.
 
 ## License

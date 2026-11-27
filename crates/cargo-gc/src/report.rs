@@ -4,7 +4,7 @@ use std::env;
 use std::io::{self, IsTerminal, Write};
 use std::path::Path;
 
-use crate::gc::{LastUsed, Report};
+use crate::gc::{LastUsed, Report, Why};
 use crate::layout::ArtifactId;
 
 /// How much to say.
@@ -43,10 +43,12 @@ impl Printer {
         if report.dry_run || self.verbosity == Verbosity::Verbose {
             for removal in &report.removals {
                 let status = if report.dry_run { "Would remove" } else { "Removing" };
-                let last_used = match removal.last_used {
-                    LastUsed::GenerationsAgo(1) => "last used 1 generation ago".to_owned(),
-                    LastUsed::GenerationsAgo(n) => format!("last used {n} generations ago"),
-                    LastUsed::Never => "never used since tracked".to_owned(),
+                let last_used = match removal.why {
+                    Why::Aged(LastUsed::GenerationsAgo(1)) => "last used 1 generation ago".to_owned(),
+                    Why::Aged(LastUsed::GenerationsAgo(n)) => format!("last used {n} generations ago"),
+                    Why::Aged(LastUsed::Never) => "never used since tracked".to_owned(),
+                    Why::Outdated => "built from versions no Cargo.lock has, or another toolchain".to_owned(),
+                    Why::ExtraCache => "more caches than its crate's units".to_owned(),
                 };
                 self.status(status, &format!("{} ({}, {last_used})", removal.artifact, human_bytes(removal.bytes)));
             }

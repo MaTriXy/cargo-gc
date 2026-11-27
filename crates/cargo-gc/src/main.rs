@@ -6,9 +6,12 @@
 
 mod cargo_log;
 mod cli;
+mod fingerprint;
 mod gc;
 mod layout;
+mod lockfile;
 mod objects;
+mod outdated;
 mod report;
 mod state;
 mod store;
@@ -25,7 +28,8 @@ use serde::Deserialize;
 
 use crate::cli::{Options, Parsed};
 use crate::gc::{RunEvidence, Settings};
-use crate::layout::ArtifactId;
+use crate::layout::{ArtifactId, UnitId};
+use crate::outdated::PackageVersion;
 use crate::report::{Printer, Verbosity};
 use crate::wrapper::CargoRun;
 
@@ -74,20 +78,33 @@ fn run_and_collect(command: &[OsString], options: Options) -> ! {
 
 fn collect_used(run: &CargoRun, command: &[OsString], settings: Settings, printer: &Printer) {
     let mut used_by_profile: BTreeMap<PathBuf, BTreeSet<ArtifactId>> = BTreeMap::new();
-    for path in &run.fingerprints {
-        if let Some((profile, unit)) = layout::unit_of_fingerprint(path) {
+    let mut packages: BTreeMap<UnitId, PackageVersion> = BTreeMap::new();
+    for logged in &run.units {
+        if let Some((profile, unit)) = layout::unit_of_fingerprint(&logged.fingerprint) {
+            if let Some(package) = &logged.package {
+                packages.insert(unit.clone(), package.version.clone());
+            }
             used_by_profile.entry(profile).or_default().insert(ArtifactId::Unit(unit));
         }
     }
+    let lockfiles = lockfile::above(run.units.iter().filter_map(|logged| logged.package.as_ref()?.dir.clone()));
     if used_by_profile.is_empty() {
-        if !run.fingerprints.is_empty() {
+        if !run.units.is_empty() {
             printer.warn("this Cargo lays out its build directory in a way cargo-gc does not know; nothing collected");
         } else if run.status.success() && builds_units(command) {
             printer.warn("Cargo's log named no units, so nothing was collected; is this Cargo newer than cargo-gc?");
         }
     }
     for (profile, used) in used_by_profile {
-        let evidence = RunEvidence { used, started_at: run.started_at };
+        let used_packages = used
+            .iter()
+            .filter_map(|artifact| match artifact {
+                ArtifactId::Unit(unit) => Some((unit.clone(), packages.get(unit)?.clone())),
+                ArtifactId::Incremental(_) => None,
+            })
+            .collect();
+        let evidence =
+            RunEvidence { used, packages: used_packages, lockfiles: lockfiles.clone(), started_at: run.started_at };
         match gc::collect_profile(&profile, Some(&evidence), settings) {
             Ok(report) => printer.report(&report),
             Err(err) => printer.warn(&format!("could not collect {}: {err}", profile.display())),

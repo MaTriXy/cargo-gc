@@ -9,13 +9,12 @@
 
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
 use std::process::{Child, Command, ExitStatus};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, SystemTime};
 
-use crate::cargo_log::{self, Echo, LogFilter};
+use crate::cargo_log::{self, Echo, LogFilter, LoggedUnit};
 
 #[cfg(unix)]
 mod pty;
@@ -32,7 +31,7 @@ use windows as os;
 pub struct CargoRun {
     pub status: ExitStatus,
     /// Every fingerprint path Cargo logged, fresh units included.
-    pub fingerprints: Vec<PathBuf>,
+    pub units: Vec<LoggedUnit>,
     pub started_at: SystemTime,
 }
 
@@ -53,8 +52,8 @@ pub fn run(args: &[OsString]) -> io::Result<CargoRun> {
     let (mut child, stderr) = os::spawn_capturing_stderr(command)?;
     os::outlive_interrupts(child.id());
     let chunks = read_in_background(stderr);
-    let (status, fingerprints) = forward_stderr(&mut child, &chunks, echo)?;
-    Ok(CargoRun { status, fingerprints, started_at })
+    let (status, units) = forward_stderr(&mut child, &chunks, echo)?;
+    Ok(CargoRun { status, units, started_at })
 }
 
 /// Exits the way `status` says the command exited: with its code, or by its signal.
@@ -111,7 +110,11 @@ fn read_in_background(mut reader: Box<dyn Read + Send>) -> Receiver<Vec<u8>> {
 /// Forwards Cargo's stderr through the filter until it closes, or until Cargo exited and
 /// nothing more arrives, which a background process that inherited stderr would otherwise
 /// delay forever. Returns how Cargo exited, and the fingerprint paths it logged.
-fn forward_stderr(child: &mut Child, chunks: &Receiver<Vec<u8>>, echo: Echo) -> io::Result<(ExitStatus, Vec<PathBuf>)> {
+fn forward_stderr(
+    child: &mut Child,
+    chunks: &Receiver<Vec<u8>>,
+    echo: Echo,
+) -> io::Result<(ExitStatus, Vec<LoggedUnit>)> {
     const QUIET_AFTER_EXIT: Duration = Duration::from_millis(100);
     let mut filter = LogFilter::new(echo);
     let mut out = Vec::new();
@@ -137,7 +140,7 @@ fn forward_stderr(child: &mut Child, chunks: &Receiver<Vec<u8>>, echo: Echo) -> 
         Some(status) => status,
         None => child.wait()?,
     };
-    Ok((status, filter.fingerprints().to_vec()))
+    Ok((status, filter.units().to_vec()))
 }
 
 #[cfg(test)]

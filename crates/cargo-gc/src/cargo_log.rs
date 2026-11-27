@@ -5,15 +5,33 @@
 //! is the one signal that covers every unit kind: JSON messages do not name the unit of an
 //! uplifted binary, and file access times are not kept on most macOS and Linux mounts.
 //!
-//! [`LogFilter`] reads that stderr as it streams, collects the fingerprint paths, and passes
-//! everything else through byte for byte. A line is held back only while it could still be a
+//! [`LogFilter`] reads that stderr as it streams, collects the fingerprint paths, with the
+//! package each line names in its `package_id` field, and passes everything else through
+//! byte for byte. A line is held back only while it could still be a
 //! log line, which is decided within its first few characters; progress bars and partial
 //! lines otherwise pass through as soon as they arrive.
 //!
 //! This depends on the wording of a debug log line, which Cargo does not promise to keep. If
 //! it changes, a run observes no units, and cargo-gc changes nothing.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+
+use crate::outdated::PackageVersion;
+
+/// A unit Cargo's log named.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LoggedUnit {
+    pub fingerprint: PathBuf,
+    pub package: Option<LoggedPackage>,
+}
+
+/// The package of a logged unit: `<name> v<version>`, then the source in parentheses unless
+/// it is crates.io, which for a path package is its directory.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LoggedPackage {
+    pub version: PackageVersion,
+    pub dir: Option<PathBuf>,
+}
 
 /// The `CARGO_LOG` directive that logs each unit's fingerprint path, and little else: only
 /// events within planning (`prepare_target`), from the fingerprint module.
@@ -78,18 +96,12 @@ pub struct LogFilter {
     state: LineState,
     chain: ErrorChain,
     line: Vec<u8>,
-    fingerprints: Vec<PathBuf>,
+    units: Vec<LoggedUnit>,
 }
 
 impl LogFilter {
     pub fn new(echo: Echo) -> Self {
-        Self {
-            echo,
-            state: LineState::Deciding,
-            chain: ErrorChain::Outside,
-            line: Vec::new(),
-            fingerprints: Vec::new(),
-        }
+        Self { echo, state: LineState::Deciding, chain: ErrorChain::Outside, line: Vec::new(), units: Vec::new() }
     }
 
     /// Reads `chunk` of stderr, appending what should reach the terminal to `out`.
@@ -153,8 +165,8 @@ impl LogFilter {
         match held {
             Held::Log => {
                 self.end_chain(out);
-                if let Some(path) = fingerprint_path(&self.line) {
-                    self.fingerprints.push(path);
+                if let Some(unit) = logged_unit(&self.line) {
+                    self.units.push(unit);
                 }
                 if starts_error(&self.line) {
                     self.chain = ErrorChain::Blank;
@@ -187,9 +199,9 @@ impl LogFilter {
         self.end_chain(out);
     }
 
-    /// Every fingerprint path read so far, in the order Cargo logged them.
-    pub fn fingerprints(&self) -> &[PathBuf] {
-        &self.fingerprints
+    /// Every unit read so far, in the order Cargo logged them.
+    pub fn units(&self) -> &[LoggedUnit] {
+        &self.units
     }
 
     fn emit(&self, bytes: &[u8], out: &mut Vec<u8>) {
@@ -410,12 +422,38 @@ fn without_ansi(line: &[u8]) -> Option<Vec<u8>> {
     Some(visible)
 }
 
-/// The fingerprint path a complete log line names, if it is that event.
-fn fingerprint_path(line: &[u8]) -> Option<PathBuf> {
+/// The unit a complete log line names, if it is that event.
+fn logged_unit(line: &[u8]) -> Option<LoggedUnit> {
     let visible = without_ansi(line)?;
     let start = find(&visible, FINGERPRINT_AT)? + FINGERPRINT_AT.len();
     let path = visible[start..].trim_ascii_end();
-    (!path.is_empty()).then(|| path_from_bytes(path))
+    if path.is_empty() {
+        return None;
+    }
+    Some(LoggedUnit { fingerprint: path_from_bytes(path), package: logged_package(&visible[..start]) })
+}
+
+/// The span's `package_id` field: `package_id=<name> v<version>[ (<source>)]`, ended by the
+/// next field, ` target="`, or the span's end.
+fn logged_package(span: &[u8]) -> Option<LoggedPackage> {
+    const FIELD: &[u8] = b"package_id=";
+    let rest = &span[find(span, FIELD)? + FIELD.len()..];
+    let end = find(rest, b" target=\"").or_else(|| find(rest, b"}:"))?;
+    let id = std::str::from_utf8(&rest[..end]).ok()?;
+    let (name, rest) = id.split_once(" v")?;
+    let (version, source) = match rest.split_once(' ') {
+        Some((version, source)) => (version, Some(source)),
+        None => (rest, None),
+    };
+    if name.is_empty() || version.is_empty() || name.contains(char::is_whitespace) {
+        return None;
+    }
+    let dir = source
+        .and_then(|source| source.strip_prefix('(')?.strip_suffix(')'))
+        .map(Path::new)
+        .filter(|dir| dir.is_absolute())
+        .map(Path::to_path_buf);
+    Some(LoggedPackage { version: PackageVersion { name: name.to_owned(), version: version.to_owned() }, dir })
 }
 
 /// A path as Cargo printed it: raw bytes on Unix, where paths are bytes; text on Windows,
@@ -453,7 +491,40 @@ mod tests {
             filter.feed(chunk, &mut out);
         }
         filter.finish(&mut out);
-        (out, filter.fingerprints().to_vec())
+        (out, filter.units().iter().map(|unit| unit.fingerprint.clone()).collect())
+    }
+
+    #[test]
+    fn log_lines_name_the_package_and_a_path_package_its_directory() {
+        let mut filter = LogFilter::new(Echo::Strip);
+        let registry = PLAIN.replace("cr-probe v0.1.0 (/private/tmp/cr-probe)", "itoa v1.0.19");
+        let git = PLAIN
+            .replace("cr-probe v0.1.0 (/private/tmp/cr-probe)", "gix v0.70.0 (https://github.com/x/gix?rev=1#abc)");
+        let colored = "\x1b[2m   0.022028000s\x1b[0m \x1b[34mDEBUG\x1b[0m \x1b[1mprepare_target\x1b[0m\x1b[1m{\x1b[0m\x1b[3mforce\x1b[0m\x1b[2m=\x1b[0mfalse \x1b[3mpackage_id\x1b[0m\x1b[2m=\x1b[0mserde v1.0.228 \x1b[3mtarget\x1b[0m\x1b[2m=\x1b[0m\"serde\"\x1b[1m}\x1b[0m\x1b[2m:\x1b[0m cargo::compiler::fingerprint: fingerprint at: /t/debug/build/serde/855cbe78cdaa3efc/fingerprint/lib-serde\n";
+        let mut out = Vec::new();
+        for line in [PLAIN, &registry, &git, COLORED, colored] {
+            filter.feed(line.as_bytes(), &mut out);
+        }
+        filter.finish(&mut out);
+        let packages: Vec<Option<(String, String, Option<PathBuf>)>> = filter
+            .units()
+            .iter()
+            .map(|unit| unit.package.clone().map(|p| (p.version.name, p.version.version, p.dir)))
+            .collect();
+        let some =
+            |name: &str, version: &str, dir: Option<&str>| Some((name.into(), version.into(), dir.map(PathBuf::from)));
+        // Cargo prints a path package's directory as an absolute path of the platform.
+        let probe = if cfg!(windows) { None } else { Some("/private/tmp/cr-probe") };
+        assert_eq!(
+            packages,
+            [
+                some("cr-probe", "0.1.0", probe),
+                some("itoa", "1.0.19", None),
+                some("gix", "0.70.0", None),
+                None,
+                some("serde", "1.0.228", None),
+            ]
+        );
     }
 
     fn filter_all(echo: Echo, input: &str) -> (Vec<u8>, Vec<PathBuf>) {

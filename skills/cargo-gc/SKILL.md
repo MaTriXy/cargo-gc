@@ -6,8 +6,8 @@ description: Run Cargo commands through cargo gc, so Rust build directories stop
 # cargo gc
 
 `cargo gc <command>` runs any Cargo command unchanged (same output, colors, progress bar and
-exit code), then removes the build artifacts in its build directory that no recent generation
-of builds used. Removing an artifact only ever costs a rebuild: Cargo rebuilds what is missing.
+exit code), then removes the build artifacts in its build directory that the current
+`Cargo.lock` and toolchain can no longer use, and those no recent generation of builds used. Removing an artifact only ever costs a rebuild: Cargo rebuilds what is missing.
 
 ## Run Cargo through it
 

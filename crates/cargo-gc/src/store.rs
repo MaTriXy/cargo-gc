@@ -11,6 +11,9 @@
 //! configurations the store already knows, never ages anything: those runs stamp what they
 //! used with the current generation.
 //!
+//! Units the current dependencies moved on from are removed apart from this, whatever their
+//! stamp: see [`crate::outdated`].
+//!
 //! The store is pure: callers say what is on disk and what a run used, and get back what to
 //! remove. Removing too much is never incorrect, since Cargo rebuilds whatever is missing, but
 //! it costs a rebuild, so the store guarantees:

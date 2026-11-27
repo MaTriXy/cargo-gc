@@ -17,6 +17,9 @@ Invariants that must hold (see src/store.rs and its property tests):
 - Removing an artifact may only ever cost a rebuild; never remove what is not a recognized unit
   or incremental cache, or, inside a kept unit, an object file of a superseded rustc
   invocation (src/objects.rs), and never remove while Cargo holds the profile directory's locks.
+- A unit is outdated (src/outdated.rs) only for what is known: a package version no current
+  lock file lists, a toolchain no current build uses, or an outdated unit it was built on.
+  What cannot be read never makes a unit outdated, and what the current run used never is.
 - Without a size cap, nothing used within the last `keep` generations is removed; the current
   generation is never removed.
 - Cargo's stderr passes through byte for byte, except the log lines cargo-gc asked for.

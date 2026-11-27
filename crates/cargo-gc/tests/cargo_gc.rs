@@ -71,7 +71,8 @@ impl Project {
         Run(self.command(cargo()).args(args).output().unwrap())
     }
 
-    /// How many units of `package` are on disk, in either layout.
+    /// How many compiled units of `package` are on disk, in either layout: Cargo 1.100 also
+    /// makes a directory with an empty `out/` for each doc test, which has no fingerprint.
     fn units(&self, package: &str) -> usize {
         let is_hash = |name: &str| name.len() == 16 && name.bytes().all(|b| b.is_ascii_hexdigit());
         let names = |dir: PathBuf| -> Vec<String> {
@@ -79,7 +80,11 @@ impl Project {
                 .map(|entries| entries.flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect())
                 .unwrap_or_default()
         };
-        let split = names(self.profile().join("build").join(package)).into_iter().filter(|name| is_hash(name)).count();
+        let package_dir = self.profile().join("build").join(package);
+        let split = names(package_dir.clone())
+            .into_iter()
+            .filter(|name| is_hash(name) && package_dir.join(name).join("fingerprint").is_dir())
+            .count();
         let flat = names(self.profile().join(".fingerprint"))
             .into_iter()
             .filter(|name| name.strip_prefix(package).and_then(|rest| rest.strip_prefix('-')).is_some_and(is_hash))
@@ -116,6 +121,23 @@ impl Project {
             add(unit, &name);
         }
         units
+    }
+}
+
+impl Project {
+    /// How many incremental compilation caches `krate` has.
+    fn incremental_caches(&self, krate: &str) -> usize {
+        fs::read_dir(self.profile().join("incremental"))
+            .map(|entries| {
+                entries
+                    .flatten()
+                    .filter(|entry| {
+                        let name = entry.file_name().to_string_lossy().into_owned();
+                        name.rsplit_once('-').is_some_and(|(prefix, _)| prefix == krate)
+                    })
+                    .count()
+            })
+            .unwrap_or(0)
     }
 }
 
@@ -374,4 +396,47 @@ fn object_files_of_earlier_compiles_are_collected() {
     let run = unpacked(gc(), &["gc", "run"]).ok();
     assert_eq!(run.stdout(), "40\n");
     assert!(!run.stderr().contains("Compiling"), "collecting objects made Cargo rebuild:\n{}", run.stderr());
+}
+
+/// A dependency's new version outdates its old one, everything built on it, and their
+/// incremental caches, on the first build after it, at the default `--keep`. What the bump
+/// did not touch stays, even if only another command uses it.
+#[test]
+fn a_dependency_bump_collects_what_was_built_from_the_old_version() {
+    let project = Project::new();
+    project.write("Cargo.toml", "[workspace]\nmembers = [\"app\", \"dep\", \"util\"]\nresolver = \"2\"\n");
+    project.write("util/Cargo.toml", "[package]\nname = \"util\"\nversion = \"0.1.0\"\nedition = \"2021\"\n");
+    project.write("util/src/lib.rs", "pub fn helper() -> u32 {\n    7\n}\n");
+    let app = fs::read_to_string(project.path().join("app/Cargo.toml")).unwrap();
+    project.write("app/Cargo.toml", &format!("{app}\n[dev-dependencies]\nutil = {{ path = \"../util\" }}\n"));
+    let incremental = |args: &[&str]| {
+        Run(project
+            .command(env!("CARGO_BIN_EXE_cargo-gc"))
+            .arg("gc")
+            .args(args)
+            .env("CARGO_INCREMENTAL", "1")
+            .output()
+            .unwrap())
+    };
+    incremental(&["test", "--no-run"]).ok();
+    incremental(&["build"]).ok();
+    let before = (project.units("dep"), project.units("app"), project.incremental_caches("dep"));
+    let util = project.units("util");
+
+    let dep = fs::read_to_string(project.path().join("dep/Cargo.toml")).unwrap();
+    project.write("dep/Cargo.toml", &dep.replace("version = \"0.1.0\"", "version = \"0.2.0\""));
+    let bumped = incremental(&["build"]).ok();
+    assert!(bumped.stderr().contains("Compiling dep v0.2.0"), "{}", bumped.stderr());
+
+    // Only the new dep and the app built on it are left; the units `cargo test` built from
+    // the old dep went too, and util's, which the bump did not touch, stayed.
+    let after = (project.units("dep"), project.units("app"), project.incremental_caches("dep"));
+    assert_eq!(after.0, 1, "dep units, before the bump {before:?}:\n{}", bumped.stderr());
+    assert_eq!(after.1, 1, "app units, before the bump {before:?}:\n{}", bumped.stderr());
+    assert!(after.2 <= 1, "dep's incremental caches, before the bump {before:?}:\n{}", bumped.stderr());
+    assert_eq!(project.units("util"), util, "util's units, untouched by the bump");
+
+    let run = incremental(&["run"]).ok();
+    assert_eq!(run.stdout(), "1\n");
+    assert!(!run.stderr().contains("Compiling"), "collecting made Cargo rebuild:\n{}", run.stderr());
 }

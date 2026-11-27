@@ -11,7 +11,8 @@
 //!
 //! Both can share a profile directory, when Cargo versions share a target directory.
 //! Incremental compilation caches, `incremental/<crate>-<id>/`, are named by rustc with an id
-//! that cannot be mapped back to a unit, so they are tracked as artifacts of their own.
+//! that cannot be mapped back to a unit, so they are tracked as artifacts of their own, and
+//! matched to units only by crate name (see [`crate::outdated`]).
 //!
 //! Anything this module does not recognize is not an artifact, and is never removed.
 
