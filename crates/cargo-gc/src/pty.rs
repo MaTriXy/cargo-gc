@@ -25,9 +25,11 @@ pub fn open_like(like: BorrowedFd<'_>) -> io::Result<Pty> {
 
     let mut primary: RawFd = -1;
     let mut secondary: RawFd = -1;
-    // SAFETY: the pointers are valid; a null name and termios are allowed.
-    let opened =
-        unsafe { libc::openpty(&mut primary, &mut secondary, std::ptr::null_mut(), std::ptr::null_mut(), &mut size) };
+    // SAFETY: the pointers are valid; a null name and termios are allowed. The size is taken
+    // as `*mut` on macOS and `*const` on Linux, which a `*mut` pointer satisfies.
+    let opened = unsafe {
+        libc::openpty(&mut primary, &mut secondary, std::ptr::null_mut(), std::ptr::null_mut(), &raw mut size)
+    };
     if opened != 0 {
         return Err(io::Error::last_os_error());
     }
