@@ -37,6 +37,9 @@ run refuses to reuse target directories). A run stops, and says why in `stoppedE
 the work directory's disk has less than `--min-free-gib` (default 10) free: plain Cargo's
 build directory can fill a disk.
 
+`results/2026-11-27-overhead-nushell.json` holds the hyperfine runs behind the README's
+overhead numbers, with their provenance.
+
 Results before `schemaVersion` 2 have no `commits`, `changes`, `incrementalBytes` or
 `stoppedEarly`; they were all `--commits lockfile` runs.
 

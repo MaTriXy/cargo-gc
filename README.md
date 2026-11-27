@@ -135,12 +135,11 @@ Both build directory layouts are supported: `build/<package>/<hash>/` in newer C
 
 ## Overhead
 
-A no-op `cargo build --locked` of nushell, with 917 units and 6.9 GiB in `target/debug`,
-takes 952ms through cargo-gc against 945ms without (medians of 60 runs each, in 4 alternating
-rounds, on an Apple M4 Pro with 12 cores, with other processes busy). A run that compiled
-nothing new only lists the profile directory and reads cargo-gc's state; after one that did,
-cargo-gc also reads the fingerprints of every unit. Any build that compiles something hides
-it.
+A no-op `cargo build --locked` of nushell, with 917 units and 6.9 GiB in `target/debug`, takes
+952ms through cargo-gc against 945ms without (medians of 60 runs each, in 4 alternating
+rounds, on an Apple M4 Pro with 12 cores, with other processes busy). A run that built no new
+units lists the profile directory and reads a few files; after one that did, cargo-gc also
+reads the fingerprint of every unit. Any build that compiles something hides it.
 
 ## Limitations
 
