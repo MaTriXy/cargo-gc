@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/cargo-gc"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/leostera/cargo-gc"
+
+[profile.release]
+lto = "thin"
+strip = true

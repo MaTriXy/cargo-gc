@@ -1,0 +1,22 @@
+[package]
+name = "cargo-gc"
+description = "Generational garbage collection for Cargo build directories"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords = ["cargo", "gc", "target", "build", "cache"]
+categories = ["development-tools::cargo-plugins"]
+# The crates.io name `cargo-gc` is held by a placeholder; publishing needs a new name.
+publish = false
+
+[dependencies]
+libc = "0.2.191"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[dev-dependencies]
+quickcheck = "1.1.0"
+tempfile = "3.27.0"

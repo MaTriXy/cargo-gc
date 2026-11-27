@@ -1,0 +1,294 @@
+//! Collecting one profile directory: observe what a run used, plan, and remove.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::io;
+use std::os::unix::fs::MetadataExt;
+use std::path::{Path, PathBuf};
+use std::time::SystemTime;
+
+use crate::layout::{self, ArtifactId, DiskArtifact};
+use crate::state::{self, GcDir, Measured, State};
+use crate::store::{Generation, Observation, Retention};
+
+/// How to collect.
+#[derive(Debug, Clone, Copy)]
+pub struct Settings {
+    pub retention: Retention,
+    pub dry_run: bool,
+}
+
+/// What a wrapped Cargo command showed about one profile directory.
+#[derive(Debug, Clone)]
+pub struct RunEvidence {
+    /// The units Cargo consulted.
+    pub used: BTreeSet<ArtifactId>,
+    pub started_at: SystemTime,
+}
+
+/// An artifact that was, or would be, removed.
+#[derive(Debug, Clone)]
+pub struct Removal {
+    pub artifact: ArtifactId,
+    pub bytes: u64,
+    pub last_used: LastUsed,
+}
+
+/// When a removed artifact was last used.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LastUsed {
+    GenerationsAgo(u64),
+    /// No run cargo-gc observed used it.
+    Never,
+}
+
+/// What collecting a profile directory did.
+#[derive(Debug)]
+pub struct Report {
+    pub profile: PathBuf,
+    pub generation: Generation,
+    /// Artifacts left in the profile directory.
+    pub kept: usize,
+    /// What was removed, or would be with `dry_run`.
+    pub removals: Vec<Removal>,
+    /// Removal was due but Cargo held the profile directory.
+    pub busy: bool,
+    pub dry_run: bool,
+    pub warnings: Vec<String>,
+}
+
+/// Collects `profile`, recording what `run` used, if it was a wrapped command.
+///
+/// Every artifact written since the previous run looked counts as used too: that covers
+/// builds that did not go through cargo-gc, as far as they rebuilt something.
+pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Settings) -> io::Result<Report> {
+    let gc_dir = GcDir::of(profile);
+    if settings.dry_run {
+        return dry_run(profile, &gc_dir, run, settings.retention);
+    }
+    gc_dir.create()?;
+    let _state_lock = gc_dir.lock()?;
+    let (mut state, mut warnings) = load_state(&gc_dir);
+
+    // Hold Cargo's locks from before looking at the disk until removed artifacts are moved
+    // away, so no build can start using one in between.
+    let cargo_locks = state::try_lock_cargo(profile)?;
+    let looked_at = SystemTime::now();
+    let disk = scan_disk(profile)?;
+    let mut removals = observe_and_plan(&mut state, &disk, run, settings.retention);
+    state.observed_at = Some(looked_at);
+    let generation = state.store.generation();
+    let report = |removals, kept, busy, warnings| Report {
+        profile: profile.into(),
+        generation,
+        kept,
+        removals,
+        busy,
+        dry_run: false,
+        warnings,
+    };
+
+    let cargo_locks = match cargo_locks {
+        Some(locks) if !removals.is_empty() => locks,
+        held_by_cargo => {
+            state.save(&gc_dir.state_file())?;
+            let busy = held_by_cargo.is_none() && !removals.is_empty();
+            return Ok(report(removals, disk.len(), busy, warnings));
+        }
+    };
+
+    let trash = Trash::new(gc_dir.trash());
+    let planned: Vec<ArtifactId> = removals.iter().map(|removal| removal.artifact.clone()).collect();
+    let removed = move_to_trash(&planned, &disk, &trash, &mut warnings);
+    drop(cargo_locks);
+    removals.retain(|removal| removed.contains(&removal.artifact));
+    state.store.forget(&removed);
+    state.sizes.retain(|artifact, _| !removed.contains(artifact));
+    state.save(&gc_dir.state_file())?;
+    if let Err(err) = trash.empty() {
+        warnings.push(format!("could not empty {}: {err}", trash.dir.display()));
+    }
+    remove_empty_package_dirs(profile, &removed);
+    Ok(report(removals, disk.len() - removed.len(), false, warnings))
+}
+
+/// What collecting would remove, without writing anything. A profile directory cargo-gc
+/// never saw plans as its first run would.
+fn dry_run(profile: &Path, gc_dir: &GcDir, run: Option<&RunEvidence>, retention: Retention) -> io::Result<Report> {
+    let _state_lock = if gc_dir.exists() { Some(gc_dir.lock()?) } else { None };
+    let (mut state, warnings) = load_state(gc_dir);
+    let disk = scan_disk(profile)?;
+    let removals = observe_and_plan(&mut state, &disk, run, retention);
+    Ok(Report {
+        profile: profile.into(),
+        generation: state.store.generation(),
+        kept: disk.len() - removals.len(),
+        removals,
+        busy: false,
+        dry_run: true,
+        warnings,
+    })
+}
+
+fn load_state(gc_dir: &GcDir) -> (State, Vec<String>) {
+    let (state, unreadable) = State::load(&gc_dir.state_file());
+    let warnings = unreadable.map(|problem| format!("started over: the saved state was unreadable ({})", problem.0));
+    (state, warnings.into_iter().collect())
+}
+
+fn scan_disk(profile: &Path) -> io::Result<BTreeMap<ArtifactId, DiskArtifact>> {
+    Ok(layout::scan(profile)?.into_iter().map(|artifact| (artifact.id.clone(), artifact)).collect())
+}
+
+/// Records the run in `state`, and plans what to remove under `retention`, with sizes.
+fn observe_and_plan(
+    state: &mut State,
+    disk: &BTreeMap<ArtifactId, DiskArtifact>,
+    run: Option<&RunEvidence>,
+    retention: Retention,
+) -> Vec<Removal> {
+    state.store.observe(&observe(disk, run, state.observed_at), ArtifactId::starts_generation);
+    state.sizes.retain(|artifact, _| disk.contains_key(artifact));
+    if retention.max_bytes.is_some() {
+        for artifact in disk.values() {
+            size_of(artifact, &mut state.sizes);
+        }
+    }
+    let sizes = &state.sizes;
+    let plan = state.store.plan(retention, |artifact| sizes.get(artifact).map_or(0, |measured| measured.bytes));
+    let generation = state.store.generation();
+    plan.into_iter()
+        .map(|artifact| Removal {
+            bytes: size_of(&disk[&artifact], &mut state.sizes),
+            last_used: if state.store.ever_used(&artifact) {
+                let stamp = state.store.stamp(&artifact).unwrap_or(generation);
+                LastUsed::GenerationsAgo(generation.get() - stamp.get())
+            } else {
+                LastUsed::Never
+            },
+            artifact,
+        })
+        .collect()
+}
+
+/// What is on disk, and what was used: what the run consulted, and whatever was written
+/// after `since`.
+fn observe(
+    disk: &BTreeMap<ArtifactId, DiskArtifact>,
+    run: Option<&RunEvidence>,
+    since: Option<SystemTime>,
+) -> Observation<ArtifactId> {
+    let since = since.or(run.map(|run| run.started_at));
+    let written_since = |artifact: &DiskArtifact| match (artifact.modified, since) {
+        (Some(modified), Some(since)) => modified >= since,
+        _ => false,
+    };
+    let mut used: BTreeSet<ArtifactId> =
+        disk.values().filter(|artifact| written_since(artifact)).map(|artifact| artifact.id.clone()).collect();
+    if let Some(run) = run {
+        used.extend(run.used.iter().cloned());
+    }
+    Observation { present: disk.keys().cloned().collect(), used }
+}
+
+/// The bytes `artifact` takes on disk, from `sizes` if it was not written since it was
+/// measured, and measured otherwise.
+fn size_of(artifact: &DiskArtifact, sizes: &mut BTreeMap<ArtifactId, Measured>) -> u64 {
+    let modified_ns = artifact.modified.and_then(state::unix_nanos);
+    if let Some(measured) = sizes.get(&artifact.id)
+        && measured.modified_ns.is_some()
+        && measured.modified_ns == modified_ns
+    {
+        return measured.bytes;
+    }
+    let bytes = artifact.paths.iter().map(|path| disk_usage(path)).sum();
+    sizes.insert(artifact.id.clone(), Measured { bytes, modified_ns });
+    bytes
+}
+
+/// The bytes allocated to `path` and everything under it. Clones and hard links are counted
+/// once per path, so this can be more than removing them frees.
+fn disk_usage(path: &Path) -> u64 {
+    let Ok(metadata) = fs::symlink_metadata(path) else { return 0 };
+    let own = metadata.blocks() * 512;
+    if !metadata.is_dir() {
+        return own;
+    }
+    let Ok(entries) = fs::read_dir(path) else { return own };
+    own + entries.flatten().map(|entry| disk_usage(&entry.path())).sum::<u64>()
+}
+
+/// Moves each planned artifact into the trash, its fingerprint first. Returns the artifacts
+/// Cargo no longer sees: those whose first path moved.
+fn move_to_trash(
+    plan: &[ArtifactId],
+    disk: &BTreeMap<ArtifactId, DiskArtifact>,
+    trash: &Trash,
+    warnings: &mut Vec<String>,
+) -> BTreeSet<ArtifactId> {
+    let mut removed = BTreeSet::new();
+    for artifact in plan {
+        let mut paths = disk[artifact].paths.iter();
+        let Some(first) = paths.next() else { continue };
+        if let Err(err) = trash.take(first) {
+            warnings.push(format!("kept {artifact}: could not move {}: {err}", first.display()));
+            continue;
+        }
+        removed.insert(artifact.clone());
+        for path in paths {
+            if let Err(err) = trash.take(path) {
+                warnings.push(format!("left {} behind: {err}", path.display()));
+            }
+        }
+    }
+    removed
+}
+
+/// `build/<package>/` directories that removing split units left empty.
+fn remove_empty_package_dirs(profile: &Path, removed: &BTreeSet<ArtifactId>) {
+    let packages: BTreeSet<&str> = removed
+        .iter()
+        .filter_map(|artifact| match artifact {
+            ArtifactId::Unit(unit) if unit.layout == layout::Layout::Split => Some(unit.package.as_str()),
+            _ => None,
+        })
+        .collect();
+    for package in packages {
+        // Fails, as it should, when the directory still has units.
+        let _ = fs::remove_dir(profile.join("build").join(package));
+    }
+}
+
+/// `<profile>/.cargo-gc/trash/`: removing an artifact is one rename into it, and deleting
+/// its contents can wait until Cargo's locks are released.
+struct Trash {
+    dir: PathBuf,
+    next: std::cell::Cell<u64>,
+}
+
+impl Trash {
+    fn new(dir: PathBuf) -> Self {
+        Self { dir, next: std::cell::Cell::new(0) }
+    }
+
+    fn take(&self, path: &Path) -> io::Result<()> {
+        fs::create_dir_all(&self.dir)?;
+        loop {
+            let n = self.next.get();
+            self.next.set(n + 1);
+            let destination = self.dir.join(format!("{}-{n}", std::process::id()));
+            if fs::symlink_metadata(&destination).is_ok() {
+                continue;
+            }
+            return fs::rename(path, destination);
+        }
+    }
+
+    /// Deletes everything in the trash, including what an interrupted run left there.
+    fn empty(&self) -> io::Result<()> {
+        match fs::remove_dir_all(&self.dir) {
+            Err(err) if err.kind() != io::ErrorKind::NotFound => Err(err),
+            _ => Ok(()),
+        }
+    }
+}
