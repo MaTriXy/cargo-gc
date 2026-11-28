@@ -117,9 +117,10 @@ test('links preview with the card in public/og.png', async () => {
 
 test('the favicon is the mark, and the switch has its icons', async () => {
   expect(await repoFile('sites/cargo-gc.leostera.dev/public/favicon.svg')).toBe(favicon());
-  for (const icon of ['apple', 'linux', 'windows']) {
+  for (const icon of ['apple', 'linux', 'windows', 'github']) {
     expect(await repoFile(`sites/cargo-gc.leostera.dev/public/${icon}.svg`)).toContain('<svg');
   }
+  expect(page).toContain('<img src="/github.svg"');
   // The animated mark is drawn in the page, as the CSS animates its parts.
   for (const part of ['mark-box', 'mark-face happy', 'mark-face strain', 'mark-face relief', 'mark-puff left', 'mark-glint']) {
     expect(page).toContain(`class="${part}"`);

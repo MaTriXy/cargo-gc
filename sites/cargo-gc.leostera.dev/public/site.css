@@ -23,12 +23,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d9a07d; outline-offs
 ::selection { background: #f1d5c2; }
 code, pre { font-family: var(--mono); }
 .page { max-width: 640px; margin: auto; padding: 0 24px; }
+/* GitHub's mark-github-24.svg, from primer/octicons, dimmed like the switch's icons. */
 .github-link {
   position: absolute; top: 12px; right: 16px;
-  display: grid; place-items: center; width: 44px; height: 44px;
-  border-radius: 8px; color: var(--muted);
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px;
 }
-.github-link:hover { color: var(--ink); }
+.github-link img { display: block; opacity: .55; transition: opacity .15s ease; }
+.github-link:hover img { opacity: .85; }
 
 .hero { text-align: center; padding: 64px 0 24px; }
 .mark { display: block; margin: 4px auto 8px; overflow: visible; }
