@@ -45,22 +45,21 @@ test('the page onboards an agent from llms.txt and copies a real install command
   expect(page).not.toMatch(/<script>|<style>| style="/);
 });
 
-test('each system has a table, and every one of its runs is a row, with its sizes and saving', () => {
+test('each system has a chart, and every one of its runs is a project, with its sizes and saving', () => {
   expect(platforms.map((p) => p.label)).toEqual(['macOS', 'Linux', 'Windows']);
   for (const system of platforms) {
     const table = figure(system.id);
-    const rows = [...table.matchAll(/<tr>\s*<th scope="row"><a href="([^"]+)">/g)].map((m) => m[1]);
-    expect(rows).toEqual(system.runs.map((run) => run.repo));
+    const projects = [...table.matchAll(/<section class="project">\s*<div class="project-heading">\s*<h3><a href="([^"]+)">/g)].map((m) => m[1]);
+    expect(projects).toEqual(system.runs.map((run) => run.repo));
     for (const run of system.runs) {
       const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
-      const row = table.slice(table.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</tr>')[0]!;
-      expect(row).toContain(`<td class="size clean"><span>${gib(cleanBytes)}</span>`);
-      expect(row).toContain(`<td class="size plain"><span>${gib(plainBytes)}</span>`);
-      expect(row).toContain(`<td class="size gc"><span>${gib(gcBytes)}</span>`);
-      expect(row).toContain(`<td class="less">${(saving(run) * 100).toFixed(1)}%</td>`);
+      const project = table.slice(table.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</section>')[0]!;
+      expect(project).toContain(`<small>first build ${gib(cleanBytes)}</small>`);
+      expect(project).toContain(`<span class="less">${(saving(run) * 100).toFixed(1)}% less</span>`);
+      expect(project).toMatch(new RegExp(`<div class="bar-row plain"><code>cargo build</code><svg[^]*?</svg><span>${gib(plainBytes)}</span></div>`));
+      expect(project).toMatch(new RegExp(`<div class="bar-row gc"><code>cargo gc build</code><svg[^]*?</svg><span>${gib(gcBytes)}</span></div>`));
     }
     expect(table).toContain(`${system.label}, after ${system.setup.steps} builds`);
-    expect(table).toContain('<th scope="col">First build</th>');
     // How the runs were made is in bench/README, which the caption links; the page has no footnote.
     expect(table).not.toContain('footnote');
     for (const { machine, cores } of system.runs) {
@@ -130,7 +129,7 @@ test('the favicon is the mark, and the switch has its icons', async () => {
   }
 });
 
-test('bars are relative to plain Cargo, and a run that grew is shown as more', () => {
+test('bars are relative to plain Cargo, and a run that grew is shown as more, filling its bar', () => {
   const run = (cleanBytes: number, plainBytes: number, gcBytes: number) => ({
     ...mac!.runs[0]!,
     points: [
@@ -140,11 +139,15 @@ test('bars are relative to plain Cargo, and a run that grew is shown as more', (
   });
   const caption = { heading: 'Disk use', note: 'n', href: '/' };
   const html = diskTable([run(200, 1000, 250)], caption);
-  expect(html).toContain('<rect class="bar clean" width="20.00"');
   expect(html).toContain('<rect class="bar plain" width="100.00"');
   expect(html).toContain('<rect class="bar gc" width="25.00"');
-  expect(html).toContain('<td class="less">75.0%</td>');
-  expect(diskTable([run(200, 1000, 1100)], caption)).toContain('<td class="more">10.0% more</td>');
+  expect(html).toContain('<span class="less">75.0% less</span>');
+  const grew = diskTable([run(200, 1000, 250), run(200, 1000, 1100)], caption);
+  expect(grew).toContain('<span class="more">10.0% more</span>');
+  // The run that grew fills its bar, and every bar is to the same scale.
+  expect([...grew.matchAll(/<rect class="bar (\w+)" width="([\d.]+)"/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
+    'plain 90.91', 'gc 22.73', 'plain 90.91', 'gc 100.00',
+  ]);
   expect(staysNearClean(run(200, 1000, 599))).toBe(true);
   expect(staysNearClean(run(200, 1000, 600))).toBe(false);
 });

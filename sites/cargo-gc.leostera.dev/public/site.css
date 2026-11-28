@@ -138,25 +138,21 @@ h1 {
 .disk-chart h2 { font-size: 18px; font-weight: 560; margin: 0; }
 .disk-chart figcaption a { font-size: 14px; color: var(--muted); text-decoration: none; }
 .disk-chart figcaption a:hover { text-decoration: underline; }
-.disk-chart table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
-.disk-chart col.project { width: 18%; }
-.disk-chart col.less-col { width: 12%; }
-.disk-chart th, .disk-chart td { padding: 8px 0 8px 14px; text-align: right; vertical-align: top; }
-.disk-chart th:first-child { padding-left: 0; text-align: left; }
-.disk-chart thead th { padding-top: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.35; vertical-align: bottom; }
-.disk-chart tbody th, .disk-chart tbody td { line-height: 20px; }
-.disk-chart thead code { font-size: 12px; color: #625b52; }
-.disk-chart tbody tr { border-top: 1px solid #ece7dc; }
-.disk-chart tbody th { font-size: 15px; font-weight: 560; }
-.disk-chart tbody th a { text-decoration: none; }
-.disk-chart tbody th a:hover { text-decoration: underline; }
-.size span { display: block; font-size: 14px; color: #554e46; }
-.size.gc span { color: var(--ink); font-weight: 600; }
-.less, .more { font-size: 15px; font-weight: 600; }
+.project + .project { margin-top: 6px; padding-top: 6px; border-top: 1px solid #ece7dc; }
+.project-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.disk-chart h3 { font-size: 15px; font-weight: 560; margin: 0; }
+.disk-chart h3 a { text-decoration: none; }
+.disk-chart h3 a:hover { text-decoration: underline; }
+.disk-chart h3 small { margin-left: 7px; font-size: 12px; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; }
+.less, .more { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .less { color: var(--rust); }
 .more { color: #8a6d3b; }
-.bar-track { display: block; width: 100%; height: 5px; margin-top: 5px; border-radius: 2px; background: #f0ece3; overflow: hidden; }
-.bar.clean { fill: #d7d1c6; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 10px; }
+.bar-row + .bar-row { margin-top: 4px; }
+.bar-row code { font-family: var(--mono); font-size: 13px; color: #625b52; white-space: nowrap; }
+.bar-row > span { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; color: #554e46; white-space: nowrap; }
+.bar-row.gc > span { color: var(--ink); font-weight: 600; }
+.bar-track { display: block; width: 100%; height: 11px; border-radius: 3px; background: #f0ece3; overflow: hidden; }
 .bar.plain { fill: var(--plain); }
 .bar.gc { fill: var(--rust); }
 
@@ -173,11 +169,10 @@ footer a:hover { text-decoration: underline; }
   .marks { gap: 4px; }
   .marks img { width: 18px; height: 18px; }
   .disk-chart { padding: 16px; }
-  .disk-chart th, .disk-chart td { padding-left: 8px; }
-  .disk-chart col.project { width: 21%; }
-  .disk-chart col.less-col { width: 16%; }
-  .disk-chart tbody th, .less, .more { font-size: 13.5px; }
-  .size span { font-size: 13px; }
+  .bar-row { grid-template-columns: 112px 1fr 58px; gap: 8px; }
+  .bar-row code { font-size: 12.5px; }
+  .bar-row > span { font-size: 13.5px; }
+  .disk-chart h3, .less, .more { font-size: 14px; }
   .tagline { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
