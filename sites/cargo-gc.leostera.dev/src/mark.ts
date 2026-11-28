@@ -24,26 +24,32 @@ const BOX = [
   path('M61.9 37.8 L70.1 34.2 L70.1 70.2 L61.9 73.8Z', TAPE, 1.75),
 ].join('');
 
-/** Faces on the box's left side, which slopes down to the right. */
+/**
+ * Faces are drawn flat, on a 36 by 36 square, and FACE lays them on the box's left side: across
+ * it runs (36, 16), from (12, 28), and down it runs (0, 36). The eyes and mouth then slope and
+ * shear with the side, as if painted on it.
+ */
+const FACE = 'matrix(1 0.4444 0 1 12 28)';
 const HAPPY = [
-  `<circle cx="24" cy="50" r="2.4" fill="${INK}"/>`,
-  `<circle cx="35" cy="55" r="2.4" fill="${INK}"/>`,
-  line('M26.5 58.5c1.8 2 4.6 3.2 7 3', 2),
+  `<circle cx="12.5" cy="16.5" r="2.4" fill="${INK}"/>`,
+  `<circle cx="23.5" cy="16.5" r="2.4" fill="${INK}"/>`,
+  line('M14.5 22.5 q3.5 4 7 0', 2),
 ].join('');
 const STRAIN = [
-  line('M21.6 47.4 L25.6 50.6 L21.8 52.6', 2),
-  line('M37.4 52.4 L33.4 55.6 L37.2 57.6', 2),
-  line('M26.4 60.4 q1.2 -1.6 2.4 0.4 q1.2 2 2.4 0.4 q1.2 -1.6 2.4 0.4', 1.8),
+  line('M9.8 13.8 L13.8 16.5 L9.8 19.2', 2),
+  line('M26.2 13.8 L22.2 16.5 L26.2 19.2', 2),
+  line('M13.2 24 q1.2 -1.6 2.4 0 q1.2 1.6 2.4 0 q1.2 -1.6 2.4 0 q1.2 1.6 2.4 0', 1.8),
   // A bead of sweat above the left eye.
-  `<path d="M18.6 37.8c1.6 2.2 2.2 3.4 2.2 4.3a2.2 2.2 0 0 1-4.4 0c0-.9.6-2.1 2.2-4.3Z" fill="#8cc6e8" stroke="${INK}" stroke-width="1.2"/>`,
+  `<path d="M6.4 5.6c1.6 2.2 2.2 3.4 2.2 4.3a2.2 2.2 0 0 1-4.4 0c0-.9.6-2.1 2.2-4.3Z" fill="#8cc6e8" stroke="${INK}" stroke-width="1.2"/>`,
 ].join('');
 const RELIEF = [
-  line('M21.4 51.4 q2.6 -3.8 5.2 -0.2', 2),
-  line('M32.4 56.4 q2.6 -3.8 5.2 -0.2', 2),
-  `<path d="M25.8 58.6 q4.4 5.8 9 3.6 q-3.4-0.8-9-3.6Z" fill="${INK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`,
-  `<circle cx="20.6" cy="56.4" r="2.3" fill="#e98f6f" fill-opacity=".55"/>`,
-  `<circle cx="38.6" cy="62.2" r="2.3" fill="#e98f6f" fill-opacity=".55"/>`,
+  line('M10 17.5 q2.5 -3.6 5 0', 2),
+  line('M21 17.5 q2.5 -3.6 5 0', 2),
+  `<path d="M14 22 q4 5.5 8 0 q-4 1.4 -8 0Z" fill="${INK}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`,
+  `<circle cx="8.6" cy="21.6" r="2.3" fill="#e98f6f" fill-opacity=".55"/>`,
+  `<circle cx="27.4" cy="21.6" r="2.3" fill="#e98f6f" fill-opacity=".55"/>`,
 ].join('');
+const face = (mood: string, features: string) => `<g class="mark-face ${mood}" transform="${FACE}">${features}</g>`;
 
 /** Puffs of air pushed out as the box compacts, and a glint once it is tidy. */
 const PUFFS =
@@ -56,12 +62,12 @@ export function animatedMark(size: number): string {
   return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 96 96" fill="none" overflow="visible" aria-hidden="true">
 <ellipse class="mark-shadow" cx="48" cy="84" rx="30" ry="3.5" fill="#2b2722" fill-opacity=".12"/>
 ${PUFFS}
-<g class="mark-box">${BOX}<g class="mark-face happy">${HAPPY}</g><g class="mark-face strain">${STRAIN}</g><g class="mark-face relief">${RELIEF}</g></g>
+<g class="mark-box">${BOX}${face('happy', HAPPY)}${face('strain', STRAIN)}${face('relief', RELIEF)}</g>
 ${GLINT}
 </svg>`;
 }
 
 /** public/favicon.svg: the box, smiling. */
 export function favicon(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 80 80" fill="none">${BOX}${HAPPY}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 80 80" fill="none">${BOX}<g transform="${FACE}">${HAPPY}</g></svg>\n`;
 }
