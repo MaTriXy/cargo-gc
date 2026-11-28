@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T15:08:58.341Z",
+  "question": "How big does debug/ get across delta's last 24 dependency updates, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "delta",
+    "repo": "https://github.com/dandavison/delta",
+    "steps": 24,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench"
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5539bbf97173dfab6119a728864c14d6047629c6",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/dandavison/delta",
+      "commits": 24
+    }
+  },
+  "notes": [
+    "Each step checks out a commit that changed Cargo.lock on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Sizes are allocated bytes (du -sk) of the profile directory, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "e3e9222175a8ff6c9228d8ebb996331e02d49c02",
+      "committedAt": "2025-01-12T23:04:09+01:00",
+      "subject": "chore(deps): update git2 to 0.20.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.002284874999997,
+        "profileBytes": 555294720,
+        "units": 169
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.556532333,
+        "profileBytes": 555450368,
+        "units": 169
+      }
+    },
+    {
+      "step": 2,
+      "commit": "44216a176d0561fafa5c7d3a34e8f842e94a8f64",
+      "committedAt": "2025-02-05T23:29:07+01:00",
+      "subject": "Upgrade unicode-width to v0.1.14 (but still < 0.2.0)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.7803607919999993,
+        "profileBytes": 658067456,
+        "units": 173
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.247726625000003,
+        "profileBytes": 657944576,
+        "units": 173
+      }
+    },
+    {
+      "step": 3,
+      "commit": "b1f34a8d6bbd70040dacdbcc7e1d70ba09f94d2f",
+      "committedAt": "2025-02-05T23:30:30+01:00",
+      "subject": "Update terminal-colorsaurus version to 0.4.8 (#1936)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.720753291000001,
+        "profileBytes": 898011136,
+        "units": 212
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.739246,
+        "profileBytes": 897699840,
+        "units": 212
+      }
+    },
+    {
+      "step": 4,
+      "commit": "923fc4d9e6fc62e91562256f27dec9b55da91a99",
+      "committedAt": "2025-08-03T17:40:03+02:00",
+      "subject": "fix: bump onig && onig_sys pinned versions",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.740032290999996,
+        "profileBytes": 1035628544,
+        "units": 219
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.774924500000001,
+        "profileBytes": 1035112448,
+        "units": 219
+      }
+    },
+    {
+      "step": 5,
+      "commit": "ae1d2d5a41f9c6b4c65344e33e95d3e3cf7a42f3",
+      "committedAt": "2025-11-14T11:24:45+01:00",
+      "subject": "deps: update cc",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.258446624999997,
+        "profileBytes": 1209761792,
+        "units": 237
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.157592958000008,
+        "profileBytes": 1208913920,
+        "units": 237
+      }
+    },
+    {
+      "step": 6,
+      "commit": "fb3b41c4ae53439d5cde0374c2eac58d3eef44ac",
+      "committedAt": "2025-11-23T17:32:19-05:00",
+      "subject": "Update dirs dependency to version 6 (#2063)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.059119040999999,
+        "profileBytes": 1427611648,
+        "units": 266
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.4366725,
+        "profileBytes": 1426563072,
+        "units": 266
+      }
+    },
+    {
+      "step": 7,
+      "commit": "e6348edb57c134b1efe132581fd30ffb8c339df0",
+      "committedAt": "2026-03-08T21:28:21-04:00",
+      "subject": "Update bat dependency from 0.24 to 0.26 (#2115)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.411197875000013,
+        "profileBytes": 1963286528,
+        "units": 398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.385251667000004,
+        "profileBytes": 1963225088,
+        "units": 398
+      }
+    },
+    {
+      "step": 8,
+      "commit": "3ac71cc8336cdef1409262e0fdcb850226d7da21",
+      "committedAt": "2026-03-19T21:19:00-04:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.550841291999997,
+        "profileBytes": 2043994112,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.5852694170000032,
+        "profileBytes": 2044129280,
+        "units": 399
+      }
+    },
+    {
+      "step": 9,
+      "commit": "12ef3ef0be4aebe0d2d2c810a426dbf314efa495",
+      "committedAt": "2026-03-22T11:06:42-04:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.582443292000011,
+        "profileBytes": 2124767232,
+        "units": 400
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.590519,
+        "profileBytes": 2023129088,
+        "units": 396
+      }
+    },
+    {
+      "step": 10,
+      "commit": "1502986e81c8e3fa27bfb5b84bac6b281a6b1edd",
+      "committedAt": "2026-03-28T15:37:30-04:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.649192167000001,
+        "profileBytes": 2204663808,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.6478404579999917,
+        "profileBytes": 1864507392,
+        "units": 359
+      }
+    },
+    {
+      "step": 11,
+      "commit": "39258d3867425e952a00b76ad9f8a17a20ab0189",
+      "committedAt": "2026-10-04T11:06:46-04:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.591644,
+        "profileBytes": 2286673920,
+        "units": 402
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.6621142500000134,
+        "profileBytes": 1810825216,
+        "units": 353
+      }
+    },
+    {
+      "step": 12,
+      "commit": "b88d2290468449d75950bfa150ea7c1291fe2977",
+      "committedAt": "2026-10-04T15:31:15-04:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.597833167000004,
+        "profileBytes": 2368720896,
+        "units": 403
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.656660458999977,
+        "profileBytes": 1722011648,
+        "units": 338
+      }
+    },
+    {
+      "step": 13,
+      "commit": "54578752f462b75bccc941c361060e9e75f5b783",
+      "committedAt": "2026-11-15T16:14:02Z",
+      "subject": "Add a TUI based on a fork of gitu  (#2323)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.434223957999986,
+        "profileBytes": 3115937792,
+        "units": 539
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.641930541999987,
+        "profileBytes": 2251268096,
+        "units": 445
+      }
+    },
+    {
+      "step": 14,
+      "commit": "73bfd00af7419d58381625633ca75c31ae6040ba",
+      "committedAt": "2026-11-17T07:53:13-05:00",
+      "subject": "delta-gitu v0.1.19 (#2339)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.570768458000005,
+        "profileBytes": 3316604928,
+        "units": 541
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.462005000000005,
+        "profileBytes": 2027356160,
+        "units": 363
+      }
+    },
+    {
+      "step": 15,
+      "commit": "291a2628db86d0756dec8eabba21f528dcb26848",
+      "committedAt": "2026-11-18T09:13:09-05:00",
+      "subject": "delta-gitu v0.1.20",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.012520708000025,
+        "profileBytes": 3516088320,
+        "units": 543
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.358997624999989,
+        "profileBytes": 2146254848,
+        "units": 364
+      }
+    },
+    {
+      "step": 16,
+      "commit": "05350a3a9b0a297c3249b5cf24cd56ba313b5da0",
+      "committedAt": "2026-11-18T20:49:48-05:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.0434258330000157,
+        "profileBytes": 3623534592,
+        "units": 544
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.093939500000008,
+        "profileBytes": 2172665856,
+        "units": 364
+      }
+    },
+    {
+      "step": 17,
+      "commit": "12b3ee11f607f2e38fb2d54e5cf071cbeba672aa",
+      "committedAt": "2026-11-18T21:12:46-05:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.036592499999999,
+        "profileBytes": 3731034112,
+        "units": 545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.1037098750000003,
+        "profileBytes": 2199982080,
+        "units": 364
+      }
+    },
+    {
+      "step": 18,
+      "commit": "588c9e4aea9eaaed343c1c796fbaa3913c30d1e0",
+      "committedAt": "2026-11-19T13:25:36-05:00",
+      "subject": "delta-gitu v0.1.21",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.645645874999987,
+        "profileBytes": 3931308032,
+        "units": 547
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.926566333000024,
+        "profileBytes": 2319826944,
+        "units": 365
+      }
+    },
+    {
+      "step": 19,
+      "commit": "c3962afd01ec627fdadff6422a46e88c72b9f3b4",
+      "committedAt": "2026-11-19T13:27:11-05:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.866267208000005,
+        "profileBytes": 4038152192,
+        "units": 548
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5402220840000083,
+        "profileBytes": 2344902656,
+        "units": 365
+      }
+    },
+    {
+      "step": 20,
+      "commit": "b60531ae4d031f99c443ba634f42d1cc45edc986",
+      "committedAt": "2026-11-21T05:12:18Z",
+      "subject": "difftastic TUI integration (#2353)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.07402337499999,
+        "profileBytes": 4249616384,
+        "units": 550
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.937329542000021,
+        "profileBytes": 2177605632,
+        "units": 306
+      }
+    },
+    {
+      "step": 21,
+      "commit": "cc8907a99c024ff2160d64373e9c713ec2f1c326",
+      "committedAt": "2026-11-21T23:54:36-05:00",
+      "subject": "delta-gitu v0.1.25",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.551715916999965,
+        "profileBytes": 4500365312,
+        "units": 562
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.34562691599998,
+        "profileBytes": 2230206464,
+        "units": 316
+      }
+    },
+    {
+      "step": 22,
+      "commit": "6e282668769a533ae1bc3e8721955f37469b988e",
+      "committedAt": "2026-11-22T00:18:50-05:00",
+      "subject": "delta-gitu v0.1.26",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.724129792000051,
+        "profileBytes": 4719366144,
+        "units": 564
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.009867042000057,
+        "profileBytes": 2248859648,
+        "units": 316
+      }
+    },
+    {
+      "step": 23,
+      "commit": "f71cd3bbcc35169c03b2f068378355e27235e246",
+      "committedAt": "2026-11-22T22:40:48-05:00",
+      "subject": "tui config (#2360)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.62168283299997,
+        "profileBytes": 4942888960,
+        "units": 566
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.204567832999979,
+        "profileBytes": 2364751872,
+        "units": 317
+      }
+    },
+    {
+      "step": 24,
+      "commit": "6fb34c9c51ec82888a9da7024c6fdec7511271e6",
+      "committedAt": "2026-11-22T22:53:39-05:00",
+      "subject": "Bump version",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.2740367090000073,
+        "profileBytes": 5053145088,
+        "units": 567
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.240504957999976,
+        "profileBytes": 2368012288,
+        "units": 317
+      }
+    }
+  ]
+}

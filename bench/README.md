@@ -27,7 +27,7 @@ machine. Each step's Cargo output goes to `<work>/<project>-logs/`.
 ```sh
 cargo build --release --locked
 bun install --cwd bench
-bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --steps 24 --cargo "$(command -v cargo)"
+bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --commits all --steps 50 --cargo "$(command -v cargo)"
 ```
 
 Flags: `--steps`, `--command` (default `build --locked`), `--profile` (default `debug`),
@@ -48,11 +48,17 @@ Results before `schemaVersion` 2 have no `commits`, `changes`, `incrementalBytes
 - One machine, one run. Sizes are deterministic for a given Cargo and project history;
   times are not, and the cargo gc build always runs second, with warm caches, so the times
   are recorded only to show that no step rebuilt much more through cargo gc.
-- Dependency updates are one way a build directory grows. Toolchain updates, feature and
-  profile changes, and switching branches are others; they are not replayed here.
+- Replaying commits covers dependency updates, manifest changes and source edits, as they
+  happened. Toolchain updates, profile changes and switching branches also grow a build
+  directory; they are not replayed here.
+- A commit that fails to build both ways, as one whose lock file `--locked` refuses, is
+  still a step: both directories are measured after it.
 - Units are counted for the split layout only.
 
 The runs in `SOURCES` (sites/cargo-gc.leostera.dev/src/growth.ts) back the table on
 https://cargo-gc.leostera.dev and the one in the README, which
-`bun run --cwd sites/cargo-gc.leostera.dev readme-table` prints. They must share their
-number of updates, command, profile and `--keep`, as one caption describes them.
+`bun run --cwd sites/cargo-gc.leostera.dev readme-table` prints. They are `--commits all`
+runs, shown after their first `COMMITS` (50) steps, and must share their command, profile and
+`--keep`, as one caption describes them. nushell's run went on to 61 steps, until the disk
+was short of space. It ran cargo-gc a0393d2, the others 505db3d; the commit between them,
+adb4512, only skips looking again at what has not changed since the last run.

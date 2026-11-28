@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T23:54:34.075Z",
+  "question": "How big does debug/ get across bat's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "bat",
+    "repo": "https://github.com/sharkdp/bat",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "505db3ddb8596d0a86f97250c49718b9604632e3",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/sharkdp/bat",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "62b439dae330a8c4d053ff7d8526a6e3697000b9",
+      "committedAt": "2026-10-14T22:41:06+03:00",
+      "subject": "Merge pull request #4064 from ump45nose/doc-range-check-result-variants",
+      "changes": null,
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.066874875,
+        "profileBytes": 988827648,
+        "incrementalBytes": 67457024,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.422577084,
+        "profileBytes": 989331456,
+        "incrementalBytes": 67915776,
+        "units": 292
+      }
+    },
+    {
+      "step": 2,
+      "commit": "fca6c542d4c75f154ded9529abc8f40b43575da2",
+      "committedAt": "2026-10-17T14:27:03+03:00",
+      "subject": "Merge pull request #4067 from ump45nose/docs-strip-ansi-mode",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.625482250000001,
+        "profileBytes": 987226112,
+        "incrementalBytes": 65392640,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4999812499999972,
+        "profileBytes": 987201536,
+        "incrementalBytes": 65785856,
+        "units": 292
+      }
+    },
+    {
+      "step": 3,
+      "commit": "dbe6ec265d081560d7aace231c821a366e6b6b5e",
+      "committedAt": "2026-10-17T14:41:31+03:00",
+      "subject": "Merge pull request #4076 from cindykrafft/fix/utf16be-first-line",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3888648749999992,
+        "profileBytes": 987844608,
+        "incrementalBytes": 65425408,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.8865313339999994,
+        "profileBytes": 987234304,
+        "incrementalBytes": 65818624,
+        "units": 292
+      }
+    },
+    {
+      "step": 4,
+      "commit": "f748c1a467ae161682849949a7d036ab8362f9ba",
+      "committedAt": "2026-10-17T14:57:57+03:00",
+      "subject": "Merge pull request #4069 from injust/patch-1",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6585757079999968,
+        "profileBytes": 988209152,
+        "incrementalBytes": 65380352,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6597094999999973,
+        "profileBytes": 987189248,
+        "incrementalBytes": 65773568,
+        "units": 292
+      }
+    },
+    {
+      "step": 5,
+      "commit": "2fd71ad588102e42f37337b0e4b633e9631ad72d",
+      "committedAt": "2026-10-20T22:03:22+03:00",
+      "subject": "Merge pull request #4091 from NavpreetSSidhu/fix-js-block-comment-hang",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.885982167000002,
+        "profileBytes": 988618752,
+        "incrementalBytes": 65380352,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3115308339999974,
+        "profileBytes": 987189248,
+        "incrementalBytes": 65773568,
+        "units": 292
+      }
+    },
+    {
+      "step": 6,
+      "commit": "a9aa73d215455a479f072da75dd39f19826acfea",
+      "committedAt": "2026-10-20T22:18:09+03:00",
+      "subject": "Merge pull request #3895 from 1t1sCooL/fix-vcredist-link",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0203297910000038,
+        "profileBytes": 989028352,
+        "incrementalBytes": 65380352,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9348712920000034,
+        "profileBytes": 987189248,
+        "incrementalBytes": 65773568,
+        "units": 292
+      }
+    },
+    {
+      "step": 7,
+      "commit": "fe901f50513946e274e7d4eed6a4e8b5f09ad631",
+      "committedAt": "2026-10-28T21:36:22+02:00",
+      "subject": "Merge pull request #4101 from PerchAnton/codex/bat-i686-runner",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9020434999999998,
+        "profileBytes": 989437952,
+        "incrementalBytes": 65380352,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9560382920000048,
+        "profileBytes": 987189248,
+        "incrementalBytes": 65773568,
+        "units": 292
+      }
+    },
+    {
+      "step": 8,
+      "commit": "8f5727ea3869a71c65c0f4f4a42ed18bdb26ae7b",
+      "committedAt": "2026-10-29T21:45:30+02:00",
+      "subject": "Merge pull request #4068 from ump45nose/diag-list-bat-config-dir",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9256242920000004,
+        "profileBytes": 989974528,
+        "incrementalBytes": 65392640,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9293788750000022,
+        "profileBytes": 987201536,
+        "incrementalBytes": 65785856,
+        "units": 292
+      }
+    },
+    {
+      "step": 9,
+      "commit": "e95c32b6f0c31eae638e492f9cc58a075b0e9950",
+      "committedAt": "2026-11-01T03:16:44Z",
+      "subject": "Merge pull request #4106 from sharkdp/dependabot/github_actions/vedantmgoyal9/winget-releaser-b7370d4d152efdce803a26cc6ca9eee58cb2ad54",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8834152499999982,
+        "profileBytes": 990380032,
+        "incrementalBytes": 65388544,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9408533339999995,
+        "profileBytes": 987197440,
+        "incrementalBytes": 65781760,
+        "units": 292
+      }
+    },
+    {
+      "step": 10,
+      "commit": "1a2189789f749774ec630aa467da819891d2b2d0",
+      "committedAt": "2026-11-02T12:53:08+02:00",
+      "subject": "Merge pull request #4102 from Huang-404-Q/fix/repeatable-valued-options",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9171738750000004,
+        "profileBytes": 990904320,
+        "incrementalBytes": 65404928,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9416686659999978,
+        "profileBytes": 987213824,
+        "incrementalBytes": 65798144,
+        "units": 292
+      }
+    },
+    {
+      "step": 11,
+      "commit": "6ca658c80a3198233ab6137b29f671762dd94773",
+      "committedAt": "2026-11-02T13:08:25+02:00",
+      "subject": "Merge pull request #4103 from jaeminbird/config-bom",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8940524999999979,
+        "profileBytes": 991420416,
+        "incrementalBytes": 65413120,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9065957500000004,
+        "profileBytes": 987222016,
+        "incrementalBytes": 65806336,
+        "units": 292
+      }
+    },
+    {
+      "step": 12,
+      "commit": "0db13cbd373238f7c0e2e4691bbcb3589552b3d5",
+      "committedAt": "2026-11-02T15:03:58+02:00",
+      "subject": "Merge pull request #4070 from ump45nose/ps1-completion-wrap-auto",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6092925419999955,
+        "profileBytes": 991825920,
+        "incrementalBytes": 65409024,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6492871670000022,
+        "profileBytes": 987217920,
+        "incrementalBytes": 65802240,
+        "units": 292
+      }
+    },
+    {
+      "step": 13,
+      "commit": "46eacfbbb8f628dddf7b8522b97b32b9a080a16c",
+      "committedAt": "2026-11-02T20:57:44+02:00",
+      "subject": "Merge pull request #3911 from logarithmone1128/kubeconfig-yaml-mapping",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4883612499999872,
+        "profileBytes": 993861632,
+        "incrementalBytes": 65622016,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.594835791999998,
+        "profileBytes": 987439104,
+        "incrementalBytes": 66015232,
+        "units": 292
+      }
+    },
+    {
+      "step": 14,
+      "commit": "cb6bb8eb0348f8c05b14f786d88a651c4aaeb1c9",
+      "committedAt": "2026-11-02T21:48:23+02:00",
+      "subject": "Merge pull request #4038 from mmustafasenoglu/fix/cache-auto-build-4017",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9932474999999976,
+        "profileBytes": 995758080,
+        "incrementalBytes": 65847296,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0462434579999973,
+        "profileBytes": 987672576,
+        "incrementalBytes": 66240512,
+        "units": 292
+      }
+    },
+    {
+      "step": 15,
+      "commit": "67e2ec24e0284694c10d1e25166fc97aad15845e",
+      "committedAt": "2026-11-02T22:07:29+02:00",
+      "subject": "Merge pull request #4048 from qodelicious/fix/no-color-error-prefix",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4897868750000052,
+        "profileBytes": 999854080,
+        "incrementalBytes": 65785856,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5283736670000072,
+        "profileBytes": 987627520,
+        "incrementalBytes": 66179072,
+        "units": 292
+      }
+    },
+    {
+      "step": 16,
+      "commit": "5f971d9a404f513b15982abe8b834d3d570f8730",
+      "committedAt": "2026-11-03T19:31:42+02:00",
+      "subject": "Merge pull request #4104 from jaeminbird/win-pager-path",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.397503749999989,
+        "profileBytes": 1000189952,
+        "incrementalBytes": 65691648,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4191997499999998,
+        "profileBytes": 987533312,
+        "incrementalBytes": 66084864,
+        "units": 292
+      }
+    },
+    {
+      "step": 17,
+      "commit": "46031658a0a10480a1cc249620f7780923c0374a",
+      "committedAt": "2026-11-03T19:50:21+02:00",
+      "subject": "Merge pull request #4098 from feafel/fix/wrapped-line-background-underflow",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4319857919999923,
+        "profileBytes": 1000992768,
+        "incrementalBytes": 65728512,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4778993340000015,
+        "profileBytes": 987570176,
+        "incrementalBytes": 66121728,
+        "units": 292
+      }
+    },
+    {
+      "step": 18,
+      "commit": "d9479df1045a7873e6430e0567bbe66079ac2d3d",
+      "committedAt": "2026-11-03T20:41:35+02:00",
+      "subject": "Merge pull request #4026 from ump45nose/docs/assets-anchor-case",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8939145419999986,
+        "profileBytes": 1001394176,
+        "incrementalBytes": 65720320,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9178129159999953,
+        "profileBytes": 987561984,
+        "incrementalBytes": 66113536,
+        "units": 292
+      }
+    },
+    {
+      "step": 19,
+      "commit": "41931bc4ad54810ad56299465dd82e81bc00a7bb",
+      "committedAt": "2026-11-03T22:51:58+02:00",
+      "subject": "Merge pull request #3801 from xfocus3/fix/help-language-submodule-note",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8957126660000068,
+        "profileBytes": 1001803776,
+        "incrementalBytes": 65720320,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9334296250000043,
+        "profileBytes": 987561984,
+        "incrementalBytes": 66113536,
+        "units": 292
+      }
+    },
+    {
+      "step": 20,
+      "commit": "73676df96d0de9bc00cff16179f787e461f74a28",
+      "committedAt": "2026-11-04T18:56:45+02:00",
+      "subject": "Merge pull request #4110 from Marve10s/fix/utf16-line-alignment",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4210347500000062,
+        "profileBytes": 1002418176,
+        "incrementalBytes": 65728512,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4412387080000044,
+        "profileBytes": 987570176,
+        "incrementalBytes": 66121728,
+        "units": 292
+      }
+    },
+    {
+      "step": 21,
+      "commit": "cbdad20b48021f248762fc23c5f1dfaf5e8b4051",
+      "committedAt": "2026-11-04T20:37:03+02:00",
+      "subject": "Merge pull request #4111 from Marve10s/fix/syntax-mapping-suffix-path",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4667908749999916,
+        "profileBytes": 1004916736,
+        "incrementalBytes": 65818624,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.457378042000011,
+        "profileBytes": 987729920,
+        "incrementalBytes": 66207744,
+        "units": 292
+      }
+    },
+    {
+      "step": 22,
+      "commit": "5bdd8e28001835c46f78ab23ed382d7596c1741b",
+      "committedAt": "2026-11-04T20:54:31+02:00",
+      "subject": "Merge pull request #4108 from Marve10s/fix/emoji-character-wrapping",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.5604157090000081,
+        "profileBytes": 1009774592,
+        "incrementalBytes": 66093056,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5608989589999982,
+        "profileBytes": 988082176,
+        "incrementalBytes": 66486272,
+        "units": 292
+      }
+    },
+    {
+      "step": 23,
+      "commit": "b47e68656328d277f3521bc137f963101f55c913",
+      "committedAt": "2026-11-04T22:35:08+02:00",
+      "subject": "Merge pull request #4112 from Marve10s/fix/config-option-terminator",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9719603749999951,
+        "profileBytes": 1010835456,
+        "incrementalBytes": 66002944,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9684604170000093,
+        "profileBytes": 987983872,
+        "incrementalBytes": 66396160,
+        "units": 292
+      }
+    },
+    {
+      "step": 24,
+      "commit": "956522a359173c687028580289264a68a3402c3e",
+      "committedAt": "2026-11-05T18:41:02+02:00",
+      "subject": "Merge pull request #4094 from nikarh/cue-lang",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9570165840000118,
+        "profileBytes": 1011187712,
+        "incrementalBytes": 65945600,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9417406249999912,
+        "profileBytes": 987926528,
+        "incrementalBytes": 66338816,
+        "units": 292
+      }
+    },
+    {
+      "step": 25,
+      "commit": "408801f2a768a75f2db5b3608d9d2edac8406b20",
+      "committedAt": "2026-11-05T22:58:20+02:00",
+      "subject": "Merge pull request #4113 from b84330808/fix-map-syntax-glob-colon",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.5230720419999997,
+        "profileBytes": 1015005184,
+        "incrementalBytes": 66019328,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6000191659999983,
+        "profileBytes": 988041216,
+        "incrementalBytes": 66412544,
+        "units": 292
+      }
+    },
+    {
+      "step": 26,
+      "commit": "d14e46c393b9f5c9197c23ea2393fadddf8ae899",
+      "committedAt": "2026-11-06T18:16:51+02:00",
+      "subject": "Merge pull request #4115 from rezamuliawijaya/mintty-terminal-detection",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9476337079999939,
+        "profileBytes": 1015685120,
+        "incrementalBytes": 65953792,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.021492207999996,
+        "profileBytes": 987975680,
+        "incrementalBytes": 66347008,
+        "units": 292
+      }
+    },
+    {
+      "step": 27,
+      "commit": "3e58878e43f3ffe8d9fed1b4296b85068f3e207b",
+      "committedAt": "2026-11-06T21:43:21+02:00",
+      "subject": "Merge pull request #4100 from DeviousCardi/fix-highlight-line-color-never",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.449588916000008,
+        "profileBytes": 1016336384,
+        "incrementalBytes": 65835008,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5164428340000013,
+        "profileBytes": 987856896,
+        "incrementalBytes": 66228224,
+        "units": 292
+      }
+    },
+    {
+      "step": 28,
+      "commit": "7187ec3c029dc86c09b714d8fc8f9b4460407609",
+      "committedAt": "2026-11-07T00:35:56+02:00",
+      "subject": "Merge pull request #4117 from sharkdp/changelog_fix",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8938076250000013,
+        "profileBytes": 1016737792,
+        "incrementalBytes": 65826816,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9477890000000043,
+        "profileBytes": 987848704,
+        "incrementalBytes": 66220032,
+        "units": 292
+      }
+    },
+    {
+      "step": 29,
+      "commit": "c231941daa363e67657216922135e3cc2d5a4f93",
+      "committedAt": "2026-11-07T05:35:08+02:00",
+      "subject": "Merge pull request #4118 from pcbeingused333/fix/utf16-nonblank-c1626",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.8942225420000032,
+        "profileBytes": 1019064320,
+        "incrementalBytes": 66183168,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.974423125000001,
+        "profileBytes": 988213248,
+        "incrementalBytes": 66576384,
+        "units": 292
+      }
+    },
+    {
+      "step": 30,
+      "commit": "6561174ab86c5ad59cf246758010034166e950a0",
+      "committedAt": "2026-11-08T10:24:11+02:00",
+      "subject": "Merge pull request #4119 from FFspiky/test/highlight-color-tty",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9395654170000053,
+        "profileBytes": 1019416576,
+        "incrementalBytes": 66125824,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9298897920000018,
+        "profileBytes": 988155904,
+        "incrementalBytes": 66519040,
+        "units": 292
+      }
+    },
+    {
+      "step": 31,
+      "commit": "8cf33bdde9a6e4c11d0f866415b1fc867df0cd40",
+      "committedAt": "2026-11-10T07:54:39+02:00",
+      "subject": "Merge pull request #4122 from spicysharkco/fix/empty-ignored-suffix",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.387919750000001,
+        "profileBytes": 1019662336,
+        "incrementalBytes": 65839104,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4132525840000016,
+        "profileBytes": 987869184,
+        "incrementalBytes": 66232320,
+        "units": 292
+      }
+    },
+    {
+      "step": 32,
+      "commit": "5810781fa284ae6a34212dcd330698d0ba8f9d49",
+      "committedAt": "2026-11-15T00:50:17+02:00",
+      "subject": "Merge pull request #4128 from sharkdp/fix/ci-generated-assets",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.5271503749999975,
+        "profileBytes": 1019482112,
+        "incrementalBytes": 65249280,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.381763042000006,
+        "profileBytes": 986886144,
+        "incrementalBytes": 65249280,
+        "units": 292
+      }
+    },
+    {
+      "step": 33,
+      "commit": "49acf7a766ee0abd1217ebb4d0ab21f77e90789b",
+      "committedAt": "2026-11-15T01:04:40+02:00",
+      "subject": "Merge pull request #4127 from curious-rabbit/gitfilter",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6459686670000082,
+        "profileBytes": 1024651264,
+        "incrementalBytes": 65511424,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5864234169999982,
+        "profileBytes": 986951680,
+        "incrementalBytes": 65511424,
+        "units": 292
+      }
+    },
+    {
+      "step": 34,
+      "commit": "311969b1f1bd6b8d00ff325038a06c5967c34690",
+      "committedAt": "2026-11-15T07:16:25+02:00",
+      "subject": "Merge pull request #4130 from intertermux-code/fix/4129-auto-cache-build-stdout",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4717628750000002,
+        "profileBytes": 1025253376,
+        "incrementalBytes": 65236992,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5361950419999921,
+        "profileBytes": 986718208,
+        "incrementalBytes": 65236992,
+        "units": 292
+      }
+    },
+    {
+      "step": 35,
+      "commit": "764f88a9a951508a582fc1ff892ddd4cabbd0f25",
+      "committedAt": "2026-11-15T15:43:11+02:00",
+      "subject": "Merge pull request #4131 from NotAFlightRisk/auto-cache-build-subdirs",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9897794169999834,
+        "profileBytes": 1026568192,
+        "incrementalBytes": 65282048,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9437489169999899,
+        "profileBytes": 986763264,
+        "incrementalBytes": 65282048,
+        "units": 292
+      }
+    },
+    {
+      "step": 36,
+      "commit": "b198f1d93b14c1b4cc93cc66950ec1d61f8d67cd",
+      "committedAt": "2026-11-15T16:03:18+02:00",
+      "subject": "Merge pull request #4024 from curious-rabbit/master",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6585337500000024,
+        "profileBytes": 1031942144,
+        "incrementalBytes": 65486848,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6235039999999863,
+        "profileBytes": 986959872,
+        "incrementalBytes": 65486848,
+        "units": 292
+      }
+    },
+    {
+      "step": 37,
+      "commit": "599c3835f17908261c133b04aa85ff1c07ef7029",
+      "committedAt": "2026-11-15T21:00:00+02:00",
+      "subject": "Merge pull request #3837 from Amilliox/fix-cache-help-paging",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4918427910000027,
+        "profileBytes": 1033924608,
+        "incrementalBytes": 65478656,
+        "units": 292
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5754247079999768,
+        "profileBytes": 986951680,
+        "incrementalBytes": 65478656,
+        "units": 292
+      }
+    },
+    {
+      "step": 38,
+      "commit": "fbd9a416e85fa39de9c5f434575e281de560b698",
+      "committedAt": "2026-11-16T06:33:43+02:00",
+      "subject": "Merge pull request #4132 from sharkdp/fix_yanked_transitive_dependency",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.84278554100002,
+        "profileBytes": 1838669824,
+        "incrementalBytes": 133144576,
+        "units": 477
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.15666412500001,
+        "profileBytes": 1031516160,
+        "incrementalBytes": 75055104,
+        "units": 285
+      }
+    },
+    {
+      "step": 39,
+      "commit": "4a50cfbe3352b90c91752a444b71e387a4167325",
+      "committedAt": "2026-11-20T22:54:15+02:00",
+      "subject": "Merge pull request #3892 from JMak-Security/gh-1534-async-await-highlight",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1631369579999882,
+        "profileBytes": 1838776320,
+        "incrementalBytes": 132829184,
+        "units": 477
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9235105420000036,
+        "profileBytes": 1031200768,
+        "incrementalBytes": 74739712,
+        "units": 285
+      }
+    },
+    {
+      "step": 40,
+      "commit": "e118c20e4861dee2a7cdab1e5316ccffa3b29672",
+      "committedAt": "2026-11-20T23:18:36+02:00",
+      "subject": "Merge pull request #4137 from divya0795/fix/test-env-scrub",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8819277920000023,
+        "profileBytes": 1839198208,
+        "incrementalBytes": 132829184,
+        "units": 477
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.904314000000013,
+        "profileBytes": 1031200768,
+        "incrementalBytes": 74739712,
+        "units": 285
+      }
+    },
+    {
+      "step": 41,
+      "commit": "dbc11b6924729c9cdfe9a2555daa1cec2baa90fa",
+      "committedAt": "2026-11-21T07:49:59+02:00",
+      "subject": "Merge pull request #4143 from BlueX888/contrib/sha256-git-diff",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.4604339170000165,
+        "profileBytes": 2148081664,
+        "incrementalBytes": 192843776,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.843455875000014,
+        "profileBytes": 1340084224,
+        "incrementalBytes": 134754304,
+        "units": 315
+      }
+    },
+    {
+      "step": 42,
+      "commit": "4bd5c5b602950ea8fe62ea16d851d6a26eccfb76",
+      "committedAt": "2026-11-22T22:49:47+02:00",
+      "subject": "Merge pull request #4141 from curious-rabbit/sanitize-modes",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9240758330000098,
+        "profileBytes": 2153082880,
+        "incrementalBytes": 191180800,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7548911669999943,
+        "profileBytes": 1338421248,
+        "incrementalBytes": 133091328,
+        "units": 315
+      }
+    },
+    {
+      "step": 43,
+      "commit": "59bc9df3217ee967137020a8879ec4832c80858e",
+      "committedAt": "2026-11-25T21:05:39+02:00",
+      "subject": "Merge pull request #4150 from yusufemreboyraz/feature/clang-tidy-syntax-mapping",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.778169499999989,
+        "profileBytes": 2154680320,
+        "incrementalBytes": 190959616,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.245055208000005,
+        "profileBytes": 1338208256,
+        "incrementalBytes": 132870144,
+        "units": 315
+      }
+    },
+    {
+      "step": 44,
+      "commit": "c3fe143626d09b6b276093dc34fc44c51b17a9a9",
+      "committedAt": "2026-11-26T08:18:50+02:00",
+      "subject": "Merge pull request #4151 from draarivpatel-ui/fix/decorations-auto-piped",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1885097499999975,
+        "profileBytes": 2155655168,
+        "incrementalBytes": 190967808,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9729565839999995,
+        "profileBytes": 1338216448,
+        "incrementalBytes": 132878336,
+        "units": 315
+      }
+    },
+    {
+      "step": 45,
+      "commit": "d32a94dcb4acebd77b0b12f77345400091256af2",
+      "committedAt": "2026-11-26T22:22:00+02:00",
+      "subject": "Merge pull request #4001 from ryanchou1994/fix/validate-piped-language",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9065538749999833,
+        "profileBytes": 2159837184,
+        "incrementalBytes": 191008768,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9446105840000092,
+        "profileBytes": 1338273792,
+        "incrementalBytes": 132919296,
+        "units": 315
+      }
+    },
+    {
+      "step": 46,
+      "commit": "9343e3aae910fab6159810db9476634afb27012a",
+      "committedAt": "2026-11-26T22:43:16+02:00",
+      "subject": "Merge pull request #4148 from thejesh23/fix/diff-skip-files-without-git-info",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.558078458999982,
+        "profileBytes": 2162446336,
+        "incrementalBytes": 190967808,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.521087790999998,
+        "profileBytes": 1338232832,
+        "incrementalBytes": 132878336,
+        "units": 315
+      }
+    },
+    {
+      "step": 47,
+      "commit": "72505e4555dc355ac02924eb5ae73d602680cd7c",
+      "committedAt": "2026-11-26T23:15:46+02:00",
+      "subject": "Merge pull request #4140 from mansur-akhmadi/fix/word-wrap-across-regions",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9184230410000018,
+        "profileBytes": 2167418880,
+        "incrementalBytes": 191270912,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.0137635840000003,
+        "profileBytes": 1338576896,
+        "incrementalBytes": 133181440,
+        "units": 315
+      }
+    },
+    {
+      "step": 48,
+      "commit": "7a95a4666c9f08aa63ff8951cf28671b34767389",
+      "committedAt": "2026-11-27T07:28:00+02:00",
+      "subject": "Merge pull request #4157 from xgbtxy/fix/no-custom-assets-skip-cache-metadata",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9382470830000238,
+        "profileBytes": 2168872960,
+        "incrementalBytes": 191315968,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9840715840000194,
+        "profileBytes": 1338621952,
+        "incrementalBytes": 133226496,
+        "units": 315
+      }
+    },
+    {
+      "step": 49,
+      "commit": "e1c84f3b9b195692e2ca20af8f33ba6deb7976ff",
+      "committedAt": "2026-11-27T08:35:14+02:00",
+      "subject": "Merge pull request #4156 from yusufemreboyraz/syntax/linter-configs-to-yaml",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.8560404590000108,
+        "profileBytes": 2170523648,
+        "incrementalBytes": 191127552,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5904630840000173,
+        "profileBytes": 1338466304,
+        "incrementalBytes": 133038080,
+        "units": 315
+      }
+    },
+    {
+      "step": 50,
+      "commit": "8eaf84c2babc4553a1adf0c68aa858a65d7ffca2",
+      "committedAt": "2026-11-27T10:48:06+02:00",
+      "subject": "Merge pull request #4160 from sharkdp/fix-pty-eintr-flaky-test",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9238491250000079,
+        "profileBytes": 2170904576,
+        "incrementalBytes": 191086592,
+        "units": 507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9534963749999879,
+        "profileBytes": 1338425344,
+        "incrementalBytes": 132997120,
+        "units": 315
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

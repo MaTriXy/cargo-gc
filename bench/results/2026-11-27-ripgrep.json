@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T14:46:04.822Z",
+  "question": "How big does debug/ get across ripgrep's last 24 dependency updates, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "ripgrep",
+    "repo": "https://github.com/BurntSushi/ripgrep",
+    "steps": 24,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench"
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5539bbf97173dfab6119a728864c14d6047629c6",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "commits": 24
+    }
+  },
+  "notes": [
+    "Each step checks out a commit that changed Cargo.lock on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Sizes are allocated bytes (du -sk) of the profile directory, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "48b0c795f4feb37343b2832d991c5c6a3900c08a",
+      "committedAt": "2026-07-01T08:07:37-04:00",
+      "subject": "ignore-0.4.27",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.731669458000001,
+        "profileBytes": 299495424,
+        "units": 48
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.0773818749999995,
+        "profileBytes": 299626496,
+        "units": 48
+      }
+    },
+    {
+      "step": 2,
+      "commit": "324f7efe5ce92da0c938291fb69a8027cc2b12a8",
+      "committedAt": "2026-07-09T13:50:09-04:00",
+      "subject": "ignore-0.4.28",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.4556385419999986,
+        "profileBytes": 400379904,
+        "units": 50
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.4003769580000007,
+        "profileBytes": 400506880,
+        "units": 50
+      }
+    },
+    {
+      "step": 3,
+      "commit": "d5b85d44057ff729a89be9c6549958c45d95aa99",
+      "committedAt": "2026-07-09T19:47:35-04:00",
+      "subject": "deps: bump to tikv-jemallocator 0.7.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.60428975,
+        "profileBytes": 398508032,
+        "units": 50
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6206402080000007,
+        "profileBytes": 398635008,
+        "units": 50
+      }
+    },
+    {
+      "step": 4,
+      "commit": "e988d4b6182dbd62d9cba636a37140d6885360dc",
+      "committedAt": "2026-07-15T11:18:35-04:00",
+      "subject": "deps: update everything",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.9784951669999975,
+        "profileBytes": 657293312,
+        "units": 89
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.094626791999999,
+        "profileBytes": 657616896,
+        "units": 89
+      }
+    },
+    {
+      "step": 5,
+      "commit": "28c687d630f1491ccdea078a9be56b4cdc124519",
+      "committedAt": "2026-07-15T11:56:16-04:00",
+      "subject": "globset-0.4.19",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.4997667079999957,
+        "profileBytes": 779657216,
+        "units": 94
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.571730875000001,
+        "profileBytes": 780107776,
+        "units": 94
+      }
+    },
+    {
+      "step": 6,
+      "commit": "40ffc6e0bd990ba6e56702ed1ec519b7ad96a1e7",
+      "committedAt": "2026-07-15T11:56:30-04:00",
+      "subject": "ignore-0.4.29",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.2712510419999963,
+        "profileBytes": 879538176,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.290388708000006,
+        "profileBytes": 879919104,
+        "units": 96
+      }
+    },
+    {
+      "step": 7,
+      "commit": "41e0ae702bcbd47b093a33ee73f1497aa4ed20d6",
+      "committedAt": "2026-07-15T11:57:23-04:00",
+      "subject": "grep-matcher-0.1.9",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.1865267499999974,
+        "profileBytes": 970477568,
+        "units": 102
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.1816339589999987,
+        "profileBytes": 970924032,
+        "units": 102
+      }
+    },
+    {
+      "step": 8,
+      "commit": "432976d69cdff36d5a0d6845b093cf3f67262b43",
+      "committedAt": "2026-07-15T11:58:00-04:00",
+      "subject": "grep-pcre2-0.1.10",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6198967080000002,
+        "profileBytes": 968667136,
+        "units": 102
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6284614589999983,
+        "profileBytes": 969048064,
+        "units": 102
+      }
+    },
+    {
+      "step": 9,
+      "commit": "576005b322c41174bb21d76122b1411e5d983402",
+      "committedAt": "2026-07-15T11:58:20-04:00",
+      "subject": "grep-searcher-0.1.17",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.1142456670000027,
+        "profileBytes": 1049608192,
+        "units": 106
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.0927198750000024,
+        "profileBytes": 1050181632,
+        "units": 106
+      }
+    },
+    {
+      "step": 10,
+      "commit": "e89fff89ac9af12e8d4ce9d5fd07beb408ca730f",
+      "committedAt": "2026-07-15T12:00:11-04:00",
+      "subject": "15.2.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.0664529579999944,
+        "profileBytes": 1114116096,
+        "units": 109
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9242415420000034,
+        "profileBytes": 1114816512,
+        "units": 109
+      }
+    },
+    {
+      "step": 11,
+      "commit": "227381db0ee83dfa4341f1e27ff9617c0f5ad992",
+      "committedAt": "2026-07-17T09:14:36-04:00",
+      "subject": "ignore-0.4.30",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.327587625,
+        "profileBytes": 1216004096,
+        "units": 111
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.4110094160000006,
+        "profileBytes": 1111642112,
+        "units": 109
+      }
+    },
+    {
+      "step": 12,
+      "commit": "be739c7910288905d966f87607b28435d1576295",
+      "committedAt": "2026-07-20T09:16:03-04:00",
+      "subject": "index: add grep-index crate",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.1848134589999972,
+        "profileBytes": 1222950912,
+        "units": 111
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4947762920000023,
+        "profileBytes": 1118588928,
+        "units": 109
+      }
+    },
+    {
+      "step": 13,
+      "commit": "59e318f5ace48db54f37bb67c152535bc17fa153",
+      "committedAt": "2026-07-20T14:15:07-04:00",
+      "subject": "ignore-0.4.31",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.352104625000007,
+        "profileBytes": 1325178880,
+        "units": 113
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.591262415999998,
+        "profileBytes": 970665984,
+        "units": 78
+      }
+    },
+    {
+      "step": 14,
+      "commit": "8372866810a1f2a647d11d7780984d4402a5c1e9",
+      "committedAt": "2026-07-22T11:51:56-04:00",
+      "subject": "index: add some initial indexing scaffolding",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.119547749999998,
+        "profileBytes": 1333186560,
+        "units": 113
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0771067919999915,
+        "profileBytes": 978796544,
+        "units": 78
+      }
+    },
+    {
+      "step": 15,
+      "commit": "5ed408e17eccfc59bcec48f584feece902873e54",
+      "committedAt": "2026-08-03T07:15:23-04:00",
+      "subject": "ignore-0.4.32",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.307645583000005,
+        "profileBytes": 1435693056,
+        "units": 115
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.4726984590000067,
+        "profileBytes": 941846528,
+        "units": 75
+      }
+    },
+    {
+      "step": 16,
+      "commit": "020687a77d13146923333f0beb274eeabd54a270",
+      "committedAt": "2026-08-04T09:46:53-04:00",
+      "subject": "ignore,globset: increase pool capacity",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.467051958999989,
+        "profileBytes": 1675038720,
+        "units": 143
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.242504625000002,
+        "profileBytes": 1073766400,
+        "units": 101
+      }
+    },
+    {
+      "step": 17,
+      "commit": "5055264ae021b5d0e01e55f723622d638ea877f0",
+      "committedAt": "2026-08-04T09:59:57-04:00",
+      "subject": "globset-0.4.20",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.424538082999992,
+        "profileBytes": 1800998912,
+        "units": 148
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.8756127080000007,
+        "profileBytes": 1112465408,
+        "units": 100
+      }
+    },
+    {
+      "step": 18,
+      "commit": "3fce3b5bb0236da2df6d99672afb8a719642eca7",
+      "committedAt": "2026-08-04T10:00:08-04:00",
+      "subject": "ignore-0.4.33",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.588846082999997,
+        "profileBytes": 1903296512,
+        "units": 150
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.012662165999995,
+        "profileBytes": 1130270720,
+        "units": 98
+      }
+    },
+    {
+      "step": 19,
+      "commit": "cff2849fd49557c2184a3b2858469a2bfbe20753",
+      "committedAt": "2026-10-23T10:16:27-04:00",
+      "subject": "index: revert indexing additions",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.585239042000001,
+        "profileBytes": 1913106432,
+        "units": 150
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6172289579999923,
+        "profileBytes": 1139744768,
+        "units": 98
+      }
+    },
+    {
+      "step": 20,
+      "commit": "55f2f69ab9f07eeca80b483668e9d7d4beca8e10",
+      "committedAt": "2026-10-27T14:31:14-04:00",
+      "subject": "globset-0.4.21",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.578013917000004,
+        "profileBytes": 2037940224,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.576611625000005,
+        "profileBytes": 1189679104,
+        "units": 100
+      }
+    },
+    {
+      "step": 21,
+      "commit": "91f5d22ef48bde459d90a8c7dbeab416e97d0f2b",
+      "committedAt": "2026-10-27T14:31:24-04:00",
+      "subject": "ignore-0.4.34",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.330778166999997,
+        "profileBytes": 2140020736,
+        "units": 157
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3751509579999985,
+        "profileBytes": 1204592640,
+        "units": 100
+      }
+    },
+    {
+      "step": 22,
+      "commit": "fe7856312065079a3fbd996add8e139dd2de370a",
+      "committedAt": "2026-11-20T21:11:06-05:00",
+      "subject": "chore: update dependencies",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.855799750000005,
+        "profileBytes": 2392256512,
+        "units": 198
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.287445584000015,
+        "profileBytes": 1347899392,
+        "units": 139
+      }
+    },
+    {
+      "step": 23,
+      "commit": "c4fc789beded6b4ad1232e5b0a66c99ee06dd282",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore: update dependencies",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.670927166999987,
+        "profileBytes": 2499104768,
+        "units": 201
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.69598775,
+        "profileBytes": 1344811008,
+        "units": 140
+      }
+    },
+    {
+      "step": 24,
+      "commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore(release): 16.0.0",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.66565395800001,
+        "profileBytes": 2654408704,
+        "units": 212
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7705363329999964,
+        "profileBytes": 1287077888,
+        "units": 123
+      }
+    }
+  ]
+}

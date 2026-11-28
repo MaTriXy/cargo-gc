@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-27T14:51:02.522Z",
+  "question": "How big does debug/ get across just's last 24 dependency updates, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "just",
+    "repo": "https://github.com/casey/just",
+    "steps": 24,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "/opt/homebrew/bin/cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench"
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5539bbf97173dfab6119a728864c14d6047629c6",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/casey/just",
+      "commits": 24
+    }
+  },
+  "notes": [
+    "Each step checks out a commit that changed Cargo.lock on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Sizes are allocated bytes (du -sk) of the profile directory, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "c8c7d82b8fd7977f6e1fd89f1697ead74dd3c0c5",
+      "committedAt": "2026-03-27T18:56:03-07:00",
+      "subject": "Release 1.48.1 (#3206)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.045523083,
+        "profileBytes": 562483200,
+        "units": 136
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.415465708,
+        "profileBytes": 562499584,
+        "units": 136
+      }
+    },
+    {
+      "step": 2,
+      "commit": "eb84d2f8eb0695341fe01047ff8797be363cebc4",
+      "committedAt": "2026-04-05T03:50:41Z",
+      "subject": "Add user-defined functions (#3247)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.025223249999999,
+        "profileBytes": 798056448,
+        "units": 149
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.009511834000005,
+        "profileBytes": 798138368,
+        "units": 149
+      }
+    },
+    {
+      "step": 3,
+      "commit": "b387c2bf5e8066a2bd40d3953638d20315610652",
+      "committedAt": "2026-04-05T05:21:21Z",
+      "subject": "Release 1.49.0 (#3251)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.206499915999993,
+        "profileBytes": 1093410816,
+        "units": 183
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.680944082999995,
+        "profileBytes": 1093496832,
+        "units": 183
+      }
+    },
+    {
+      "step": 4,
+      "commit": "5ec5e893978a4754a27b06c02bb4b87d4c963f73",
+      "committedAt": "2026-04-19T23:51:14Z",
+      "subject": "Release 1.50.0 (#3302)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.311305749999992,
+        "profileBytes": 1398968320,
+        "units": 222
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.902695749999999,
+        "profileBytes": 1399320576,
+        "units": 222
+      }
+    },
+    {
+      "step": 5,
+      "commit": "05c630394ac4d0df1cb21f4466fa718434c69363",
+      "committedAt": "2026-04-19T23:54:08Z",
+      "subject": "Actually bump version to 1.50.0 (#3303)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.267167541999996,
+        "profileBytes": 1593180160,
+        "units": 226
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.142095125000007,
+        "profileBytes": 1593466880,
+        "units": 226
+      }
+    },
+    {
+      "step": 6,
+      "commit": "9fe39691f18217bcfb1b4aa90e48513345e0a9ef",
+      "committedAt": "2026-05-07T21:49:00Z",
+      "subject": "Simplify code more (#3330)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.821965333,
+        "profileBytes": 1790451712,
+        "units": 228
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.850346166000003,
+        "profileBytes": 1789755392,
+        "units": 228
+      }
+    },
+    {
+      "step": 7,
+      "commit": "f92413bb045a058b35206d590c8f3ae147ea68aa",
+      "committedAt": "2026-05-10T05:44:07Z",
+      "subject": "Release 1.51.0 (#3335)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.481921667000003,
+        "profileBytes": 2072764416,
+        "units": 258
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.664411334000004,
+        "profileBytes": 2071867392,
+        "units": 258
+      }
+    },
+    {
+      "step": 8,
+      "commit": "49b5f3ba78fd58df66e72ca292700e8992aa0a1a",
+      "committedAt": "2026-05-20T22:26:33Z",
+      "subject": "Switch from ansi_term to nu_ansi_term (#3344)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.954646041999993,
+        "profileBytes": 2269265920,
+        "units": 261
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.080408332999999,
+        "profileBytes": 2267783168,
+        "units": 261
+      }
+    },
+    {
+      "step": 9,
+      "commit": "7a3621f4428406f037ad4519e4cdf0bc1874ef90",
+      "committedAt": "2026-06-08T23:25:50Z",
+      "subject": "Release 1.52.0 (#3360)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.008179292000001,
+        "profileBytes": 2672017408,
+        "units": 310
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.356512415999998,
+        "profileBytes": 2423648256,
+        "units": 296
+      }
+    },
+    {
+      "step": 10,
+      "commit": "f1f7906108fbf60f69aa404e65969f5a5f2a03b8",
+      "committedAt": "2026-06-09T15:19:10-07:00",
+      "subject": "Support markdown justfiles (#3361)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.244619791000004,
+        "profileBytes": 2940375040,
+        "units": 321
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.879741959000007,
+        "profileBytes": 2403008512,
+        "units": 273
+      }
+    },
+    {
+      "step": 11,
+      "commit": "4fafd48912941204225fd16a2e1a0b1b7ef237e2",
+      "committedAt": "2026-06-16T20:16:52Z",
+      "subject": "Release 1.53.0 (#3428)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.57743187500001,
+        "profileBytes": 3283591168,
+        "units": 349
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.849507083000004,
+        "profileBytes": 2439561216,
+        "units": 260
+      }
+    },
+    {
+      "step": 12,
+      "commit": "d38541ae3b37ea15348ddaa5b19e189113e40025",
+      "committedAt": "2026-06-22T21:32:46Z",
+      "subject": "Add file inputs to cached recipes (#3452)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.809669375000027,
+        "profileBytes": 3503267840,
+        "units": 354
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.653359041999996,
+        "profileBytes": 2466324480,
+        "units": 261
+      }
+    },
+    {
+      "step": 13,
+      "commit": "4326dc16c4b647e3651c718ced3bc45b01e59ce5",
+      "committedAt": "2026-06-23T04:20:42Z",
+      "subject": "Release 1.54.0 (#3466)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.070383917,
+        "profileBytes": 3787735040,
+        "units": 387
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.607390083999984,
+        "profileBytes": 2555658240,
+        "units": 287
+      }
+    },
+    {
+      "step": 14,
+      "commit": "1eac602a1e8b8602d8e7955ba925011f5c64bb69",
+      "committedAt": "2026-06-23T14:27:18-07:00",
+      "subject": "Remove temptree dependency (#3473)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.5997593329999944,
+        "profileBytes": 3837321216,
+        "units": 387
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5226902500000143,
+        "profileBytes": 2605641728,
+        "units": 287
+      }
+    },
+    {
+      "step": 15,
+      "commit": "6a3a324e9c169ee39e808e8cae09a301f1bb9ff0",
+      "committedAt": "2026-06-29T20:41:50Z",
+      "subject": "Release 1.55.0 (#3507)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.66329920899999,
+        "profileBytes": 4073996288,
+        "units": 397
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.13786050000001,
+        "profileBytes": 2560282624,
+        "units": 267
+      }
+    },
+    {
+      "step": 16,
+      "commit": "979e70c25ffa69febc9ce41eab3b6ce074c67bb2",
+      "committedAt": "2026-06-30T05:07:08Z",
+      "subject": "Upgrade sha2 to 0.11.0 (#3512)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.690512416000012,
+        "profileBytes": 4318306304,
+        "units": 409
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.573565457999997,
+        "profileBytes": 2608205824,
+        "units": 276
+      }
+    },
+    {
+      "step": 17,
+      "commit": "50c334793f103f0a16b8deff9cfbdb5688c0780e",
+      "committedAt": "2026-06-30T05:10:55Z",
+      "subject": "Release 1.55.1 (#3513)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.544603875000001,
+        "profileBytes": 4542627840,
+        "units": 413
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.438330707999994,
+        "profileBytes": 2441441280,
+        "units": 232
+      }
+    },
+    {
+      "step": 18,
+      "commit": "f768dc6d87fa8e1b088566fab2404b50c6a2693e",
+      "committedAt": "2026-07-07T04:24:48Z",
+      "subject": "Move lexiclean into source tree (#3569)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.470890041999985,
+        "profileBytes": 4772917248,
+        "units": 415
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.473128333000001,
+        "profileBytes": 2419134464,
+        "units": 227
+      }
+    },
+    {
+      "step": 19,
+      "commit": "2fd820433b0204d484b67049b3192006c3545684",
+      "committedAt": "2026-07-10T03:55:43Z",
+      "subject": "Release 1.56.0 (#3597)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.622714499999972,
+        "profileBytes": 5098594304,
+        "units": 443
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.333294083999994,
+        "profileBytes": 2399997952,
+        "units": 227
+      }
+    },
+    {
+      "step": 20,
+      "commit": "e01a6bd7e7a30baf86bc86d2b95b0998ebbdc36f",
+      "committedAt": "2026-07-19T01:56:15Z",
+      "subject": "Release 1.57.0 (#3670)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.627250750000007,
+        "profileBytes": 5508759552,
+        "units": 491
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.54334366699995,
+        "profileBytes": 2603429888,
+        "units": 270
+      }
+    },
+    {
+      "step": 21,
+      "commit": "7f4ef81bd6a93faa2b28430912c8e9ab0e3dd29a",
+      "committedAt": "2026-08-03T20:28:37Z",
+      "subject": "Release 1.58.0 (#3686)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.319013042000005,
+        "profileBytes": 5919072256,
+        "units": 542
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.750519708000008,
+        "profileBytes": 2735480832,
+        "units": 288
+      }
+    },
+    {
+      "step": 22,
+      "commit": "ffd2d96479e2d6cdef27e4d9c9203b2576b815ff",
+      "committedAt": "2026-09-21T16:50:24-07:00",
+      "subject": "Require unicode paths (#3708)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.4717797920000155,
+        "profileBytes": 6222823424,
+        "units": 557
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.42966545900004,
+        "profileBytes": 2765144064,
+        "units": 293
+      }
+    },
+    {
+      "step": 23,
+      "commit": "e07d020cd6b887dc1a191e8e8637215af1e9aed7",
+      "committedAt": "2026-09-21T23:55:10Z",
+      "subject": "Update tabled dependency (#3709)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.514880084000004,
+        "profileBytes": 6217310208,
+        "units": 557
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1574396669999696,
+        "profileBytes": 2759696384,
+        "units": 293
+      }
+    },
+    {
+      "step": 24,
+      "commit": "2638e9c0941edb1f409da7426fa7842887656973",
+      "committedAt": "2026-10-14T23:37:49-07:00",
+      "subject": "Release 1.59.0 (#3746)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.10236712499999,
+        "profileBytes": 6688468992,
+        "units": 633
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.884481250000011,
+        "profileBytes": 2996695040,
+        "units": 357
+      }
+    }
+  ]
+}
