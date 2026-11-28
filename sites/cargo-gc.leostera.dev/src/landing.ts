@@ -70,7 +70,7 @@ export const landing = `<!doctype html>
 <div class="page">
 <main>
   <section class="hero" aria-labelledby="title">
-    ${animatedMark(96)}
+    ${animatedMark(80)}
     <h1 id="title">cargo-gc</h1>
     <p class="tagline">${esc(TAGLINE)}</p>
     <p class="description">${description(`<span class="saving">${saving(first!.id)}</span>`)}</p>

@@ -30,7 +30,7 @@ code, pre { font-family: var(--mono); }
 }
 .github-link:hover { color: var(--ink); }
 
-.hero { text-align: center; padding: 28px 0 24px; }
+.hero { text-align: center; padding: 64px 0 24px; }
 .mark { display: block; margin: 4px auto 8px; overflow: visible; }
 
 /* The box wiggles and grows as builds pile up, then compacts itself with relief: 8s, mostly at rest. */
