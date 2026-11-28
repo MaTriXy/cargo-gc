@@ -25,10 +25,15 @@ Invariants that must hold (see src/store.rs and its property tests):
 - Cargo's stderr passes through byte for byte, except the log lines cargo-gc asked for.
 When changing the store, plant a bug on purpose and check the property tests catch it.
 
+README.md is for people using cargo-gc: what it gives them, install, use, settings, results
+and practical caveats. How it works, safety details and the overhead method go in
+docs/how-it-works.md; how benchmarks are run, their machines and raw data, in bench/README.md.
+
 Overhead claims come from hyperfine runs of real commands against plain Cargo; keep the
-numbers in the README honest and dated by what they measured. Size claims come from
-bench/target-growth.ts results in bench/results/; the website reads them, and its tests
-check that the README quotes the same numbers.
+numbers in the README and docs/how-it-works.md honest and dated by what they measured. Size
+claims come from bench/target-growth.ts results in bench/results/; the website reads them,
+`bun run --cwd sites/cargo-gc.leostera.dev readme-table` writes the tables in README.md and
+bench/README.md, and the site's tests check both, and the numbers the README quotes.
 
 Other parts:
 - skills/cargo-gc/SKILL.md: how agents use cargo gc; the website's /llms.txt embeds it.

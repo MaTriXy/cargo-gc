@@ -257,21 +257,32 @@ export function largestSaving(runs: Growth[]): number {
   return runs.length === 0 ? 0 : Math.floor(Math.max(...runs.map(saving)) * 100);
 }
 
-/** The README's results, a table per system, from the same runs. */
+/** The README's results: a table per system, sizes only. bench/README has the rest. */
 export function readmeTables(systems: PlatformRuns[]): string {
+  return systems.map(({ label, runs }) => `**${label}**\n\n${resultsTable(runs, null)}`).join('\n\n');
+}
+
+/** bench/README's results: the README's tables, with the machines and each run's data. */
+export function benchTables(systems: PlatformRuns[]): string {
   return systems
-    .map(({ label, machine, runs }) => `**${label}**, on ${machine}:\n\n${readmeTable(runs)}`)
+    .map(({ label, machine, runs }) => `**${label}**, on ${machine}:\n\n${resultsTable(runs, 'bench/')}`)
     .join('\n\n');
 }
 
-function readmeTable(runs: Growth[]): string {
+/** With `dataFrom`, a column links each run's data, relative to that directory of the repository. */
+function resultsTable(runs: Growth[], dataFrom: string | null): string {
   const rows = runs.map((run) => {
     const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
-    return `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${(saving(run) * 100).toFixed(1)}% | [data](${run.source}) |`;
+    const sizes = `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${(saving(run) * 100).toFixed(1)}% |`;
+    return dataFrom === null ? sizes : `${sizes} [data](${relative(dataFrom, run.source)}) |`;
   });
-  return [
-    `| Project | First build | \`cargo build\` | \`cargo gc build\` | Less | |`,
-    `|---|--:|--:|--:|--:|---|`,
-    ...rows,
-  ].join('\n');
+  const head = `| Project | First build | \`cargo build\` | \`cargo gc build\` | Less |`;
+  return (
+    dataFrom === null ? [head, '|---|--:|--:|--:|--:|', ...rows] : [`${head} |`, '|---|--:|--:|--:|--:|---|', ...rows]
+  ).join('\n');
+}
+
+function relative(dir: string, source: string): string {
+  if (!source.startsWith(dir)) throw new Error(`${source} is not under ${dir}`);
+  return source.slice(dir.length);
 }

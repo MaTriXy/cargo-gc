@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { diskTable } from '../src/disk.ts';
 import {
+  benchTables,
   COMMITS,
   finalSizes,
   gib,
@@ -211,8 +212,20 @@ test('only GET and HEAD reach the pages, and assets fall through', async () => {
   expect(handle(new Request('https://x/site.css'))).toBeNull();
 });
 
-test('the README has the results table the data gives (bun run readme-table)', async () => {
+test('the README and bench/README have the results tables the data gives (bun run readme-table)', async () => {
   expect(await repoFile('README.md')).toContain(readmeTables(platforms));
+  const bench = await repoFile('bench/README.md');
+  expect(bench).toContain(benchTables(platforms));
+  for (const system of platforms) expect(bench).toContain(`**${system.label}**, on ${system.machine}:`);
+  // Links are relative to bench/, where bench/README.md is.
+  expect(bench).toContain('[data](results/2026-11-28-tauri-commits.json)');
+});
+
+test("the README's first paragraph quotes tauri's run on macOS as the data has it", async () => {
+  const tauri = mac!.runs.find((run) => run.project === 'tauri')!;
+  const { plainBytes, gcBytes } = finalSizes(tauri);
+  const intro = (await repoFile('README.md')).split('\n\n')[1]!.replace(/\s+/g, ' ');
+  expect(intro).toContain(`after tauri's last ${COMMITS} commits on macOS, its \`target/debug\` was ${gib(gcBytes)} instead of ${gib(plainBytes)}.`);
 });
 
 test('the README and llms.txt install with what Formula/cargo-gc.rb provides', async () => {
