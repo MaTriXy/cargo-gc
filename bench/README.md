@@ -126,7 +126,8 @@ where the rest is. Every build of a project, plain and through cargo gc, had the
 
 `bun bench/compiled.ts <work>/<project>-commits-logs` compares, step by step, the crates each
 build compiled plain and through cargo gc, from the `Compiling` lines of their logs, and fails
-if any step differs.
+if any step differs. It also fails if cargo gc warned at any step: a warning such as "Cargo's
+log named no units" means cargo gc collected nothing there, so the run does not measure it.
 
 `results/2026-11-27-overhead-nushell.json` holds the hyperfine runs behind the README's
 overhead numbers, with their provenance.

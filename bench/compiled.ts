@@ -2,10 +2,12 @@
 /**
  * Whether cargo gc made any build compile more: for each step of a target-growth.ts run, the
  * crates Cargo compiled plain and through cargo gc, from the `Compiling` lines of their logs.
+ * Also whether cargo gc warned at any step: a warning such as "Cargo's log named no units"
+ * means it collected nothing there, so the run does not measure it.
  *
  *   bun bench/compiled.ts <work>/<project>-commits-logs
  *
- * Prints a line per step that differs and a total, and exits 1 if any step differs.
+ * Prints a line per step that differs or warned and a total, and exits 1 if any did.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,12 +18,19 @@ export function compiled(log: string): string[] {
   return [...text.matchAll(/Compiling (\S+ v\S+)/g)].map((m) => m[1]!).sort();
 }
 
+/** cargo-gc's warnings in a log, colors removed: `warning: cargo-gc: ...` lines. */
+export function warnings(log: string): string[] {
+  const text = log.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
+  return [...text.matchAll(/^warning: cargo-gc: (.*)$/gm)].map((m) => m[1]!);
+}
+
 function main() {
   const dir = Bun.argv[2];
   if (!dir) throw new Error("usage: bun bench/compiled.ts <logs dir>");
   const steps = [...new Set(readdirSync(dir).map((file) => file.slice(0, 3)))].sort();
   let total = 0;
   const differ: string[] = [];
+  const warnedSteps: string[] = [];
   for (const step of steps) {
     const plain = compiled(readFileSync(join(dir, `${step}-plain.log`), "utf8"));
     const gc = compiled(readFileSync(join(dir, `${step}-gc.log`), "utf8"));
@@ -30,9 +39,16 @@ function main() {
       differ.push(step);
       console.log(`step ${Number(step)}: plain compiled ${plain.length}, through cargo gc ${gc.length}`);
     }
+    const warned = warnings(readFileSync(join(dir, `${step}-gc.log`), "utf8"));
+    if (warned.length > 0) {
+      warnedSteps.push(step);
+      console.log(`step ${Number(step)}: cargo gc warned: ${warned.join("; ")}`);
+    }
   }
-  console.log(`${steps.length} steps, ${total} crates compiled plain, ${differ.length} steps differ`);
-  process.exit(differ.length === 0 ? 0 : 1);
+  console.log(
+    `${steps.length} steps, ${total} crates compiled plain, ${differ.length} steps differ, cargo gc warned at ${warnedSteps.length}`,
+  );
+  process.exit(differ.length === 0 && warnedSteps.length === 0 ? 0 : 1);
 }
 
 if (import.meta.main) main();
