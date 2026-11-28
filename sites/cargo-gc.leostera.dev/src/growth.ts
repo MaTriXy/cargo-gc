@@ -270,7 +270,7 @@ function readmeTable(runs: Growth[]): string {
     return `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${(saving(run) * 100).toFixed(1)}% | [data](${run.source}) |`;
   });
   return [
-    `| Project | Clean build | \`cargo build\` | \`cargo gc build\` | Less | |`,
+    `| Project | First build | \`cargo build\` | \`cargo gc build\` | Less | |`,
     `|---|--:|--:|--:|--:|---|`,
     ...rows,
   ].join('\n');

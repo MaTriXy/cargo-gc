@@ -58,7 +58,8 @@ test('each system has a table, and every one of its runs is a row, with its size
       expect(row).toContain(`<td class="size gc"><span>${gib(gcBytes)}</span>`);
       expect(row).toContain(`<td class="less">${(saving(run) * 100).toFixed(1)}%</td>`);
     }
-    expect(table).toContain(`${system.label}, after ${system.setup.steps} commits`);
+    expect(table).toContain(`${system.label}, after ${system.setup.steps} builds`);
+    expect(table).toContain('<th scope="col">First build</th>');
     // How the runs were made is in bench/README, which the caption links; the page has no footnote.
     expect(table).not.toContain('footnote');
     for (const { machine, cores } of system.runs) {

@@ -36,7 +36,7 @@ export function diskTable(
     <figcaption><h2>${esc(caption.heading)}</h2><a href="${esc(caption.href)}">${esc(caption.note)}</a></figcaption>
     <table>
       <colgroup><col class="project"><col><col><col><col class="less-col"></colgroup>
-      <thead><tr><th scope="col">Project</th><th scope="col">Clean build</th><th scope="col"><code>cargo build</code></th><th scope="col"><code>cargo&nbsp;gc build</code></th><th scope="col">Less</th></tr></thead>
+      <thead><tr><th scope="col">Project</th><th scope="col">First build</th><th scope="col"><code>cargo build</code></th><th scope="col"><code>cargo&nbsp;gc build</code></th><th scope="col">Less</th></tr></thead>
       <tbody>
       ${rows.join('\n      ')}
       </tbody>

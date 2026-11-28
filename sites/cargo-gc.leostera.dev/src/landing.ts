@@ -34,7 +34,7 @@ const tables = platforms
       p.runs,
       {
         heading: 'Disk use',
-        note: `${p.label}, after ${p.setup.steps} commits`,
+        note: `${p.label}, after ${p.setup.steps} builds`,
         href: `${REPO}/blob/main/bench/README.md`,
       },
       { platform: p.id, hidden: p !== first },
