@@ -14,7 +14,7 @@ const skillBody = skill.replace(/^---\n[\s\S]*?\n---\n+/, '');
 
 export const onboarding = `# cargo-gc
 
-> Generational garbage collection for Cargo build directories. \`cargo gc <command>\` runs any Cargo command unchanged, then removes the build artifacts no recent generation of builds used, so \`target/\` stops growing with every dependency bump, feature change and toolchain update. macOS, Linux and Windows.
+> Keeps Cargo's \`target/\` near the size of a clean build. \`cargo gc <command>\` runs any Cargo command unchanged, then removes what the current \`Cargo.lock\` and toolchain cannot use, and what no recent generation of builds used, so \`target/\` stops growing with every commit you build. Nothing is rebuilt that Cargo would not rebuild anyway. macOS, Linux and Windows.
 
 Source and full docs: ${REPO}
 
