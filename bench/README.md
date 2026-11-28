@@ -30,7 +30,7 @@ bun install --cwd bench
 bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --commits all --steps 50 --cargo "$(command -v cargo)"
 ```
 
-Cargo runs in the workspace's directory, `--dir` (default `.`; `codex-rs` for codex), with
+Each step checks out the commit with its submodules. Cargo runs in the workspace's directory, `--dir` (default `.`; `codex-rs` for codex), with
 whatever toolchain the project pins there, as rustup picks it, and each step records its
 `rustc --version`. A run whose first commit does not build stops after it.
 

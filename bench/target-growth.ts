@@ -249,8 +249,13 @@ function main() {
   const logs = join(config.work, `${config.name}${suffix}-logs`);
   mkdirSync(logs, { recursive: true });
 
+  // A commit, with the submodules it records, as projects like rustdesk keep crates in them.
+  const checkoutAt = (commit: string) => {
+    output(["git", "checkout", "--quiet", "--detach", "--force", commit], checkout);
+    output(["git", "submodule", "update", "--quiet", "--init", "--recursive", "--force"], checkout);
+  };
   // The first commit's toolchain is the run's: rustup installs a pinned one here, untimed.
-  output(["git", "checkout", "--quiet", "--detach", "--force", commits[0]!.commit], checkout);
+  checkoutAt(commits[0]!.commit);
   const rustc = () => output(["rustc", "--version"], workspace);
   rustc();
 
@@ -297,7 +302,7 @@ function main() {
     const changes = previous
       ? changesBetween(output(["git", "diff", "--name-only", previous, commit], checkout).split("\n").filter(Boolean))
       : null;
-    output(["git", "checkout", "--quiet", "--detach", "--force", commit], checkout);
+    checkoutAt(commit);
     const measure = (kind: "plain" | "gc", command: string[]): Measurement => {
       const result = run(command, {
         cwd: workspace,
