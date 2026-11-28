@@ -50,8 +50,11 @@ impl Project {
 
     fn command(&self, program: impl AsRef<std::ffi::OsStr>) -> Command {
         let mut command = Command::new(program);
+        // Its own Cargo home, so settings in the person's ~/.cargo/config.toml, such as
+        // `[gc] keep = 2`, do not reach the tests, as the environment variables below do not.
         command
             .current_dir(self.path())
+            .env("CARGO_HOME", self.path().join("cargo-home"))
             .env("CARGO", cargo())
             .env("CARGO_TARGET_DIR", self.path().join("target"))
             .env("CARGO_TERM_COLOR", "never")
