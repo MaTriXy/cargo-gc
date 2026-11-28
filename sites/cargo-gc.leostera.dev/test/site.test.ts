@@ -20,7 +20,7 @@ import {
 } from '../src/growth.ts';
 import { description, TAGLINE } from '../src/landing.ts';
 import { favicon } from '../src/mark.ts';
-import { brewInstall, brewTap, installCommand, onboardPrompt } from '../src/onboarding.ts';
+import { brewInstall, brewTap, installCommand, onboardPrompt, RELEASES, scoopBucket, scoopInstall } from '../src/onboarding.ts';
 import { handle } from '../src/worker.ts';
 
 const repoFile = (path: string) => readFile(new URL(`../../../${path}`, import.meta.url), 'utf8');
@@ -231,14 +231,25 @@ test("the README's first paragraph quotes tauri's run on macOS as the data has i
   expect(intro).toContain(`after tauri's last ${COMMITS} commits on macOS, its \`target/debug\` was ${gib(gcBytes)} instead of ${gib(plainBytes)}.`);
 });
 
-test('the README and llms.txt install with what Formula/cargo-gc.rb provides', async () => {
+test('the README and llms.txt install with what Formula/cargo-gc.rb and bucket/cargo-gc.json provide', async () => {
   const readme = await repoFile('README.md');
+  const llms = await handle(new Request('https://x/llms.txt'))!.text();
   const formula = await repoFile('Formula/cargo-gc.rb');
-  expect(readme).toContain(brewTap);
-  expect(readme).toContain(brewInstall);
+  const manifest = JSON.parse(await repoFile('bucket/cargo-gc.json'));
+  for (const text of [readme, llms]) {
+    for (const command of [brewTap, brewInstall, scoopBucket, scoopInstall, installCommand]) expect(text).toContain(command);
+    expect(text).toContain(RELEASES);
+  }
   // --HEAD is right only while the formula has no stable release to install.
   expect(formula).toContain('head "https://github.com/leostera/cargo-gc.git"');
   expect(formula.includes('sha256 ')).toBe(!brewInstall.includes('--HEAD'));
+  // The formula and the manifest install the same release, from its archives.
+  const version = formula.match(/^  version "([^"]+)"$/m)![1]!;
+  expect(manifest.version).toBe(version);
+  expect(manifest.architecture['64bit'].url).toBe(`${RELEASES}/download/v${version}/cargo-gc-v${version}-x86_64-pc-windows-msvc.zip`);
+  expect(manifest.bin).toBe('cargo-gc.exe');
+  // `scoop install <bucket>/<app>`: the bucket added above, and bucket/cargo-gc.json's app.
+  expect(scoopInstall).toBe(`scoop install ${scoopBucket.split(' ')[3]}/cargo-gc`);
 });
 
 test('the README and skill show the action with inputs it has', async () => {

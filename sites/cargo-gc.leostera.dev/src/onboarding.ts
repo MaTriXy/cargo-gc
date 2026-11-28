@@ -5,7 +5,10 @@ export const SITE = 'https://cargo-gc.leostera.dev';
 export const REPO = 'https://github.com/leostera/cargo-gc';
 export const installCommand = `cargo install --git ${REPO} --locked`;
 export const brewTap = `brew tap leostera/cargo-gc ${REPO}`;
-export const brewInstall = 'brew install --HEAD leostera/cargo-gc/cargo-gc';
+export const brewInstall = 'brew install leostera/cargo-gc/cargo-gc';
+export const scoopBucket = `scoop bucket add cargo-gc ${REPO}`;
+export const scoopInstall = 'scoop install cargo-gc/cargo-gc';
+export const RELEASES = `${REPO}/releases`;
 
 export const onboardPrompt = `Read ${SITE}/llms.txt and set me up with cargo-gc.`;
 
@@ -26,14 +29,7 @@ Run \`cargo gc --version\`. If it prints \`cargo-gc 0.1\` or newer, skip to Set 
 
 ## Install
 
-Choose one. With Cargo, from Rust 1.89:
-
-\`\`\`sh
-${installCommand}
-cargo gc --version
-\`\`\`
-
-Or with Homebrew, on macOS or Linux, which builds it from main:
+Choose one. On macOS or Linux, with Homebrew:
 
 \`\`\`sh
 ${brewTap}
@@ -41,9 +37,24 @@ ${brewInstall}
 cargo gc --version
 \`\`\`
 
-To upgrade, rerun the Cargo command with \`--force\`, or run \`brew upgrade --fetch-HEAD leostera/cargo-gc/cargo-gc\`. Keep only one of the two installed, so they do not shadow each other on PATH.
+On Windows, with Scoop:
 
-Do not run \`cargo install cargo-gc\`: that name on crates.io is held by an unrelated placeholder. There is no tagged release or prebuilt binary yet; do not invent a curl-to-shell installer.
+\`\`\`sh
+${scoopBucket}
+${scoopInstall}
+cargo gc --version
+\`\`\`
+
+Anywhere with Rust 1.89 or newer, building the latest main with Cargo:
+
+\`\`\`sh
+${installCommand}
+cargo gc --version
+\`\`\`
+
+To upgrade, run \`brew upgrade leostera/cargo-gc/cargo-gc\`, \`scoop update cargo-gc\`, or the Cargo command again with \`--force\`. Keep only one installed, so they do not shadow each other on PATH.
+
+Do not run \`cargo install cargo-gc\`: that name on crates.io is held by an unrelated placeholder. Release archives with SHA-256 sums are at ${RELEASES}; do not invent a curl-to-shell installer.
 
 ## Set up
 

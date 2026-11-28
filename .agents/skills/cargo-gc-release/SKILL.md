@@ -30,9 +30,8 @@ Read AGENTS.md, .github/workflows/{ci,release}.yml and scripts/ before acting.
 - Move Unreleased in CHANGELOG.md into `## [X.Y] — YYYY-MM-DD`, leaving an empty
   `## Unreleased`. `python3 scripts/release-notes.py X.Y` must print it.
 - Run `python3 scripts/check-release-version.py X.Y`.
-- Leave the install instructions alone until the release is published (step 7): before the
-  first release, Formula/cargo-gc.rb only builds main, and the site's tests require `--HEAD`
-  until the publish job commits the formula that installs the archives.
+- Leave the install instructions alone: they name no version, and since v0.1 the formula and
+  the Scoop manifest install the latest release's archives.
 
 ## 3. Validate and integrate
 
@@ -53,10 +52,13 @@ git tag -a "$TAG" -m "cargo-gc $TAG"
 git push origin "refs/tags/$TAG"
 ```
 
-Never move or recreate a pushed tag. The release workflow tests and builds macOS arm64 and
-x86_64, Linux x86_64 and arm64 (Ubuntu 22.04, for its glibc baseline) and Windows x86_64
-(static C runtime, checked by scripts/check-windows-binary.ps1), then waits on the `release`
-environment. Find the run for this tag's commit and wait for every build job.
+Never move or recreate a pushed tag without the owner's explicit yes, and never once its
+release is published; cancel the waiting run first. The release workflow tests and builds
+macOS arm64 and x86_64, Linux x86_64 and arm64 (Ubuntu 22.04, for its glibc baseline) and
+Windows x86_64 (static C runtime, checked by scripts/check-windows-binary.ps1), then waits on
+the `release` environment. Find the run for this tag's commit and wait for every build job. `gh run watch`
+never exits while the run waits on the environment: read the jobs with
+`gh run view <id> --json jobs` instead.
 
 ## 5. Verify the archives before approving
 
@@ -67,7 +69,8 @@ x86_64 binary under Rosetta is not Intel hardware coverage; say so.
 
 ## 6. Publish
 
-With the owner's approval, approve the `release` environment. The publish job creates the
+Send the owner the hashes and the run's link. Only the owner approves the `release`
+environment, on the run page; never approve it yourself. The publish job creates the
 GitHub release with the archives, SHA256SUMS and the formula, then commits
 Formula/cargo-gc.rb and bucket/cargo-gc.json to main. Check the release's assets, that it is
 the latest stable release, and that its tag is the commit you tested.
@@ -78,12 +81,15 @@ the latest stable release, and that its tag is the commit you tested.
 - Fast-forward main past the bot's commit, and check the formula's and manifest's URLs and
   hashes against the archives.
 - `HOMEBREW_NO_AUTO_UPDATE=1 brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc`
-  then `brew fetch --formula leostera/cargo-gc/cargo-gc`. Do not replace the owner's
-  installed cargo-gc without asking.
-- Then update every install instruction together: the README, skills/cargo-gc/SKILL.md if it
-  changed, and the website's onboarding (sites/cargo-gc.leostera.dev/src/onboarding.ts):
-  drop `--HEAD` from `brew install`, and offer the Scoop bucket and the release archives.
-  Change the site's tests with them, and wait for CI on that commit.
+  then `brew fetch --formula leostera/cargo-gc/cargo-gc`, and check the cached archive's hash
+  and `--version`. Homebrew 7 refuses an untrusted tap's formula: `brew install
+  leostera/cargo-gc/cargo-gc` trusts it, `brew fetch` does not, so run
+  `brew trust --formula leostera/cargo-gc/cargo-gc` first. Afterwards untap, and drop the
+  trust entry (`~/.homebrew/trust.json` stores it as
+  `https://github.com/leostera/cargo-gc/cargo-gc`) if neither was there before. Do not
+  replace the owner's installed cargo-gc without asking.
+- The bot's commit does not start CI (a push with the workflow's token never does): the next
+  push to main runs it on the new formula and manifest, and the site's tests check them.
 
 ## 8. Deploy the website
 

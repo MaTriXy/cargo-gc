@@ -15,22 +15,30 @@ Windows.
 
 ## Install
 
-With Cargo, from Rust 1.89:
+macOS and Linux, with [Homebrew](https://brew.sh):
+
+```sh
+brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc
+brew install leostera/cargo-gc/cargo-gc
+```
+
+Windows, with [Scoop](https://scoop.sh):
+
+```sh
+scoop bucket add cargo-gc https://github.com/leostera/cargo-gc
+scoop install cargo-gc/cargo-gc
+```
+
+Anywhere with Rust 1.89 or newer, building the latest main with Cargo:
 
 ```sh
 cargo install --git https://github.com/leostera/cargo-gc --locked
 ```
 
-Or with [Homebrew](https://brew.sh) on macOS and Linux, which builds it from main until the
-first release:
-
-```sh
-brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc
-brew install --HEAD leostera/cargo-gc/cargo-gc
-```
-
-The `cargo-gc` name on crates.io belongs to an unrelated placeholder, so install from Git. To
-have a coding agent set it up for you, ask it to read https://cargo-gc.leostera.dev/llms.txt.
+Release archives with SHA-256 sums are on the
+[releases page](https://github.com/leostera/cargo-gc/releases). The `cargo-gc` name on
+crates.io belongs to an unrelated placeholder, so `cargo install cargo-gc` is not it. To have
+a coding agent set it up for you, ask it to read https://cargo-gc.leostera.dev/llms.txt.
 
 ## Use
 
