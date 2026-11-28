@@ -99,6 +99,7 @@ them to run Cargo through cargo gc, and how.
 
 | Project | First build | `cargo build` | `cargo gc build` | Less |
 |---|--:|--:|--:|--:|
+| [starship](https://github.com/starship/starship) | 2.9 GiB | 40.1 GiB | 3.4 GiB | 91.5% |
 | [delta](https://github.com/dandavison/delta) | 1.0 GiB | 5.5 GiB | 1.5 GiB | 73.1% |
 | [bat](https://github.com/sharkdp/bat) | 1.5 GiB | 3.5 GiB | 1.7 GiB | 50.4% |
 | [just](https://github.com/casey/just) | 0.8 GiB | 3.1 GiB | 0.8 GiB | 72.9% |

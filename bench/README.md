@@ -37,6 +37,7 @@ scratch. At every commit, both compiled the same crates, as `compiled.ts` checks
 
 | Project | First build | `cargo build` | `cargo gc build` | Less | |
 |---|--:|--:|--:|--:|---|
+| [starship](https://github.com/starship/starship) | 2.9 GiB | 40.1 GiB | 3.4 GiB | 91.5% | [data](results/2026-11-28-starship-commits-windows.json) |
 | [delta](https://github.com/dandavison/delta) | 1.0 GiB | 5.5 GiB | 1.5 GiB | 73.1% | [data](results/2026-11-28-delta-commits-windows.json) |
 | [bat](https://github.com/sharkdp/bat) | 1.5 GiB | 3.5 GiB | 1.7 GiB | 50.4% | [data](results/2026-11-28-bat-commits-windows.json) |
 | [just](https://github.com/casey/just) | 0.8 GiB | 3.1 GiB | 0.8 GiB | 72.9% | [data](results/2026-11-28-just-commits-windows.json) |

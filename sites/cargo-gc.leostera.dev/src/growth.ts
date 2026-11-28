@@ -24,6 +24,7 @@ import batWindows from '../../../bench/results/2026-11-28-bat-commits-windows.js
 import justWindows from '../../../bench/results/2026-11-28-just-commits-windows.json' with { type: 'json' };
 import ripgrepWindows from '../../../bench/results/2026-11-28-ripgrep-commits-windows.json' with { type: 'json' };
 import fdWindows from '../../../bench/results/2026-11-28-fd-commits-windows.json' with { type: 'json' };
+import starshipWindows from '../../../bench/results/2026-11-28-starship-commits-windows.json' with { type: 'json' };
 
 /** How many consecutive commits every published run is shown after. */
 export const COMMITS = 50;
@@ -80,6 +81,7 @@ export const PLATFORMS: {
       { path: 'bench/results/2026-11-28-just-commits-windows.json', json: justWindows },
       { path: 'bench/results/2026-11-28-ripgrep-commits-windows.json', json: ripgrepWindows },
       { path: 'bench/results/2026-11-28-fd-commits-windows.json', json: fdWindows },
+      { path: 'bench/results/2026-11-28-starship-commits-windows.json', json: starshipWindows },
     ],
   },
 ];

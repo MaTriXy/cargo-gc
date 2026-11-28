@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T12:09:52.984Z",
+  "question": "How big does debug/ get across starship's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "starship",
+    "repo": "https://github.com/starship/starship",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target\\release\\cargo-gc.exe",
+    "work": "C:\\cargo-gc-bench\\work",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 16,
+      "memoryBytes": 34288877568,
+      "os": "win32 10.0.26300 x64"
+    },
+    "project": {
+      "repo": "https://github.com/starship/starship",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "47b4acdc4e6d7aa357177805b7038fc3f75601c2",
+      "committedAt": "2026-11-06T08:45:14Z",
+      "subject": "build(deps): update rust crate unicode-width to 0.2.3 (#7847)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2019.6523861,
+        "profileBytes": 3073712128,
+        "incrementalBytes": 698544128,
+        "units": 392
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 321.1821971,
+        "profileBytes": 3073855488,
+        "incrementalBytes": 698544128,
+        "units": 392
+      }
+    },
+    {
+      "step": 2,
+      "commit": "6bae531321254e3a6c010a8dd812b2286eee5ea1",
+      "committedAt": "2026-11-06T18:16:58Z",
+      "subject": "build(deps): update rust crate jiff to 0.2.39",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 213.31258950000023,
+        "profileBytes": 4998062080,
+        "incrementalBytes": 1397993472,
+        "units": 421
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 164.7706819000002,
+        "profileBytes": 3076444160,
+        "incrementalBytes": 700604416,
+        "units": 392
+      }
+    },
+    {
+      "step": 3,
+      "commit": "0a57fb1552d7d0ccf7cdfaf784dc1d955f29c8c3",
+      "committedAt": "2026-11-07T15:31:23+01:00",
+      "subject": "chore: harden ci (#7849)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.79124850000022,
+        "profileBytes": 4998062080,
+        "incrementalBytes": 1397993472,
+        "units": 421
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3778525000000372,
+        "profileBytes": 3076444160,
+        "incrementalBytes": 700604416,
+        "units": 392
+      }
+    },
+    {
+      "step": 4,
+      "commit": "3292c02122f59c04e74cdf3fba22463944d0ecc3",
+      "committedAt": "2026-11-07T15:34:09+01:00",
+      "subject": "chore: Hermetic testing (#7841)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 41.75377029999998,
+        "profileBytes": 4991959040,
+        "incrementalBytes": 1392623616,
+        "units": 421
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.195673300000372,
+        "profileBytes": 3070455808,
+        "incrementalBytes": 695234560,
+        "units": 392
+      }
+    },
+    {
+      "step": 5,
+      "commit": "e4fe0f28f095ade7f832934d1dcb7de0ec6d6c13",
+      "committedAt": "2026-11-08T02:31:56Z",
+      "subject": "build(deps): update toml crates",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 62.15699659999972,
+        "profileBytes": 6639632384,
+        "incrementalBytes": 2092208128,
+        "units": 434
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 101.97041839999984,
+        "profileBytes": 3079815168,
+        "incrementalBytes": 701890560,
+        "units": 392
+      }
+    },
+    {
+      "step": 6,
+      "commit": "717d89c02fbe799cc12f405c81bac077cda84b4e",
+      "committedAt": "2026-11-08T14:40:31+01:00",
+      "subject": "build(deps): lock file maintenance (#7857)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 177.57927300000006,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 146.48453719999966,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 7,
+      "commit": "929e662c062fb96fb2c3917ad05e492bfe845e47",
+      "committedAt": "2026-11-09T03:47:28Z",
+      "subject": "build(deps): update crate-ci/typos action to v1.52.0",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.340031799999997,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6158549000001512,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 8,
+      "commit": "02c2c0d474160a9d44ab1c2559e67e111d9a3837",
+      "committedAt": "2026-11-09T07:11:27Z",
+      "subject": "build(deps): update dprint plugins (#7864)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4931428000000306,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.19818349999981,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 9,
+      "commit": "fd53b00bd6a8048ceb75e2b80169c01bdb8e758b",
+      "committedAt": "2026-11-09T07:13:16Z",
+      "subject": "build(deps): update zizmorcore/zizmor-action action to v0.8.1 (#7865)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4121307000000962,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.093087299999781,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 10,
+      "commit": "94dfccf79eeb6b79805dcfbdcc2d788f6fb4c248",
+      "committedAt": "2026-11-09T19:06:10Z",
+      "subject": "build(deps): update dependency ziglang to v0.17.1",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3988869000002742,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.390069800000172,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 11,
+      "commit": "622c83e8061318c1e24937a69f7a697ea00e0ef8",
+      "committedAt": "2026-11-10T14:45:26Z",
+      "subject": "build(deps): update toml crates",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4033939999998548,
+        "profileBytes": 9320912896,
+        "incrementalBytes": 2792656896,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4721425999999047,
+        "profileBytes": 3119921152,
+        "incrementalBytes": 703901696,
+        "units": 402
+      }
+    },
+    {
+      "step": 12,
+      "commit": "e3b64da0b660552377de8f7101a73a36b145791c",
+      "committedAt": "2026-11-12T17:52:22Z",
+      "subject": "build(deps): update rust crate notify-rust to 4.19.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 83.37857649999997,
+        "profileBytes": 10932716544,
+        "incrementalBytes": 3491979264,
+        "units": 660
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 77.35347200000007,
+        "profileBytes": 3119912960,
+        "incrementalBytes": 703930368,
+        "units": 402
+      }
+    },
+    {
+      "step": 13,
+      "commit": "d128ba875f4ce86ba5c65a59bdd0133c6dded4c7",
+      "committedAt": "2026-11-14T11:09:46+01:00",
+      "subject": "chore(release): correct ci job deps (#7863)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.2033433000002987,
+        "profileBytes": 10932716544,
+        "incrementalBytes": 3491979264,
+        "units": 660
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2917245999998412,
+        "profileBytes": 3119912960,
+        "incrementalBytes": 703930368,
+        "units": 402
+      }
+    },
+    {
+      "step": 14,
+      "commit": "abab10a4f9016da9dea8c9d5dc533fd7e1ac0e34",
+      "committedAt": "2026-11-14T17:54:27+01:00",
+      "subject": "refactor(bash): simplify `PROMPT_COMMAND` preservation (#7606)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 32.104181700000076,
+        "profileBytes": 10926453760,
+        "incrementalBytes": 3485552640,
+        "units": 660
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.84775199999986,
+        "profileBytes": 3113486336,
+        "incrementalBytes": 697503744,
+        "units": 402
+      }
+    },
+    {
+      "step": 15,
+      "commit": "6e57c706d0cfae8bfd53d474b22ca5768e643aba",
+      "committedAt": "2026-11-14T17:54:58+01:00",
+      "subject": "chore: Handle Rust 1.100 update (#7873)",
+      "changes": {
+        "files": 19,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.849118900000118,
+        "profileBytes": 10930001920,
+        "incrementalBytes": 3488022528,
+        "units": 660
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.91619169999985,
+        "profileBytes": 3116940288,
+        "incrementalBytes": 699973632,
+        "units": 402
+      }
+    },
+    {
+      "step": 16,
+      "commit": "d47d2b5456412c141043117e58f573c443cb3e19",
+      "committedAt": "2026-11-14T18:05:08+01:00",
+      "subject": "chore: Disable minimumReleaseAgePackageManagerSync temporarily",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1568020000001416,
+        "profileBytes": 10930001920,
+        "incrementalBytes": 3488022528,
+        "units": 660
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4625815000003204,
+        "profileBytes": 3116940288,
+        "incrementalBytes": 699973632,
+        "units": 402
+      }
+    },
+    {
+      "step": 17,
+      "commit": "72e9c8e1d722e9317488c9ac12543434514b3625",
+      "committedAt": "2026-11-14T23:51:40Z",
+      "subject": "build(deps): update pest crates to 2.9.6 (#7872)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 66.04386339999968,
+        "profileBytes": 12728663040,
+        "incrementalBytes": 4186112000,
+        "units": 671
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 89.28561909999978,
+        "profileBytes": 3117018112,
+        "incrementalBytes": 702697472,
+        "units": 402
+      }
+    },
+    {
+      "step": 18,
+      "commit": "81985b6a11c8bfdce9915b9f7f9ae89028fe2a2d",
+      "committedAt": "2026-11-14T23:52:02Z",
+      "subject": "build(deps): update rust crate jiff to 0.2.42 (#7869)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 85.66481229999988,
+        "profileBytes": 14656958464,
+        "incrementalBytes": 4886491136,
+        "units": 700
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 103.54329320000019,
+        "profileBytes": 3121609728,
+        "incrementalBytes": 704983040,
+        "units": 402
+      }
+    },
+    {
+      "step": 19,
+      "commit": "122e31e3cfe1a21b96ae537cc22ffdac8c59767d",
+      "committedAt": "2026-11-15T16:51:45+01:00",
+      "subject": "feat(battery): add `paused_symbol` for paused charging state (#7852)",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 119.2214479000005,
+        "profileBytes": 16266962944,
+        "incrementalBytes": 5584117760,
+        "units": 705
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 149.0011799999997,
+        "profileBytes": 3118144512,
+        "incrementalBytes": 703385600,
+        "units": 402
+      }
+    },
+    {
+      "step": 20,
+      "commit": "26299524f81c192e3e1686bb7addc8e35b123b5f",
+      "committedAt": "2026-11-15T17:00:48+01:00",
+      "subject": "docs(config): fix the solidity compiler row and add gleam detect_folders (#7866)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.3084017000002786,
+        "profileBytes": 16266962944,
+        "incrementalBytes": 5584117760,
+        "units": 705
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.535732799999416,
+        "profileBytes": 3118144512,
+        "incrementalBytes": 703385600,
+        "units": 402
+      }
+    },
+    {
+      "step": 21,
+      "commit": "b68a8d66ad016f3a13606ba08fcbf5b82bf94a2a",
+      "committedAt": "2026-11-15T17:03:40+01:00",
+      "subject": "docs(aws): document sso_session and AWS_CREDENTIAL_EXPIRATION detection (#7818)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 27.87879639999941,
+        "profileBytes": 16260798464,
+        "incrementalBytes": 5577773056,
+        "units": 705
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 32.40898539999966,
+        "profileBytes": 3111967744,
+        "incrementalBytes": 697040896,
+        "units": 402
+      }
+    },
+    {
+      "step": 22,
+      "commit": "6e1ae295e4f4399a425e32db8305ebf708eac4d1",
+      "committedAt": "2026-11-15T18:22:49Z",
+      "subject": "build(deps): update rust crate jiff to 0.2.43",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 215.41969070000016,
+        "profileBytes": 18188856320,
+        "incrementalBytes": 6278549504,
+        "units": 734
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 170.7601085999999,
+        "profileBytes": 3121593344,
+        "incrementalBytes": 705384448,
+        "units": 402
+      }
+    },
+    {
+      "step": 23,
+      "commit": "53c972ee57782b25253358cd3ae1f4f9fd944f50",
+      "committedAt": "2026-11-16T04:55:28Z",
+      "subject": "build(deps): update dependency node to v26.13.1",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.2569839000003413,
+        "profileBytes": 18188856320,
+        "incrementalBytes": 6278549504,
+        "units": 734
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.2044080000007527,
+        "profileBytes": 3121593344,
+        "incrementalBytes": 705384448,
+        "units": 402
+      }
+    },
+    {
+      "step": 24,
+      "commit": "f6a1f925c0feb21f73000b989a9b00af8021be09",
+      "committedAt": "2026-11-18T22:11:41Z",
+      "subject": "build(deps): update rust crate nix to 0.32.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.7331180000007154,
+        "profileBytes": 18188856320,
+        "incrementalBytes": 6278549504,
+        "units": 734
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.4328983000004665,
+        "profileBytes": 3121593344,
+        "incrementalBytes": 705384448,
+        "units": 402
+      }
+    },
+    {
+      "step": 25,
+      "commit": "457bffe51ec44061a2fe241f61bc7f9c1b2d757a",
+      "committedAt": "2026-11-20T03:54:03Z",
+      "subject": "build(deps): update rust crate jiff to 0.2.46",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 121.89585059999953,
+        "profileBytes": 20117630976,
+        "incrementalBytes": 6979006464,
+        "units": 763
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 86.01710470000002,
+        "profileBytes": 3121990656,
+        "incrementalBytes": 705064960,
+        "units": 402
+      }
+    },
+    {
+      "step": 26,
+      "commit": "57fc188b540bbafa3e8eb962e0ca683e8e59d3f2",
+      "committedAt": "2026-11-20T09:48:28Z",
+      "subject": "build(deps): update rust crate rand to 0.10.4 (#7888)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 77.13203699999954,
+        "profileBytes": 21727510528,
+        "incrementalBytes": 7677050880,
+        "units": 766
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 80.71936550000031,
+        "profileBytes": 3118541824,
+        "incrementalBytes": 702652416,
+        "units": 402
+      }
+    },
+    {
+      "step": 27,
+      "commit": "561334a94267923fbd202394eb86b414b6e54890",
+      "committedAt": "2026-11-20T09:50:00Z",
+      "subject": "build(deps): update rust crate systemstat to v0.2.8 (#7889)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 121.7625708999997,
+        "profileBytes": 23336882176,
+        "incrementalBytes": 8375513088,
+        "units": 769
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 65.17344689999986,
+        "profileBytes": 3118177280,
+        "incrementalBytes": 701915136,
+        "units": 402
+      }
+    },
+    {
+      "step": 28,
+      "commit": "81c15e811408aa3f9ab7d4e418fbef2e7eb13e5b",
+      "committedAt": "2026-11-21T03:28:55Z",
+      "subject": "build(deps): update clap crates",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 123.5520996000003,
+        "profileBytes": 25027278848,
+        "incrementalBytes": 9073332224,
+        "units": 791
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 82.10454179999978,
+        "profileBytes": 3117136896,
+        "incrementalBytes": 701276160,
+        "units": 402
+      }
+    },
+    {
+      "step": 29,
+      "commit": "9088b01acdb3b80d8db2a163be08a6332d1c0206",
+      "committedAt": "2026-11-21T11:48:24+01:00",
+      "subject": "build(deps): update rust crate jiff to v1 (#7887)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 95.6427379999999,
+        "profileBytes": 26966094848,
+        "incrementalBytes": 9771929600,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 80.5013610999994,
+        "profileBytes": 5055981568,
+        "incrementalBytes": 1399869440,
+        "units": 432
+      }
+    },
+    {
+      "step": 30,
+      "commit": "b21ea00de16010a43c5a4843fa866354708ae741",
+      "committedAt": "2026-11-21T15:40:10+01:00",
+      "subject": "fix(maven): detect a project by its .mvn directory again (#7859)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.82880119999964,
+        "profileBytes": 26966402048,
+        "incrementalBytes": 9769349120,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.304229100000114,
+        "profileBytes": 5056247808,
+        "incrementalBytes": 1397293056,
+        "units": 432
+      }
+    },
+    {
+      "step": 31,
+      "commit": "279008f5eb23e83249e829dbd316df7722c35513",
+      "committedAt": "2026-11-21T15:40:50+01:00",
+      "subject": "fix(php): show the version when php is a batch file shim (#7858)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.125047500000335,
+        "profileBytes": 26965505024,
+        "incrementalBytes": 9768456192,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.208614900000393,
+        "profileBytes": 5055379456,
+        "incrementalBytes": 1396400128,
+        "units": 432
+      }
+    },
+    {
+      "step": 32,
+      "commit": "18f5c6a3450198c2a81228bdb81df4620bc20c47",
+      "committedAt": "2026-11-21T15:41:32+01:00",
+      "subject": "fix(kubernetes): show module when detect_env_vars matches alongside a scan config (#7844)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.844688200000675,
+        "profileBytes": 26965279744,
+        "incrementalBytes": 9768742912,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.749787399999796,
+        "profileBytes": 5055137792,
+        "incrementalBytes": 1396686848,
+        "units": 432
+      }
+    },
+    {
+      "step": 33,
+      "commit": "de8a9a305a24fc13cecf5b6fc96c0abf4784c5d9",
+      "committedAt": "2026-11-21T15:58:27+01:00",
+      "subject": "docs: fix the mise and claude_cost config examples (#7880)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2751539000002667,
+        "profileBytes": 26965279744,
+        "incrementalBytes": 9768742912,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3451908999998123,
+        "profileBytes": 5055137792,
+        "incrementalBytes": 1396686848,
+        "units": 432
+      }
+    },
+    {
+      "step": 34,
+      "commit": "8cc43075a23b9743055d1b07e98cc22d701ba90b",
+      "committedAt": "2026-11-21T16:00:30+01:00",
+      "subject": "fix(zsh): avoid glob grouping in ZSH_VERSION check for sh_glob compatibility (#7806)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.63560409999918,
+        "profileBytes": 26964304896,
+        "incrementalBytes": 9767866368,
+        "units": 821
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.20120089999959,
+        "profileBytes": 5054236672,
+        "incrementalBytes": 1395810304,
+        "units": 432
+      }
+    },
+    {
+      "step": 35,
+      "commit": "327fbca34f2bbfe0036558c1aff41056835b180f",
+      "committedAt": "2026-11-21T16:02:56+01:00",
+      "subject": "refactor: paint prompt output as styled runs (#7773)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 116.1673404000001,
+        "profileBytes": 28576539648,
+        "incrementalBytes": 10467319808,
+        "units": 823
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 114.4545027999999,
+        "profileBytes": 6665213952,
+        "incrementalBytes": 2094112768,
+        "units": 434
+      }
+    },
+    {
+      "step": 36,
+      "commit": "4ceb41406a58ac06971baf85c5e50b5a5ca7f4d7",
+      "committedAt": "2026-11-22T03:07:08Z",
+      "subject": "build(deps): update rust crate jiff to 1.0.1",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 165.4093769999994,
+        "profileBytes": 30230972416,
+        "incrementalBytes": 11165888512,
+        "units": 827
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 95.23711899999995,
+        "profileBytes": 5067880448,
+        "incrementalBytes": 1401479168,
+        "units": 432
+      }
+    },
+    {
+      "step": 37,
+      "commit": "696f8cdbf9fa02834fdefd7e3692d86c3dcd844c",
+      "committedAt": "2026-11-22T06:50:04Z",
+      "subject": "build(deps): update rust crate regex to 1.13.2",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 102.05237410000059,
+        "profileBytes": 32319198208,
+        "incrementalBytes": 11865866240,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 111.28356740000005,
+        "profileBytes": 3230483456,
+        "incrementalBytes": 702283776,
+        "units": 410
+      }
+    },
+    {
+      "step": 38,
+      "commit": "7577f2d28742454990bc20cbb08732e6e256a651",
+      "committedAt": "2026-11-22T13:11:37+01:00",
+      "subject": "docs(init): correct \"side affects\" typo in the PowerShell $? comment (#7799)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.454151199999266,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.09130669999961,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 39,
+      "commit": "152cb69dffc0260d260ea617a7ec763e7314d55c",
+      "committedAt": "2026-11-22T12:12:03Z",
+      "subject": "build(deps): update rust crate proptest to v1.12.0 (#7892)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4533108000000938,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.448606100000441,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 40,
+      "commit": "ee2481cf2aeb7b35acc393c93a6a1f03b518c5a8",
+      "committedAt": "2026-11-23T03:57:35Z",
+      "subject": "build(deps): update crate-ci/typos action to v1.52.2",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.200967699999921,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3168753000004216,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 41,
+      "commit": "c5de532d897ee847255cb1649961dcb4d3f80357",
+      "committedAt": "2026-11-23T08:05:37Z",
+      "subject": "build(deps): update embarkstudios/cargo-deny-action action to v2.1.2 (#7899)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2713312999997288,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5603558000000193,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 42,
+      "commit": "9eb8412bcee3fa35e597b37e0566afb8f9c05217",
+      "committedAt": "2026-11-23T08:07:12Z",
+      "subject": "build(deps): update dprint plugins (#7900)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1129920000005513,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2172610999997706,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 43,
+      "commit": "9e2f1ebad1e2ad127309f2b33d7c7ec8dbed3afc",
+      "committedAt": "2026-11-23T18:47:03Z",
+      "subject": "build(deps): update signpath/github-action-submit-signing-request action to v3.1 (#7901)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.072613299999386,
+        "profileBytes": 32312804352,
+        "incrementalBytes": 11859439616,
+        "units": 882
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2480093000000343,
+        "profileBytes": 3224101888,
+        "incrementalBytes": 695857152,
+        "units": 410
+      }
+    },
+    {
+      "step": 44,
+      "commit": "b2c8e47aa64f7d1172b3baf17063177ecf6efa30",
+      "committedAt": "2026-11-24T09:48:06Z",
+      "subject": "build(deps): update rust crate clap to 4.6.9",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 71.70468740000017,
+        "profileBytes": 33940921344,
+        "incrementalBytes": 12561346560,
+        "units": 888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 117.44856109999958,
+        "profileBytes": 3232945152,
+        "incrementalBytes": 703057920,
+        "units": 410
+      }
+    },
+    {
+      "step": 45,
+      "commit": "1b5c2f257ef276c3020899623a1942b3ecd457f7",
+      "committedAt": "2026-11-24T23:38:33Z",
+      "subject": "build(deps): update rust crate yaml-rust2 to 0.13.1 (#7903)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 143.1260928000007,
+        "profileBytes": 35684146176,
+        "incrementalBytes": 13259714560,
+        "units": 896
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 209.5637187000001,
+        "profileBytes": 3214949376,
+        "incrementalBytes": 699523072,
+        "units": 404
+      }
+    },
+    {
+      "step": 46,
+      "commit": "d28a3773f378e36e80772e0091d1486b71c08fb3",
+      "committedAt": "2026-11-25T11:53:41Z",
+      "subject": "build(deps): update toml crates",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 119.57547139999923,
+        "profileBytes": 37342331904,
+        "incrementalBytes": 13960298496,
+        "units": 906
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 78.79058890000078,
+        "profileBytes": 3206373376,
+        "incrementalBytes": 701730816,
+        "units": 402
+      }
+    },
+    {
+      "step": 47,
+      "commit": "54565a233bbe44b42e7944bef35af1666d5e94d8",
+      "committedAt": "2026-11-26T07:01:00+01:00",
+      "subject": "build(deps): update taiki-e/install-action action to v2.90.8 (#7696)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.7109825000008567,
+        "profileBytes": 37342331904,
+        "incrementalBytes": 13960298496,
+        "units": 906
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4127656000005082,
+        "profileBytes": 3206373376,
+        "incrementalBytes": 701730816,
+        "units": 402
+      }
+    },
+    {
+      "step": 48,
+      "commit": "9110d4b7bed9e2ab37e045b2340a1927ec86b6a7",
+      "committedAt": "2026-11-26T06:01:38Z",
+      "subject": "build(deps): update rust crate jiff to 1.0.2 (#7906)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 61.477892599999905,
+        "profileBytes": 38990119936,
+        "incrementalBytes": 14659633152,
+        "units": 909
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 74.86388590000011,
+        "profileBytes": 3130216448,
+        "incrementalBytes": 701640704,
+        "units": 398
+      }
+    },
+    {
+      "step": 49,
+      "commit": "064b6f20752a048002b7532450585393a56a8f76",
+      "committedAt": "2026-11-26T15:01:29Z",
+      "subject": "build(deps): update rust crate yaml-rust2 to 0.13.2 (#7905)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 62.60661770000029,
+        "profileBytes": 40612549632,
+        "incrementalBytes": 15360794624,
+        "units": 912
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 125.58997210000084,
+        "profileBytes": 3132321792,
+        "incrementalBytes": 702316544,
+        "units": 398
+      }
+    },
+    {
+      "step": 50,
+      "commit": "b9432ccbf0b86e3be8598361c54450a4485e1aca",
+      "committedAt": "2026-11-27T20:02:44+01:00",
+      "subject": "build(deps): update gix to 0.91.0 (#7870)",
+      "changes": {
+        "files": 6,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 213.59777410000004,
+        "profileBytes": 43023605760,
+        "incrementalBytes": 16066469888,
+        "units": 1028
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 131.68216330000013,
+        "profileBytes": 3639139328,
+        "incrementalBytes": 706830336,
+        "units": 452
+      }
+    }
+  ],
+  "stoppedEarly": null
+}
