@@ -28,7 +28,9 @@ Invariants that must hold (see src/store.rs and its property tests):
 When changing the store, plant a bug on purpose and check the property tests catch it.
 
 README.md is for people using cargo-gc: what it gives them, install, use, settings, results
-and practical caveats. How it works, safety details and the overhead method go in
+and practical caveats. It leads like the website: the tagline, the site's pitch at the largest
+saving of any system, tauri's run as proof, then Install (the agent prompt first) and the
+results. How it works, safety details and the overhead method go in
 docs/how-it-works.md; how benchmarks are run, their machines and raw data, in bench/README.md.
 
 Overhead claims come from hyperfine runs of real commands against plain Cargo; keep the

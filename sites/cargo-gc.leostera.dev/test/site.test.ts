@@ -224,11 +224,16 @@ test('the README and bench/README have the results tables the data gives (bun ru
   expect(bench).toContain('[data](results/2026-11-28-tauri-commits.json)');
 });
 
-test("the README's first paragraph quotes tauri's run on macOS as the data has it", async () => {
+test("the README leads like the site: its tagline, its pitch at any system's largest saving, then tauri's run", async () => {
+  const [, tagline, pitch, proof] = (await repoFile('README.md')).split('\n\n').map((p) => p.replace(/\s+/g, ' '));
+  expect(tagline!.replaceAll('`', '')).toBe(`${TAGLINE}.`);
+  const largest = Math.max(...platforms.map((system) => largestSaving(system.runs)));
+  expect(pitch).toBe(description(String(largest)));
   const tauri = mac!.runs.find((run) => run.project === 'tauri')!;
   const { plainBytes, gcBytes } = finalSizes(tauri);
-  const intro = (await repoFile('README.md')).split('\n\n')[1]!.replace(/\s+/g, ' ');
-  expect(intro).toContain(`after tauri's last ${COMMITS} commits on macOS, its \`target/debug\` was ${gib(gcBytes)} instead of ${gib(plainBytes)}.`);
+  expect(proof).toContain(`after tauri's last ${COMMITS} commits on macOS, its \`target/debug\` was ${gib(gcBytes)} instead of ${gib(plainBytes)}.`);
+  // The site's onboarding prompt, first under Install.
+  expect(await repoFile('README.md')).toContain(`## Install\n\nAsk your coding agent to set it up:\n\n\`\`\`\n${onboardPrompt}\n\`\`\``);
 });
 
 test('the README and llms.txt install with what Formula/cargo-gc.rb and bucket/cargo-gc.json provide', async () => {

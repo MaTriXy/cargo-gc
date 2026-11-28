@@ -1,28 +1,31 @@
 # cargo-gc 📦
 
-Autocompactable `./target` dir for Cargo projects. Put `cargo gc` in front of your Cargo
-commands, and `target/` stays near the size of its first build instead of growing with every
-commit you build: after tauri's last 50 commits on macOS, its `target/debug` was 9.7 GiB
-instead of 54.9 GiB. Nothing is rebuilt that Cargo would not rebuild anyway.
+Autocompactable `./target` dir for cargo projects.
 
-Every commit you build leaves something behind: builds of the dependency versions you updated
-from, of features and toolchains you no longer use, and object files of earlier compiles.
-Cargo never removes them, and `cargo clean` removes everything, including what your next build
-needs. cargo-gc removes only what your builds can no longer use.
+With cargo-gc, your agents can continuously build your cargo projects and use up to 92% less
+space on disk. Imagine all the builds you could now run!
 
-It is built for coding agents that build your projects all day, and works on macOS, Linux and
-Windows.
+Put `cargo gc` in front of your Cargo commands, and `target/` stays near the size of its first
+build instead of growing with every commit you build: after tauri's last 50 commits on macOS,
+its `target/debug` was 9.7 GiB instead of 54.9 GiB. Nothing is rebuilt that Cargo would not
+rebuild anyway. It works on macOS, Linux and Windows.
 
 ## Install
 
-macOS and Linux, with [Homebrew](https://brew.sh):
+Ask your coding agent to set it up:
+
+```
+Read https://cargo-gc.leostera.dev/llms.txt and set me up with cargo-gc.
+```
+
+Or install it yourself. On macOS and Linux, with [Homebrew](https://brew.sh):
 
 ```sh
 brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc
 brew install leostera/cargo-gc/cargo-gc
 ```
 
-Windows, with [Scoop](https://scoop.sh):
+On Windows, with [Scoop](https://scoop.sh):
 
 ```sh
 scoop bucket add cargo-gc https://github.com/leostera/cargo-gc
@@ -37,41 +40,14 @@ cargo install --git https://github.com/leostera/cargo-gc --locked
 
 Release archives with SHA-256 sums are on the
 [releases page](https://github.com/leostera/cargo-gc/releases). The `cargo-gc` name on
-crates.io belongs to an unrelated placeholder, so `cargo install cargo-gc` is not it. To have
-a coding agent set it up for you, ask it to read https://cargo-gc.leostera.dev/llms.txt.
-
-## Use
-
-Put `cargo gc` in front of any Cargo command:
-
-```sh
-cargo gc build --release
-cargo gc test
-cargo gc clippy --all-targets
-cargo gc nextest run
-```
-
-The command runs as usual, with the same output, colors, progress bar and exit code. Then
-cargo-gc removes what your builds can no longer use, and prints one line when it does:
-
-```
-   Collected 7 stale units and 2 incremental caches, 14.0MiB in target/debug
-```
-
-`cargo gc` on its own cleans up the current workspace without building. To reclaim space now
-in a `target/` that grew before cargo-gc, run the commands you use through it once, then
-remove whatever none of them used:
-
-```sh
-cargo gc build && cargo gc test --no-run && cargo gc clippy --all-targets
-cargo gc --unused --dry-run   # see what would go
-cargo gc --unused
-```
-
-For coding agents, [skills/cargo-gc/SKILL.md](skills/cargo-gc/SKILL.md) is a skill that tells
-them to run Cargo through cargo gc, and how.
+crates.io belongs to an unrelated placeholder, so `cargo install cargo-gc` is not it.
 
 ## How much it saves
+
+Every commit you build leaves something behind: builds of the dependency versions you updated
+from, of features and toolchains you no longer use, and object files of earlier compiles.
+Cargo never removes them, and `cargo clean` removes everything, including what your next build
+needs. cargo-gc removes only what your builds can no longer use.
 
 `target/debug` after building each project's last 50 commits, one build per commit, with
 `cargo build` and with `cargo gc build`:
@@ -117,6 +93,37 @@ them to run Cargo through cargo gc, and how.
 
 First build is the first of those commits, built from scratch. At every commit, both compiled
 the same crates. [Machines, method and raw data](bench/README.md).
+
+## Use
+
+Put `cargo gc` in front of any Cargo command:
+
+```sh
+cargo gc build --release
+cargo gc test
+cargo gc clippy --all-targets
+cargo gc nextest run
+```
+
+The command runs as usual, with the same output, colors, progress bar and exit code. Then
+cargo-gc removes what your builds can no longer use, and prints one line when it does:
+
+```
+   Collected 7 stale units and 2 incremental caches, 14.0MiB in target/debug
+```
+
+`cargo gc` on its own cleans up the current workspace without building. To reclaim space now
+in a `target/` that grew before cargo-gc, run the commands you use through it once, then
+remove whatever none of them used:
+
+```sh
+cargo gc build && cargo gc test --no-run && cargo gc clippy --all-targets
+cargo gc --unused --dry-run   # see what would go
+cargo gc --unused
+```
+
+For coding agents, [skills/cargo-gc/SKILL.md](skills/cargo-gc/SKILL.md) is a skill that tells
+them to run Cargo through cargo gc, and how.
 
 ## Settings
 
