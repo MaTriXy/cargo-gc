@@ -9,5 +9,5 @@ foreach ($runtime in "VCRUNTIME140.dll", "MSVCP140.dll") {
   }
 }
 $version = & $Path --version
-if ($LASTEXITCODE -ne 0 -or $version -notmatch '^cargo-gc \d+\.\d+\.\d+') { throw "$Path --version failed: $version" }
+if ($LASTEXITCODE -ne 0 -or $version -notmatch '^cargo-gc \d+\.\d+$') { throw "$Path --version failed: $version" }
 "$version runs without the Visual C++ Redistributable"
