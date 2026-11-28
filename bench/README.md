@@ -121,6 +121,10 @@ where the rest is. Every build of a project, plain and through cargo gc, had the
 - warp's protobuf build runs `protoc`. On macOS, Homebrew's could not load its abseil library,
   so warp had protoc 30.2 from protobuf's release (`protoc-30.2-osx-aarch_64.zip`, sha256
   `92728c650f6cf2b6c37891ae04ef5bc2d4b5f32c5fbbd101eda623f90bb95f63`) through `PROTOC`.
+- bevy commits no `Cargo.lock`, so it runs `build`, without `--locked`: each checkout's first
+  build resolved the dependencies, and Git, which ignores the lock file, kept it for the rest.
+- dioxus's workspace root is a package with only examples, which `cargo build` does not build,
+  so it runs `build --locked --workspace`.
 - bun is not benchmarked: its build asks Cargo only for the crates to build, ninja runs rustc
   on each, and Cargo's target directory stays empty, so cargo gc has nothing to collect there.
 
