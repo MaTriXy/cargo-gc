@@ -1,6 +1,7 @@
-# cargo-gc
+# cargo-gc 📦
 
-Keeps `target/` near the size of a clean build.
+Autocompactable `./target` dir for Cargo projects: it stays near the size of a clean build, so
+your agents can keep building your projects without filling the disk.
 
 Every commit you build leaves something behind in `target/`: builds of the dependency versions
 you updated from, of toolchains you no longer use, and object files of earlier compiles. Cargo
