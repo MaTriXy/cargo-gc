@@ -1,7 +1,7 @@
 /**
  * The disk use chart, laid out like git-twig's: per project, its saving, then a bar for the
  * build directory after the last commit with plain Cargo and one with cargo gc, relative to
- * plain Cargo's. The size after a clean build sits by the project's name.
+ * plain Cargo's.
  */
 import { finalSizes, gib, saving, type Growth } from './growth.ts';
 import { esc } from './html.ts';
@@ -30,12 +30,12 @@ export function diskTable(
     return plainBytes === 0 ? 1 : gcBytes / plainBytes;
   }));
   const projects = runs.map((run) => {
-    const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
+    const { plainBytes, gcBytes } = finalSizes(run);
     const less = saving(run) * 100;
     const full = plainBytes * scale;
     return `<section class="project">
         <div class="project-heading">
-          <h3><a href="${esc(run.repo)}">${esc(run.project)}</a><small>first build ${gib(cleanBytes)}</small></h3>
+          <h3><a href="${esc(run.repo)}">${esc(run.project)}</a></h3>
           <span class="${less >= 0 ? 'less' : 'more'}">${Math.abs(less).toFixed(1)}% ${less >= 0 ? 'less' : 'more'}</span>
         </div>
         ${barRow('plain', 'cargo build', plainBytes, full)}

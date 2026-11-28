@@ -143,7 +143,6 @@ h1 {
 .disk-chart h3 { font-size: 15px; font-weight: 560; margin: 0; }
 .disk-chart h3 a { text-decoration: none; }
 .disk-chart h3 a:hover { text-decoration: underline; }
-.disk-chart h3 small { margin-left: 7px; font-size: 12px; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; }
 .less, .more { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .less { color: var(--rust); }
 .more { color: #8a6d3b; }

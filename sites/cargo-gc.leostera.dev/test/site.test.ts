@@ -52,14 +52,14 @@ test('each system has a chart, and every one of its runs is a project, with its 
     const projects = [...table.matchAll(/<section class="project">\s*<div class="project-heading">\s*<h3><a href="([^"]+)">/g)].map((m) => m[1]);
     expect(projects).toEqual(system.runs.map((run) => run.repo));
     for (const run of system.runs) {
-      const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
+      const { plainBytes, gcBytes } = finalSizes(run);
       const project = table.slice(table.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</section>')[0]!;
-      expect(project).toContain(`<small>first build ${gib(cleanBytes)}</small>`);
       expect(project).toContain(`<span class="less">${(saving(run) * 100).toFixed(1)}% less</span>`);
       expect(project).toMatch(new RegExp(`<div class="bar-row plain"><code>cargo build</code><svg[^]*?</svg><span>${gib(plainBytes)}</span></div>`));
       expect(project).toMatch(new RegExp(`<div class="bar-row gc"><code>cargo gc build</code><svg[^]*?</svg><span>${gib(gcBytes)}</span></div>`));
     }
     expect(table).toContain(`${system.label}, after ${system.setup.steps} builds`);
+    expect(table).not.toContain('first build');
     // How the runs were made is in bench/README, which the caption links; the page has no footnote.
     expect(table).not.toContain('footnote');
     for (const { machine, cores } of system.runs) {
