@@ -1,0 +1,100 @@
+name: cargo-gc
+description: Install cargo-gc, and optionally cache the build directory between runs while cargo gc keeps it small.
+author: leostera
+branding:
+  icon: trash-2
+  color: orange
+
+inputs:
+  cache-target:
+    description: >-
+      Restore the build directory from the newest cache this job saved, and save it again at the
+      end of the job. Run Cargo through `cargo gc` so what is saved has been collected.
+    default: "false"
+  target-dir:
+    description: The build directory to cache, relative to the workspace.
+    default: target
+  cache-key:
+    description: A prefix that separates caches, such as the toolchain or the job's matrix entry.
+    default: ""
+  keep:
+    description: Sets CARGO_GC_KEEP for later steps, the generations an unused artifact is kept.
+    default: ""
+  max-size:
+    description: Sets CARGO_GC_MAX_SIZE for later steps, like 4G, above which the oldest generations go.
+    default: ""
+
+outputs:
+  version:
+    description: The installed `cargo-gc --version`.
+    value: ${{ steps.installed.outputs.version }}
+  restored:
+    description: Whether cache-target restored a build directory from an earlier run.
+    value: ${{ steps.restored.outputs.restored }}
+
+runs:
+  using: composite
+  steps:
+    - id: source
+      shell: bash
+      run: |
+        # The action's own sources, hashed: a ref like @main moves, so it cannot key the binary.
+        cd "$GITHUB_ACTION_PATH"
+        python=$(command -v python3 || command -v python)
+        hash=$("$python" - <<'EOF'
+        import hashlib, pathlib
+        digest = hashlib.sha256()
+        files = [pathlib.Path("Cargo.toml"), pathlib.Path("Cargo.lock"), pathlib.Path(".cargo/config.toml")]
+        files += sorted(p for p in pathlib.Path("crates").rglob("*") if p.is_file() and "target" not in p.parts)
+        for path in files:
+            if path.exists():
+                digest.update(path.as_posix().encode() + b"\0" + path.read_bytes())
+        print(digest.hexdigest()[:16])
+        EOF
+        )
+        root="$RUNNER_TOOL_CACHE/cargo-gc/$hash"
+        # Windows wants its own separators in PATH.
+        if command -v cygpath >/dev/null; then root=$(cygpath -w "$root"); fi
+        echo "hash=$hash" >> "$GITHUB_OUTPUT"
+        echo "root=$root" >> "$GITHUB_OUTPUT"
+    - id: binary
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.source.outputs.root }}
+        key: cargo-gc-bin-${{ runner.os }}-${{ runner.arch }}-${{ steps.source.outputs.hash }}
+    - if: steps.binary.outputs.cache-hit != 'true'
+      shell: bash
+      # From the action's directory, so its .cargo/config.toml applies and the project's does not.
+      working-directory: ${{ github.action_path }}
+      run: cargo install --locked --path crates/cargo-gc --root "${{ steps.source.outputs.root }}"
+    - id: installed
+      shell: bash
+      run: |
+        echo "${{ steps.source.outputs.root }}/bin" >> "$GITHUB_PATH"
+        version=$("${{ steps.source.outputs.root }}/bin/cargo-gc" --version)
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "$version"
+    - shell: bash
+      env:
+        KEEP: ${{ inputs.keep }}
+        MAX_SIZE: ${{ inputs.max-size }}
+      run: |
+        if [ -n "$KEEP" ]; then echo "CARGO_GC_KEEP=$KEEP" >> "$GITHUB_ENV"; fi
+        if [ -n "$MAX_SIZE" ]; then echo "CARGO_GC_MAX_SIZE=$MAX_SIZE" >> "$GITHUB_ENV"; fi
+    # Cache keys cannot be overwritten, so every run saves under its own key, and restores the
+    # newest one with the same prefix. cargo gc keeps each saved build directory collected.
+    - id: target
+      if: inputs.cache-target == 'true'
+      uses: actions/cache@v4
+      with:
+        path: ${{ inputs.target-dir }}
+        key: cargo-gc-target-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ inputs.cache-key }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: cargo-gc-target-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ inputs.cache-key }}-
+    - id: restored
+      shell: bash
+      env:
+        TARGET_DIR: ${{ inputs.target-dir }}
+        ENABLED: ${{ inputs.cache-target }}
+      run: |
+        if [ "$ENABLED" = true ] && [ -d "$TARGET_DIR" ]; then restored=true; else restored=false; fi
+        echo "restored=$restored" >> "$GITHUB_OUTPUT"

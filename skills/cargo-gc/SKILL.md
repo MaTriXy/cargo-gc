@@ -44,6 +44,20 @@ error, and it does not change the command's exit code.
 - `--max-size 20G` also removes the oldest generations while a profile directory is over 20G.
   It never removes the newest generation.
 
+## In GitHub Actions
+
+Install it with the action, and run Cargo through it in later steps:
+
+```yaml
+- uses: leostera/cargo-gc@main
+  with:
+    cache-target: true # cache target/ between runs, collected by cargo gc
+- run: cargo gc test --locked
+```
+
+`max-size` (like `4G`) also caps each profile directory; `cache-key` separates matrix entries
+that share a job. Do not also cache `target/` with another action.
+
 ## Know what it does not do
 
 - It collects one build directory: the workspace's, as `cargo metadata` reports it (`target/`

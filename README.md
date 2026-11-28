@@ -73,6 +73,25 @@ Options go before the Cargo command; everything after it is Cargo's.
 | `-n, --dry-run` | Show what would be removed; change nothing. | |
 | `-v, --verbose` | List every artifact removed. | |
 
+## GitHub Actions
+
+```yaml
+- uses: actions/checkout@v4
+- uses: leostera/cargo-gc@main
+  with:
+    cache-target: true # restore target/ from this job's last run, save it at the end
+    max-size: 4G       # optional: also cap each profile directory
+- run: cargo gc test --locked
+```
+
+The action builds cargo-gc on the first run for each runner OS and caches the binary. With
+`cache-target`, each run restores the newest build directory the job saved, and saves its own
+when the job succeeds. Run Cargo through `cargo gc`, and the cache stays the size of what
+recent runs used instead of growing with every dependency bump. Give matrix entries or
+toolchains that share a job their own `cache-key`, and point `target-dir` elsewhere if the
+build directory is not `target`. If you also use Swatinem/rust-cache, set its
+`cache-targets: false`, as it caches and prunes `target/` its own way.
+
 ## How it works
 
 **Which units a build uses.** While planning a build, Cargo checks every unit in the graph,

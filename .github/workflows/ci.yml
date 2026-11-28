@@ -35,6 +35,36 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./scripts/check-windows-binary.ps1 target/release/cargo-gc.exe
+  # The action, used the way another repository would: install, then cargo gc in a project
+  # whose build directory it caches.
+  action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - id: gc
+        uses: ./
+        with:
+          cache-target: true
+          target-dir: ${{ runner.temp }}/demo/target
+          max-size: 1G
+      - name: cargo gc runs from PATH, with the settings the action exported
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          echo "${{ steps.gc.outputs.version }}, restored: ${{ steps.gc.outputs.restored }}"
+          test "$CARGO_GC_MAX_SIZE" = 1G
+          test "$(cargo gc --version)" = "${{ steps.gc.outputs.version }}"
+          # A restored cache brings demo/target back, so initialize in place.
+          mkdir -p demo && cd demo
+          [ -f Cargo.toml ] || cargo init --quiet --vcs none --name demo
+          cargo gc build 2>&1 | tee build.log
+          cargo gc --dry-run 2>&1 | tee collect.log
+          grep -q "target" collect.log
   msrv:
     runs-on: ubuntu-latest
     steps:

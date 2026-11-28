@@ -23,3 +23,6 @@ The first version.
 - Both build directory layouts: `build/<package>/<hash>/` (Cargo 1.100 and newer) and
   `.fingerprint/`, `deps/`, `build/<package>-<hash>/` (older Cargo).
 - macOS, Linux and Windows.
+- A GitHub Action, `leostera/cargo-gc@main`, that installs cargo-gc (building it once per
+  runner OS, then from its cache), and can cache the build directory between runs while cargo gc
+  keeps it collected.
