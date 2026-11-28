@@ -15,9 +15,11 @@ function size(kind: 'clean' | 'plain' | 'gc', bytes: number, plainBytes: number)
   return `<td class="size ${kind}"><span>${gib(bytes)}</span>${bar(kind, plainBytes === 0 ? 0 : bytes / plainBytes)}</td>`;
 }
 
+/** One system's table; the page shows one at a time, and site.js switches between them. */
 export function diskTable(
   runs: Growth[],
   caption: { heading: string; note: string; href: string; footnote: string },
+  shown: { platform: string; hidden: boolean } = { platform: 'mac', hidden: false },
 ): string {
   const rows = runs.map((run) => {
     const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
@@ -30,7 +32,7 @@ export function diskTable(
         <td class="${less >= 0 ? 'less' : 'more'}">${Math.abs(less).toFixed(1)}%${less >= 0 ? '' : ' more'}</td>
       </tr>`;
   });
-  return `<figure class="disk-chart">
+  return `<figure class="disk-chart" data-platform="${esc(shown.platform)}"${shown.hidden ? ' hidden' : ''}>
     <figcaption><h2>${esc(caption.heading)}</h2><a href="${esc(caption.href)}">${esc(caption.note)}</a></figcaption>
     <table>
       <colgroup><col class="project"><col><col><col><col class="less-col"></colgroup>

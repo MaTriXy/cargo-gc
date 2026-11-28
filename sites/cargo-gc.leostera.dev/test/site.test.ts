@@ -5,21 +5,28 @@ import {
   COMMITS,
   finalSizes,
   gib,
-  growths,
+  largestSaving,
   parseGrowth,
-  readmeTable,
+  PLATFORMS,
+  platformRuns,
+  platforms,
+  readmeTables,
   saving,
-  setup,
   sharedSetup,
   SOURCES,
   staysNearClean,
 } from '../src/growth.ts';
-import { claim, TAGLINE } from '../src/landing.ts';
+import { description, TAGLINE } from '../src/landing.ts';
+import { favicon } from '../src/mark.ts';
 import { brewInstall, brewTap, installCommand, onboardPrompt } from '../src/onboarding.ts';
 import { handle } from '../src/worker.ts';
 
 const repoFile = (path: string) => readFile(new URL(`../../../${path}`, import.meta.url), 'utf8');
 const results = JSON.parse(await repoFile(SOURCES[0]!.path));
+const page = await handle(new Request('https://x/'))!.text();
+const [mac] = platforms;
+/** A system's table, as the page has it. */
+const figure = (id: string) => page.slice(page.indexOf(`<figure class="disk-chart" data-platform="${id}"`)).split('</figure>')[0]!;
 
 test('the page onboards an agent from llms.txt and copies a real install command', async () => {
   const response = handle(new Request('https://cargo-gc.leostera.dev/'))!;
@@ -36,40 +43,93 @@ test('the page onboards an agent from llms.txt and copies a real install command
   expect(page).not.toMatch(/<script>|<style>| style="/);
 });
 
-test('every published run is a row of the table, with its sizes and saving', async () => {
-  const page = await handle(new Request('https://x/'))!.text();
-  const rows = [...page.matchAll(/<tr>\s*<th scope="row"><a href="([^"]+)">/g)].map((m) => m[1]);
-  expect(rows).toEqual(growths.map((run) => run.repo));
-  for (const run of growths) {
-    const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
-    const row = page.slice(page.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</tr>')[0]!;
-    expect(row).toContain(`<td class="size clean"><span>${gib(cleanBytes)}</span>`);
-    expect(row).toContain(`<td class="size plain"><span>${gib(plainBytes)}</span>`);
-    expect(row).toContain(`<td class="size gc"><span>${gib(gcBytes)}</span>`);
-    expect(row).toContain(`<td class="less">${(saving(run) * 100).toFixed(1)}%</td>`);
+test('each system has a table, and every one of its runs is a row, with its sizes and saving', () => {
+  expect(platforms.map((p) => p.label)).toEqual(['macOS', 'Linux', 'Windows']);
+  for (const system of platforms) {
+    const table = figure(system.id);
+    const rows = [...table.matchAll(/<tr>\s*<th scope="row"><a href="([^"]+)">/g)].map((m) => m[1]);
+    expect(rows).toEqual(system.runs.map((run) => run.repo));
+    for (const run of system.runs) {
+      const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
+      const row = table.slice(table.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</tr>')[0]!;
+      expect(row).toContain(`<td class="size clean"><span>${gib(cleanBytes)}</span>`);
+      expect(row).toContain(`<td class="size plain"><span>${gib(plainBytes)}</span>`);
+      expect(row).toContain(`<td class="size gc"><span>${gib(gcBytes)}</span>`);
+      expect(row).toContain(`<td class="less">${(saving(run) * 100).toFixed(1)}%</td>`);
+    }
+    expect(table).toContain(`${system.label}, after ${system.setup.steps} commits`);
+    expect(table).toContain(`on ${system.machine}.`);
+    for (const { machine, cores } of system.runs) {
+      expect(system.machine).toContain(
+        system.id === 'windows' ? `a virtual machine with ${cores} CPUs on an ${machine}` : `an ${machine} with ${cores} CPUs`,
+      );
+    }
+    // Largest build directory first.
+    const sizes = system.runs.map((run) => finalSizes(run).plainBytes);
+    expect(sizes).toEqual([...sizes].sort((a, b) => b - a));
   }
-  expect(page).toContain(`after ${setup.steps} commits`);
 });
 
-test('the headline is the first run in numbers, and the tagline holds for every run', async () => {
-  const page = await handle(new Request('https://x/'))!.text();
-  const { cleanBytes, plainBytes, gcBytes } = finalSizes(growths[0]!);
-  expect(claim).toBe(
-    `Building ${growths[0]!.project}'s last ${setup.steps} commits takes target/ from ${gib(cleanBytes)} to ${gib(plainBytes)}. Through cargo gc, it stays at ${gib(gcBytes)}, with no extra rebuilds.`,
-  );
-  expect(page).toContain(`<strong>${gib(plainBytes)}</strong>`);
-  expect(page).toContain(`<strong>${gib(gcBytes)}</strong>, with no extra rebuilds`);
+test('without its script the page shows macOS; the switch says which system each saving is from', () => {
+  expect(page.match(/<figure class="disk-chart" data-platform="[a-z]+">/g)).toEqual([
+    '<figure class="disk-chart" data-platform="mac">',
+  ]);
+  for (const system of platforms) {
+    expect(page).toContain(
+      `<button type="button" data-platform="${system.id}" data-saving="${largestSaving(system.runs)}" aria-label="${system.label}" title="${system.label}" aria-pressed="${system === mac}">`,
+    );
+  }
   expect(page).toContain(`<p class="tagline">${TAGLINE}</p>`);
-  // "near the size of a clean build": nearer it than plain Cargo's, in every published run.
-  for (const run of growths) expect([run.project, staysNearClean(run)]).toEqual([run.project, true]);
+  expect(page).toContain(`<p class="description">${description(`<span class="saving">${largestSaving(mac!.runs)}</span>`)}</p>`);
+  expect(description('89')).toBe(
+    'With cargo-gc, your agents can continuously build your cargo projects and use up to 89% less space on disk. Imagine all the builds you could now run!',
+  );
+});
+
+test('the README says what every run shows: target/ stays nearer a clean build than plain Cargo', () => {
+  for (const run of platforms.flatMap((p) => p.runs)) {
+    expect([run.source, staysNearClean(run)]).toEqual([run.source, true]);
+  }
+});
+
+test('the headline saving is the largest, rounded down, and a run from another system is refused', () => {
+  const run = (plainBytes: number, gcBytes: number) => ({
+    ...mac!.runs[0]!,
+    points: [{ ...mac!.runs[0]!.points[0]!, plainBytes, gcBytes }],
+  });
+  expect(largestSaving([run(1000, 432), run(1000, 900)])).toBe(56); // 56.8% never reads as 57%
+  expect(largestSaving([])).toBe(0);
+  expect(() => platformRuns({ ...PLATFORMS[1]!, sources: [SOURCES[0]!] })).toThrow(
+    `${SOURCES[0]!.path} ran on ${mac!.runs[0]!.os}, not Linux`,
+  );
+});
+
+test('links preview with the card in public/og.png', async () => {
+  expect(page).toContain('<meta property="og:image" content="https://cargo-gc.leostera.dev/og.png">');
+  expect(page).toContain('<meta name="twitter:card" content="summary_large_image">');
+  const png = await readFile(new URL('../public/og.png', import.meta.url));
+  expect([...png.subarray(1, 4)].map((c) => String.fromCharCode(c)).join('')).toBe('PNG');
+  expect(png.readUInt32BE(16)).toBe(1200);
+  expect(png.readUInt32BE(20)).toBe(630);
+});
+
+test('the favicon is the mark, and the switch has its icons', async () => {
+  expect(await repoFile('sites/cargo-gc.leostera.dev/public/favicon.svg')).toBe(favicon());
+  for (const icon of ['apple', 'linux', 'windows']) {
+    expect(await repoFile(`sites/cargo-gc.leostera.dev/public/${icon}.svg`)).toContain('<svg');
+  }
+  // The animated mark is drawn in the page, as the CSS animates its parts.
+  for (const part of ['mark-box', 'mark-face happy', 'mark-face strain', 'mark-face relief', 'mark-puff left', 'mark-glint']) {
+    expect(page).toContain(`class="${part}"`);
+  }
 });
 
 test('bars are relative to plain Cargo, and a run that grew is shown as more', () => {
   const run = (cleanBytes: number, plainBytes: number, gcBytes: number) => ({
-    ...growths[0]!,
+    ...mac!.runs[0]!,
     points: [
-      { ...growths[0]!.points[0]!, plainBytes: cleanBytes },
-      { ...growths[0]!.points[0]!, plainBytes, gcBytes },
+      { ...mac!.runs[0]!.points[0]!, plainBytes: cleanBytes },
+      { ...mac!.runs[0]!.points[0]!, plainBytes, gcBytes },
     ],
   });
   const caption = { heading: 'Disk use', note: 'n', href: '/', footnote: 'f' };
@@ -104,7 +164,7 @@ test('results the page cannot trust are refused, not drawn', () => {
 });
 
 test('runs that one caption cannot describe are refused', () => {
-  const base = growths[0]!;
+  const base = mac!.runs[0]!;
   expect(() => sharedSetup([base, { ...base, source: 'other.json', keep: base.keep + 1 }])).toThrow(
     'other.json was run differently',
   );
@@ -137,7 +197,7 @@ test('only GET and HEAD reach the pages, and assets fall through', async () => {
 });
 
 test('the README has the results table the data gives (bun run readme-table)', async () => {
-  expect(await repoFile('README.md')).toContain(readmeTable(growths));
+  expect(await repoFile('README.md')).toContain(readmeTables(platforms));
 });
 
 test('the README and llms.txt install with what Formula/cargo-gc.rb provides', async () => {

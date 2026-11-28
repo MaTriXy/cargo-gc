@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- public/og.png, the page's link preview: bun run og. No numbers, so it never goes stale. -->
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    display: flex; align-items: center; justify-content: center; gap: 64px;
+    background: #f6f4ee; color: #2b2722; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  img { width: 300px; height: 300px; }
+  h1 { margin: 0; font-size: 128px; letter-spacing: -6px; line-height: 1; }
+  p { margin: 22px 0 0; font-size: 34px; color: #6d665d; letter-spacing: -0.5px; max-width: 640px; line-height: 1.3; }
+</style>
+<img src="../public/favicon.svg" alt="">
+<div><h1>cargo-gc</h1><p>Autocompactable ./target dir for cargo projects</p></div>

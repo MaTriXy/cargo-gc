@@ -1,7 +1,7 @@
 /**
  * The benchmarks the page shows: a build directory as a project's commits are built one after
- * another, with plain Cargo and with cargo gc. Read from bench/results, as bench/target-growth.ts
- * wrote them with `--commits all`. Add a run to SOURCES to publish it.
+ * another, with plain Cargo and with cargo gc, on each operating system. Read from bench/results,
+ * as bench/target-growth.ts wrote them with `--commits all`. Add a run to PLATFORMS to publish it.
  */
 import nushell from '../../../bench/results/2026-11-27-nushell-commits.json' with { type: 'json' };
 import starship from '../../../bench/results/2026-11-28-starship-commits.json' with { type: 'json' };
@@ -10,20 +10,78 @@ import just from '../../../bench/results/2026-11-27-just-commits.json' with { ty
 import bat from '../../../bench/results/2026-11-27-bat-commits.json' with { type: 'json' };
 import ripgrep from '../../../bench/results/2026-11-28-ripgrep-commits.json' with { type: 'json' };
 import fd from '../../../bench/results/2026-11-28-fd-commits.json' with { type: 'json' };
+import nushellLinux from '../../../bench/results/2026-11-28-nushell-commits-linux.json' with { type: 'json' };
+import starshipLinux from '../../../bench/results/2026-11-28-starship-commits-linux.json' with { type: 'json' };
+import deltaLinux from '../../../bench/results/2026-11-28-delta-commits-linux.json' with { type: 'json' };
+import justLinux from '../../../bench/results/2026-11-28-just-commits-linux.json' with { type: 'json' };
+import batLinux from '../../../bench/results/2026-11-28-bat-commits-linux.json' with { type: 'json' };
+import ripgrepLinux from '../../../bench/results/2026-11-28-ripgrep-commits-linux.json' with { type: 'json' };
+import fdLinux from '../../../bench/results/2026-11-28-fd-commits-linux.json' with { type: 'json' };
+import deltaWindows from '../../../bench/results/2026-11-28-delta-commits-windows.json' with { type: 'json' };
+import batWindows from '../../../bench/results/2026-11-28-bat-commits-windows.json' with { type: 'json' };
+import justWindows from '../../../bench/results/2026-11-28-just-commits-windows.json' with { type: 'json' };
+import ripgrepWindows from '../../../bench/results/2026-11-28-ripgrep-commits-windows.json' with { type: 'json' };
+import fdWindows from '../../../bench/results/2026-11-28-fd-commits-windows.json' with { type: 'json' };
 
 /** How many consecutive commits every published run is shown after. */
 export const COMMITS = 50;
 
-/** The published runs, largest build directory first. The page's headline is the first. */
-export const SOURCES: { path: string; json: unknown }[] = [
-  { path: 'bench/results/2026-11-27-nushell-commits.json', json: nushell },
-  { path: 'bench/results/2026-11-28-starship-commits.json', json: starship },
-  { path: 'bench/results/2026-11-28-delta-commits.json', json: delta },
-  { path: 'bench/results/2026-11-27-just-commits.json', json: just },
-  { path: 'bench/results/2026-11-27-bat-commits.json', json: bat },
-  { path: 'bench/results/2026-11-28-ripgrep-commits.json', json: ripgrep },
-  { path: 'bench/results/2026-11-28-fd-commits.json', json: fd },
+export type Platform = 'mac' | 'linux' | 'windows';
+
+/** The published runs of each operating system; the page sorts them by plain Cargo's size. */
+export const PLATFORMS: {
+  id: Platform;
+  label: string;
+  os: string;
+  /** Whether the runs were in a virtual machine, which their results do not record. */
+  virtual?: boolean;
+  sources: { path: string; json: unknown }[];
+}[] = [
+  {
+    id: 'mac',
+    label: 'macOS',
+    os: 'darwin',
+    sources: [
+      { path: 'bench/results/2026-11-27-nushell-commits.json', json: nushell },
+      { path: 'bench/results/2026-11-28-starship-commits.json', json: starship },
+      { path: 'bench/results/2026-11-28-delta-commits.json', json: delta },
+      { path: 'bench/results/2026-11-27-just-commits.json', json: just },
+      { path: 'bench/results/2026-11-27-bat-commits.json', json: bat },
+      { path: 'bench/results/2026-11-28-ripgrep-commits.json', json: ripgrep },
+      { path: 'bench/results/2026-11-28-fd-commits.json', json: fd },
+    ],
+  },
+  {
+    id: 'linux',
+    label: 'Linux',
+    os: 'linux',
+    sources: [
+      { path: 'bench/results/2026-11-28-nushell-commits-linux.json', json: nushellLinux },
+      { path: 'bench/results/2026-11-28-starship-commits-linux.json', json: starshipLinux },
+      { path: 'bench/results/2026-11-28-delta-commits-linux.json', json: deltaLinux },
+      { path: 'bench/results/2026-11-28-just-commits-linux.json', json: justLinux },
+      { path: 'bench/results/2026-11-28-bat-commits-linux.json', json: batLinux },
+      { path: 'bench/results/2026-11-28-ripgrep-commits-linux.json', json: ripgrepLinux },
+      { path: 'bench/results/2026-11-28-fd-commits-linux.json', json: fdLinux },
+    ],
+  },
+  {
+    id: 'windows',
+    label: 'Windows',
+    os: 'win32',
+    virtual: true,
+    sources: [
+      { path: 'bench/results/2026-11-28-delta-commits-windows.json', json: deltaWindows },
+      { path: 'bench/results/2026-11-28-bat-commits-windows.json', json: batWindows },
+      { path: 'bench/results/2026-11-28-just-commits-windows.json', json: justWindows },
+      { path: 'bench/results/2026-11-28-ripgrep-commits-windows.json', json: ripgrepWindows },
+      { path: 'bench/results/2026-11-28-fd-commits-windows.json', json: fdWindows },
+    ],
+  },
 ];
+
+/** Every published run's results, whichever system ran it. */
+export const SOURCES = PLATFORMS.flatMap((platform) => platform.sources);
 
 export interface Point {
   step: number;
@@ -44,6 +102,10 @@ export interface Growth {
   keep: number;
   cargo: string;
   machine: string;
+  /** Logical CPUs, as Node's os module counts them. */
+  cores: number;
+  /** As Node's os module names it, with the release and architecture: `darwin 25.1.0 arm64`. */
+  os: string;
   points: Point[];
 }
 
@@ -66,7 +128,8 @@ export function parseGrowth(json: unknown, source: string, commits: number = COM
     typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : fail(`${what} is not a count`);
 
   const results = object(json, 'the results');
-  if (results.schemaVersion !== 2) fail(`schemaVersion ${String(results.schemaVersion)} is not 2`);
+  if (results.schemaVersion !== 2 && results.schemaVersion !== 3)
+    fail(`schemaVersion ${String(results.schemaVersion)} is not 2 or 3`);
   const config = object(results.config, 'config');
   if (config.commits !== 'all') fail(`it replays ${String(config.commits)} commits, not all of them`);
   const provenance = object(results.provenance, 'provenance');
@@ -98,11 +161,43 @@ export function parseGrowth(json: unknown, source: string, commits: number = COM
     keep: count(config.keep, 'config.keep'),
     cargo: string(provenance.cargo, 'provenance.cargo'),
     machine: string(machine.cpu, 'provenance.machine.cpu'),
+    cores: count(machine.cores, 'provenance.machine.cores'),
+    os: string(machine.os, 'provenance.machine.os'),
     points,
   };
 }
 
-export const growths = SOURCES.map(({ path, json }) => parseGrowth(json, path));
+export interface PlatformRuns {
+  id: Platform;
+  label: string;
+  /** Where the runs ran, as a reader would say it: `an Apple M4 Pro with 12 CPUs`, and others'. */
+  machine: string;
+  runs: Growth[];
+  setup: ReturnType<typeof sharedSetup>;
+}
+
+/** A system's runs, or an error if one of them ran on another system. */
+export function platformRuns(platform: (typeof PLATFORMS)[number]): PlatformRuns {
+  const runs = platform.sources
+    .map(({ path, json }) => parseGrowth(json, path))
+    .sort((a, b) => finalSizes(b).plainBytes - finalSizes(a).plainBytes);
+  for (const run of runs) {
+    if (run.os.split(' ')[0] !== platform.os) throw new Error(`${run.source} ran on ${run.os}, not ${platform.label}`);
+  }
+  const machines = [
+    ...new Set(
+      runs.map((run) =>
+        platform.virtual
+          ? `a virtual machine with ${run.cores} CPUs on an ${run.machine}`
+          : `an ${run.machine} with ${run.cores} CPUs`,
+      ),
+    ),
+  ].sort();
+  const machine = machines.length < 2 ? (machines[0] ?? '') : `${machines.slice(0, -1).join(', ')} and ${machines.at(-1)}`;
+  return { id: platform.id, label: platform.label, machine, runs, setup: sharedSetup(runs) };
+}
+
+export const platforms = PLATFORMS.map(platformRuns);
 
 /** What every published run shares, so one caption describes them all; an error if they differ. */
 export function sharedSetup(runs: Growth[]): { steps: number; command: string; profile: string; keep: number } {
@@ -117,7 +212,6 @@ export function sharedSetup(runs: Growth[]): { steps: number; command: string; p
   return setup;
 }
 
-export const setup = sharedSetup(growths);
 
 /**
  * The sizes after the last commit shown, and the clean build's: plain Cargo's build directory after
@@ -144,8 +238,19 @@ export function gib(bytes: number): string {
   return `${(bytes / 2 ** 30).toFixed(1)} GiB`;
 }
 
-/** The README's results table, from the same runs. */
-export function readmeTable(runs: Growth[]): string {
+/** The largest saving in whole percent, rounded down so it never overstates. */
+export function largestSaving(runs: Growth[]): number {
+  return runs.length === 0 ? 0 : Math.floor(Math.max(...runs.map(saving)) * 100);
+}
+
+/** The README's results, a table per system, from the same runs. */
+export function readmeTables(systems: PlatformRuns[]): string {
+  return systems
+    .map(({ label, machine, runs }) => `**${label}**, on ${machine}:\n\n${readmeTable(runs)}`)
+    .join('\n\n');
+}
+
+function readmeTable(runs: Growth[]): string {
   const rows = runs.map((run) => {
     const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
     return `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${(saving(run) * 100).toFixed(1)}% | [data](${run.source}) |`;

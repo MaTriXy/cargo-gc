@@ -9,7 +9,8 @@
     "test": "bun test",
     "readme-table": "bun scripts/readme-table.ts",
     "build": "cf build",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "og": "bunx playwright@1.65.1 screenshot --channel chrome --viewport-size '1200, 630' scripts/og.html public/og.png"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.0-beta.v.17",
