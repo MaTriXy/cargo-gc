@@ -60,7 +60,6 @@ const GLINT = `<path class="mark-glint" d="M86 8C86.9 12.6 88.4 14.1 93 15C88.4 
 /** The page's mark, with the parts site.css animates. */
 export function animatedMark(size: number): string {
   return `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 96 96" fill="none" overflow="visible" aria-hidden="true">
-<ellipse class="mark-shadow" cx="48" cy="84" rx="30" ry="3.5" fill="#2b2722" fill-opacity=".12"/>
 ${PUFFS}
 <g class="mark-box">${BOX}${face('happy', HAPPY)}${face('strain', STRAIN)}${face('relief', RELIEF)}</g>
 ${GLINT}

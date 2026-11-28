@@ -35,9 +35,8 @@ code, pre { font-family: var(--mono); }
 .mark { display: block; margin: 4px auto 8px; overflow: visible; }
 
 /* The box wiggles and grows as builds pile up, then compacts itself with relief: 8s, mostly at rest. */
-.mark-box, .mark-shadow, .mark-puff, .mark-glint { transform-box: view-box; }
+.mark-box, .mark-puff, .mark-glint { transform-box: view-box; }
 .mark-box { transform-origin: 48px 80px; animation: box-life 8s ease-in-out infinite; }
-.mark-shadow { transform-origin: 48px 84px; animation: shadow-life 8s ease-in-out infinite; }
 .mark-face.happy { animation: face-happy 8s linear infinite; }
 .mark-face.strain { opacity: 0; animation: face-strain 8s linear infinite; }
 .mark-face.relief { opacity: 0; animation: face-relief 8s linear infinite; }
@@ -56,12 +55,6 @@ code, pre { font-family: var(--mono); }
   49% { transform: scale(1.14, 0.78); }
   54% { transform: scale(0.94, 1.07); }
   59% { transform: scale(1.03, 0.97); }
-  64%, 100% { transform: none; }
-}
-@keyframes shadow-life {
-  0%, 12% { transform: none; }
-  45% { transform: scaleX(1.3); }
-  49% { transform: scaleX(1.2); }
   64%, 100% { transform: none; }
 }
 @keyframes face-happy { 0%, 21% { opacity: 1; } 22%, 79% { opacity: 0; } 80%, 100% { opacity: 1; } }
