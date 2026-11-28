@@ -199,8 +199,9 @@ fingerprint, and rebuilds whatever is missing.
   never while Cargo is building in it. Each unit is moved out in one rename, its fingerprint
   first, so Cargo never sees half a unit.
 - Only units and incremental caches it recognizes are touched, and inside units it keeps,
-  only object files of earlier rustc invocations: never uplifted binaries, `target/doc`, or
-  anything else in `target/`.
+  only object files of earlier rustc invocations: never uplifted binaries, `target/doc`,
+  scratch directories such as the `target/tmp` that tests write, or anything else in
+  `target/`.
 - What cargo-gc knows is kept in `<profile>/.cargo-gc/`. If that is lost or unreadable,
   cargo-gc starts over: it adopts what is on disk and removes nothing until it has seen
   generations of its own.

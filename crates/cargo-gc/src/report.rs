@@ -50,7 +50,7 @@ impl Printer {
                     Why::Outdated => "built from versions no Cargo.lock has, or another toolchain".to_owned(),
                     Why::ExtraCache => "more caches than its crate's units".to_owned(),
                 };
-                self.status(status, &format!("{} ({}, {last_used})", removal.artifact, human_bytes(removal.bytes)));
+                self.status(status, &format!("{} ({}, {last_used})", removal.artifact, size(removal.bytes)));
             }
             for set in &report.superseded {
                 let status = if report.dry_run { "Would remove" } else { "Removing" };
@@ -124,6 +124,11 @@ pub fn human_bytes(bytes: u64) -> String {
     if unit == 0 { format!("{bytes}B") } else { format!("{value:.1}{}", UNITS[unit]) }
 }
 
+/// An artifact's size, or `empty`: Cargo can leave a unit's directory with nothing allocated in it.
+fn size(bytes: u64) -> String {
+    if bytes == 0 { "empty".to_owned() } else { human_bytes(bytes) }
+}
+
 /// `path` relative to the current directory when it is inside it.
 fn display(path: &Path) -> String {
     let relative = env::current_dir().ok().and_then(|cwd| {
@@ -151,6 +156,12 @@ mod tests {
         assert_eq!(human_bytes(512), "512B");
         assert_eq!(human_bytes(1536), "1.5KiB");
         assert_eq!(human_bytes(3 << 29), "1.5GiB");
+    }
+
+    #[test]
+    fn an_artifact_with_nothing_allocated_is_empty() {
+        assert_eq!(size(0), "empty");
+        assert_eq!(size(1), "1B");
     }
 
     #[test]
