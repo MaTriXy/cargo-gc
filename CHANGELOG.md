@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.1] — 2026-11-28
+
 The first version.
 
 - `cargo gc <command>` runs any Cargo command with its output, colors, progress bar and exit
@@ -20,13 +22,13 @@ The first version.
 - Object files that later rustc invocations superseded are removed from the units that stay:
   on macOS, debug builds keep every compile's object files, so editing and rebuilding grew a
   build directory without bound.
-- Removal only ever costs a rebuild: only recognized units and incremental caches go, only
-  while cargo-gc holds Cargo's locks on the profile directory, one rename per unit,
-  fingerprint first.
+- Removal only ever costs a rebuild: only recognized units, incremental caches and superseded
+  object files go, only while cargo-gc holds Cargo's locks on the profile directory, one
+  rename per unit, fingerprint first.
 - Both build directory layouts: `build/<package>/<hash>/` (Cargo 1.100 and newer) and
   `.fingerprint/`, `deps/`, `build/<package>-<hash>/` (older Cargo).
 - macOS, Linux and Windows, with Cargo 1.89 and newer: CI runs the integration tests against
   Cargo 1.89 too.
 - A GitHub Action, `leostera/cargo-gc@main`, that installs cargo-gc (building it once per
-  runner OS, then from its cache), and can cache the build directory between runs while cargo gc
-  keeps it collected.
+  runner OS, then from its cache), and can cache the build directory between runs while
+  cargo gc keeps it collected.
