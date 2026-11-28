@@ -23,6 +23,6 @@ class CargoGc < Formula
 
   test do
     # A HEAD build's version is HEAD-<commit>, so match any release number.
-    assert_match(/^cargo-gc \d+\.\d+\.\d+$/, shell_output("#{bin}/cargo-gc --version"))
+    assert_match(/^cargo-gc \d+\.\d+$/, shell_output("#{bin}/cargo-gc --version"))
   end
 end

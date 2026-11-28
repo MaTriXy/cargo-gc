@@ -6,8 +6,8 @@ import sys
 
 
 def release_notes(changelog: str, version: str) -> str:
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
-        raise ValueError("expected a stable semantic version")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+", version):
+        raise ValueError("expected a release version, X.Y: cargo-gc has no patch versions")
     heading = re.compile(r"^## \[" + re.escape(version) + r"\] — .+$", re.MULTILINE)
     matches = list(heading.finditer(changelog))
     if len(matches) != 1:

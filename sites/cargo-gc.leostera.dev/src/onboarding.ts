@@ -22,7 +22,7 @@ You are setting cargo-gc up for the person you work with. Make the smallest chan
 
 ## Check
 
-Run \`cargo gc --version\`. If it prints \`cargo-gc 0.1.0\` or newer, skip to Set up.
+Run \`cargo gc --version\`. If it prints \`cargo-gc 0.1\` or newer, skip to Set up.
 
 ## Install
 

@@ -43,7 +43,7 @@ fn main() {
             return;
         }
         Ok(Parsed::Version) => {
-            println!("cargo-gc {}", env!("CARGO_PKG_VERSION"));
+            println!("cargo-gc {}", cli::RELEASE);
             return;
         }
         Ok(Parsed::Run(invocation)) => invocation,

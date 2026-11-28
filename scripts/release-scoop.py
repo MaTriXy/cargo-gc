@@ -8,8 +8,8 @@ import sys
 
 
 def manifest(version: str, directory: pathlib.Path) -> str:
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
-        raise SystemExit("expected a stable semantic version")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+", version):
+        raise SystemExit("expected a release version, X.Y: cargo-gc has no patch versions")
     name = f"cargo-gc-v{version}-x86_64-pc-windows-msvc.zip"
     checksum = hashlib.sha256((directory / name).read_bytes()).hexdigest()
     return json.dumps(

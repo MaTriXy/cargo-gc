@@ -179,8 +179,18 @@ pub fn parse_size(text: &str) -> Result<u64, UsageError> {
     Ok(bytes as u64)
 }
 
+/// The release this is, as `--version` prints it: `0.1`. Releases have no patch versions, so
+/// the crate's version is always `<release>.0`, which a test checks.
+pub const RELEASE: &str = concat!(env!("CARGO_PKG_VERSION_MAJOR"), ".", env!("CARGO_PKG_VERSION_MINOR"));
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_release_is_the_crate_version_without_its_patch_zero() {
+        assert_eq!(format!("{RELEASE}.0"), env!("CARGO_PKG_VERSION"));
+        assert_eq!(env!("CARGO_PKG_VERSION_PRE"), "");
+    }
+
     use super::*;
 
     fn args(list: &[&str]) -> Vec<OsString> {

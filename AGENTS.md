@@ -6,6 +6,8 @@ directory generationally afterwards. macOS, Linux and Windows: the platform-spec
 Check Windows locally with `cargo clippy --target x86_64-pc-windows-msvc` from a rustup
 toolchain; CI runs the tests there.
 Integration: direct to main, after local tests. Do not publish or tag releases without confirmation.
+Releases are X.Y (v0.1, v0.2), never patch versions: Cargo.toml holds X.Y.0, and
+`cargo-gc --version` prints X.Y.
 Use Twig for sibling working checkouts (`git twig add -b <branch> ../<dir> HEAD`).
 
 Run cargo fmt --all --check, cargo clippy --workspace --all-targets -- -D warnings,

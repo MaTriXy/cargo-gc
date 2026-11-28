@@ -79,7 +79,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts -p 'test_*.py'
-      - run: python3 scripts/check-release-version.py "$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')"
+      # Release X.Y has its workspace at X.Y.0: this fails for a patch version.
+      - run: python3 scripts/check-release-version.py "$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"].removesuffix(".0"))')"
   bench:
     runs-on: ubuntu-latest
     steps:

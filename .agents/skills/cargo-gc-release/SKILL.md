@@ -15,7 +15,8 @@ Read AGENTS.md, .github/workflows/{ci,release}.yml and scripts/ before acting.
 
 ## 1. Scope
 
-- Choose the version with the owner: `VERSION=X.Y.Z`, `TAG=vX.Y.Z`.
+- Choose the version with the owner: `VERSION=X.Y`, `TAG=vX.Y`. Releases are 0.1, 0.2 and so
+  on, never patch versions; Cargo.toml holds `X.Y.0`, and `cargo-gc --version` prints `X.Y`.
 - Work in the real main clone (`~/Developer/github.com/leostera/cargo-gc/main`), clean and
   equal to fresh origin/main. Ship what is on main; do not invent fixes.
 - `gh release list` and `git tag -l` must not have the tag yet. crates.io is not a channel:
@@ -24,20 +25,20 @@ Read AGENTS.md, .github/workflows/{ci,release}.yml and scripts/ before acting.
 
 ## 2. Prepare
 
-- Set `[workspace.package] version` in Cargo.toml and run `cargo check` so Cargo.lock follows.
-- Move Unreleased in CHANGELOG.md into `## [X.Y.Z] — YYYY-MM-DD`, leaving an empty
-  `## Unreleased`. `python3 scripts/release-notes.py X.Y.Z` must print it.
-- Update every install instruction together: the README, skills/cargo-gc/SKILL.md if it
-  changed, and the website's onboarding (sites/cargo-gc.leostera.dev/src/onboarding.ts),
-  which after the first release can offer the Scoop bucket and the release archives, and
-  drop `--HEAD` from `brew install`: until then Formula/cargo-gc.rb only builds main, and
-  the release replaces it with one that installs the archives. Change the site's tests with it.
-- Run `python3 scripts/check-release-version.py X.Y.Z`.
+- Set `[workspace.package] version` in Cargo.toml to `X.Y.0` and run `cargo check` so
+  Cargo.lock follows.
+- Move Unreleased in CHANGELOG.md into `## [X.Y] — YYYY-MM-DD`, leaving an empty
+  `## Unreleased`. `python3 scripts/release-notes.py X.Y` must print it.
+- Run `python3 scripts/check-release-version.py X.Y`.
+- Leave the install instructions alone until the release is published (step 7): before the
+  first release, Formula/cargo-gc.rb only builds main, and the site's tests require `--HEAD`
+  until the publish job commits the formula that installs the archives.
 
 ## 3. Validate and integrate
 
 Run what CI runs: fmt, strict clippy, workspace tests, the integration tests against Cargo
-1.99 (flat layout), the 1.89 build, `python3 -m unittest discover -s scripts`, the bench
+1.99 (flat layout) and 1.89 (the oldest Cargo, which logs units from another module), the
+1.89 build, `python3 -m unittest discover -s scripts`, the bench
 typecheck and the site's typecheck, tests and build. Commit, push main, and wait for the
 exact commit's CI to pass on macOS, Linux and Windows.
 
@@ -79,6 +80,10 @@ the latest stable release, and that its tag is the commit you tested.
 - `HOMEBREW_NO_AUTO_UPDATE=1 brew tap leostera/cargo-gc https://github.com/leostera/cargo-gc`
   then `brew fetch --formula leostera/cargo-gc/cargo-gc`. Do not replace the owner's
   installed cargo-gc without asking.
+- Then update every install instruction together: the README, skills/cargo-gc/SKILL.md if it
+  changed, and the website's onboarding (sites/cargo-gc.leostera.dev/src/onboarding.ts):
+  drop `--HEAD` from `brew install`, and offer the Scoop bucket and the release archives.
+  Change the site's tests with them, and wait for CI on that commit.
 
 ## 8. Deploy the website
 

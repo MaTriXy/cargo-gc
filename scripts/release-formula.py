@@ -14,8 +14,8 @@ TARGETS = [
 
 
 def formula(version: str, directory: pathlib.Path) -> str:
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
-        raise SystemExit("expected a stable semantic version")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+", version):
+        raise SystemExit("expected a release version, X.Y: cargo-gc has no patch versions")
     stanzas = {}
     for target in TARGETS:
         name = f"cargo-gc-v{version}-{target}.tar.gz"
@@ -68,7 +68,7 @@ def formula(version: str, directory: pathlib.Path) -> str:
 
   test do
     # A HEAD build's version is HEAD-<commit>, so match any release number.
-    assert_match(/^cargo-gc \\d+\\.\\d+\\.\\d+$/, shell_output("#{{bin}}/cargo-gc --version"))
+    assert_match(/^cargo-gc \\d+\\.\\d+$/, shell_output("#{{bin}}/cargo-gc --version"))
   end
 end
 '''
