@@ -159,8 +159,6 @@ h1 {
 .bar.clean { fill: #d7d1c6; }
 .bar.plain { fill: var(--plain); }
 .bar.gc { fill: var(--rust); }
-.footnote { text-wrap: pretty; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.footnote code { font-size: 12px; }
 
 footer { padding: 32px 0 calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 13px; color: var(--faint); }
 footer a { text-decoration: none; }

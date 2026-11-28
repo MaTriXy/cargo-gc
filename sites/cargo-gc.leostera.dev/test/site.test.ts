@@ -59,7 +59,8 @@ test('each system has a table, and every one of its runs is a row, with its size
       expect(row).toContain(`<td class="less">${(saving(run) * 100).toFixed(1)}%</td>`);
     }
     expect(table).toContain(`${system.label}, after ${system.setup.steps} commits`);
-    expect(table).toContain(`on ${system.machine}.`);
+    // How the runs were made is in bench/README, which the caption links; the page has no footnote.
+    expect(table).not.toContain('footnote');
     for (const { machine, cores } of system.runs) {
       expect(system.machine).toContain(
         system.id === 'windows' ? `a virtual machine with ${cores} CPUs on an ${machine}` : `an ${machine} with ${cores} CPUs`,
@@ -135,7 +136,7 @@ test('bars are relative to plain Cargo, and a run that grew is shown as more', (
       { ...mac!.runs[0]!.points[0]!, plainBytes, gcBytes },
     ],
   });
-  const caption = { heading: 'Disk use', note: 'n', href: '/', footnote: 'f' };
+  const caption = { heading: 'Disk use', note: 'n', href: '/' };
   const html = diskTable([run(200, 1000, 250)], caption);
   expect(html).toContain('<rect class="bar clean" width="20.00"');
   expect(html).toContain('<rect class="bar plain" width="100.00"');

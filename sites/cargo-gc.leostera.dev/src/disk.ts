@@ -18,7 +18,7 @@ function size(kind: 'clean' | 'plain' | 'gc', bytes: number, plainBytes: number)
 /** One system's table; the page shows one at a time, and site.js switches between them. */
 export function diskTable(
   runs: Growth[],
-  caption: { heading: string; note: string; href: string; footnote: string },
+  caption: { heading: string; note: string; href: string },
   shown: { platform: string; hidden: boolean } = { platform: 'mac', hidden: false },
 ): string {
   const rows = runs.map((run) => {
@@ -41,6 +41,5 @@ export function diskTable(
       ${rows.join('\n      ')}
       </tbody>
     </table>
-    <p class="footnote">${caption.footnote}</p>
   </figure>`;
 }

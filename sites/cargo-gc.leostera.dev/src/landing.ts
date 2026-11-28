@@ -36,7 +36,6 @@ const tables = platforms
         heading: 'Disk use',
         note: `${p.label}, after ${p.setup.steps} commits`,
         href: `${REPO}/blob/main/bench/README.md`,
-        footnote: `<code>target/debug</code> after building each project's last ${p.setup.steps} commits one at a time, oldest first, on ${esc(p.machine)}. Clean build: the first of them, from scratch. At every commit, both compiled the same crates.`,
       },
       { platform: p.id, hidden: p !== first },
     ),
