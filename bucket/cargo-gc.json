@@ -1,0 +1,17 @@
+{
+    "version": "0.1",
+    "description": "Generational garbage collection for Cargo build directories",
+    "homepage": "https://cargo-gc.leostera.dev",
+    "license": "MIT",
+    "notes": [
+        "cargo-gc runs the Cargo on your PATH, such as rustup's.",
+        "Put `cargo gc` in front of any Cargo command: `cargo gc build`, `cargo gc test`."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-x86_64-pc-windows-msvc.zip",
+            "hash": "38ccb1ade65ba7f39e1538358c5346f8815cdb8bee2835e8c186083ceb7976a9"
+        }
+    },
+    "bin": "cargo-gc.exe"
+}
