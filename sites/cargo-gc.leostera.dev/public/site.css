@@ -136,10 +136,11 @@ h1 {
 .disk-chart h3 { font-size: 15px; font-weight: 560; margin: 0; }
 .disk-chart h3 a { text-decoration: none; }
 .disk-chart h3 a:hover { text-decoration: underline; }
-.less, .more { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.less, .more, .none { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .less { color: var(--rust); }
 .more { color: #8a6d3b; }
-.bar-row { display: grid; grid-template-columns: 120px 1fr 64px; align-items: center; gap: 10px; }
+.none { color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 76px; align-items: center; gap: 10px; }
 .bar-row + .bar-row { margin-top: 4px; }
 .bar-row code { font-family: var(--mono); font-size: 13px; color: #625b52; white-space: nowrap; }
 .bar-row > span { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; color: #554e46; white-space: nowrap; }
@@ -161,10 +162,10 @@ footer a:hover { text-decoration: underline; }
   .marks { gap: 4px; }
   .marks img { width: 18px; height: 18px; }
   .disk-chart { padding: 16px; }
-  .bar-row { grid-template-columns: 112px 1fr 58px; gap: 8px; }
+  .bar-row { grid-template-columns: 110px 1fr 70px; gap: 8px; }
   .bar-row code { font-size: 12.5px; }
   .bar-row > span { font-size: 13.5px; }
-  .disk-chart h3, .less, .more { font-size: 14px; }
+  .disk-chart h3, .less, .more, .none { font-size: 14px; }
   .tagline { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {

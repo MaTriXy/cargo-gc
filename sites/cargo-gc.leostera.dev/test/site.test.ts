@@ -15,6 +15,7 @@ import {
   readmeTables,
   saving,
   sharedSetup,
+  SHOWN,
   SOURCES,
   staysNearClean,
 } from '../src/growth.ts';
@@ -54,7 +55,14 @@ test('each system has a chart, and every one of its runs is a project, with its 
     for (const run of system.runs) {
       const { plainBytes, gcBytes } = finalSizes(run);
       const project = table.slice(table.indexOf(`<a href="${run.repo}">${run.project}</a>`)).split('</section>')[0]!;
-      expect(project).toContain(`<span class="less">${(saving(run) * 100).toFixed(1)}% less</span>`);
+      const percent = saving(run) * 100;
+      expect(project).toContain(
+        Math.abs(percent) < 0.05
+          ? '<span class="none">no saving</span>'
+          : percent > 0
+            ? `<span class="less">${percent.toFixed(1)}% less</span>`
+            : `<span class="more">${(-percent).toFixed(1)}% more</span>`,
+      );
       expect(project).toMatch(new RegExp(`<div class="bar-row plain"><code>cargo build</code><svg[^]*?</svg><span>${gib(plainBytes)}</span></div>`));
       expect(project).toMatch(new RegExp(`<div class="bar-row gc"><code>cargo gc build</code><svg[^]*?</svg><span>${gib(gcBytes)}</span></div>`));
     }
@@ -89,10 +97,14 @@ test('without its script the page shows macOS; the switch says which system each
   );
 });
 
-test('the README says what every run shows: target/ stays nearer a clean build than plain Cargo', () => {
-  for (const run of platforms.flatMap((p) => p.runs)) {
-    expect([run.source, staysNearClean(run)]).toEqual([run.source, true]);
-  }
+test("the README names every run whose target/ did not stay nearer a clean build than plain Cargo's", async () => {
+  const readme = await repoFile('README.md');
+  const saves = readme.slice(readme.indexOf('## How much it saves'), readme.indexOf('## Use'));
+  const after = saves.slice(saves.indexOf('<!-- /results -->'));
+  const runs = platforms.flatMap((p) => p.runs);
+  const grew = [...new Set(runs.filter((run) => !staysNearClean(run)).map((run) => run.project))];
+  expect(grew.length).toBeLessThan(runs.length / 2); // the README's "in most projects"
+  for (const project of grew) expect([project, after.includes(project)]).toEqual([project, true]);
 });
 
 test('the headline saving is the largest, rounded down, and a run from another system is refused', () => {
@@ -144,6 +156,8 @@ test('bars are relative to plain Cargo, and a run that grew is shown as more, fi
   expect(html).toContain('<span class="less">75.0% less</span>');
   const grew = diskTable([run(200, 1000, 250), run(200, 1000, 1100)], caption);
   expect(grew).toContain('<span class="more">10.0% more</span>');
+  // A saving that rounds to 0.0% either way is none, not "0.0% more".
+  expect(diskTable([run(200, 1000, 1000.4)], caption)).toContain('<span class="none">no saving</span>');
   // The run that grew fills its bar, and every bar is to the same scale.
   expect([...grew.matchAll(/<rect class="bar (\w+)" width="([\d.]+)"/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual([
     'plain 90.91', 'gc 22.73', 'plain 90.91', 'gc 100.00',
@@ -172,12 +186,25 @@ test('results the page cannot trust are refused, not drawn', () => {
   expect(() => parseGrowth(broken, path)).toThrow('plain.profileBytes');
 });
 
+test("the page and the README show each system's largest savings; bench/README lists every run", async () => {
+  const bench = await repoFile('bench/README.md');
+  for (const system of platforms) {
+    expect(system.runs.length).toBe(Math.min(SHOWN, system.all.length));
+    const worstShown = Math.min(...system.runs.map(saving));
+    for (const run of system.all.filter((run) => !system.runs.includes(run))) expect(saving(run)).toBeLessThanOrEqual(worstShown);
+    for (const run of system.all) expect(bench).toContain(`[data](${run.source.replace('bench/', '')})`);
+  }
+  expect(platforms.find((p) => p.id === 'mac')!.all.length).toBeGreaterThan(SHOWN);
+});
+
 test('runs that one caption cannot describe are refused', () => {
   const base = mac!.runs[0]!;
   expect(() => sharedSetup([base, { ...base, source: 'other.json', keep: base.keep + 1 }])).toThrow(
     'other.json was run differently',
   );
   expect(() => sharedSetup([])).toThrow('no benchmark runs');
+  // Another Cargo command is fine: bench/README says why a project needs it.
+  expect(sharedSetup([base, { ...base, source: 'other.json', command: 'build --locked --workspace' }]).keep).toBe(base.keep);
 });
 
 test('a caption with several machines says which projects ran on which', () => {

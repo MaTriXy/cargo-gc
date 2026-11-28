@@ -18,6 +18,14 @@ function barRow(kind: Kind, label: string, bytes: number, full: number): string 
   return `<div class="bar-row ${kind}"><code>${label}</code>${bar(kind, full === 0 ? 0 : bytes / full)}<span>${gib(bytes)}</span></div>`;
 }
 
+/** The saving by a project's name; one that rounds to 0.0% either way is no saving. */
+function savingLabel(percent: number): string {
+  if (Math.abs(percent) < 0.05) return '<span class="none">no saving</span>';
+  return percent > 0
+    ? `<span class="less">${percent.toFixed(1)}% less</span>`
+    : `<span class="more">${(-percent).toFixed(1)}% more</span>`;
+}
+
 /** One system's chart; the page shows one at a time, and site.js switches between them. */
 export function diskTable(
   runs: Growth[],
@@ -31,12 +39,11 @@ export function diskTable(
   }));
   const projects = runs.map((run) => {
     const { plainBytes, gcBytes } = finalSizes(run);
-    const less = saving(run) * 100;
     const full = plainBytes * scale;
     return `<section class="project">
         <div class="project-heading">
           <h3><a href="${esc(run.repo)}">${esc(run.project)}</a></h3>
-          <span class="${less >= 0 ? 'less' : 'more'}">${Math.abs(less).toFixed(1)}% ${less >= 0 ? 'less' : 'more'}</span>
+          ${savingLabel(saving(run) * 100)}
         </div>
         ${barRow('plain', 'cargo build', plainBytes, full)}
         ${barRow('gc', 'cargo gc build', gcBytes, full)}

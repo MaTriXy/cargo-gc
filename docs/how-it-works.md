@@ -85,6 +85,12 @@ reads the fingerprint of every unit. Any build that compiles something hides it.
 
 ## Limitations
 
+- A git dependency that moves to a new commit at the same version is not outdated by
+  `Cargo.lock`, which lists the same name and version: its earlier builds stay until no build
+  in the last `--keep` generations used them.
+- Incremental caches of crates still in use stay, one for each build cargo-gc keeps; in
+  codex's run on Linux they grew from 8.4 to 42.6 GiB.
+
 - On Windows, programs that `cargo run` and `cargo test` start see a pipe for stderr, not a
   console, and `--max-size` counts file lengths rather than allocated space.
 - It relies on the wording of one Cargo debug log line. If a Cargo release changes it,

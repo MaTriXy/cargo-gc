@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T15:10:08.470Z",
+  "question": "How big does debug/ get across meilisearch's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "meilisearch",
+    "repo": "https://github.com/meilisearch/meilisearch",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench/fix",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5c5b2ec592ab098dff82594b9a0d0692de6e742e",
+      "dirty": false
+    },
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/meilisearch/meilisearch",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "aaaf7ae3970534351698e6f7ccf4780cceacd357",
+      "committedAt": "2026-10-08T14:31:01Z",
+      "subject": "Merge pull request #6674 from meilisearch/fix-flaky-tests",
+      "changes": null,
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 160.121927584,
+        "profileBytes": 12129722368,
+        "incrementalBytes": 2644357120,
+        "units": 860
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 155.627850625,
+        "profileBytes": 12102930432,
+        "incrementalBytes": 2625216512,
+        "units": 860
+      }
+    },
+    {
+      "step": 2,
+      "commit": "9d3365c81607e17ec9df1473f97d5dc9109bb1c4",
+      "committedAt": "2026-10-08T15:18:50Z",
+      "subject": "Merge pull request #6675 from meilisearch/update-version-v1.55.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 75.50242362499999,
+        "profileBytes": 16980037632,
+        "incrementalBytes": 5182435328,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 85.20415375,
+        "profileBytes": 12114763776,
+        "incrementalBytes": 2635907072,
+        "units": 860
+      }
+    },
+    {
+      "step": 3,
+      "commit": "420ff1362801adb58c938aec89700e8f7e32e566",
+      "committedAt": "2026-10-12T08:45:13Z",
+      "subject": "Merge pull request #6676 from meilisearch/update-ranking-score-threshold-doc",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.91933400000003,
+        "profileBytes": 17525972992,
+        "incrementalBytes": 5722714112,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.65369766700006,
+        "profileBytes": 12683939840,
+        "incrementalBytes": 3205083136,
+        "units": 860
+      }
+    },
+    {
+      "step": 4,
+      "commit": "731937cf5231e3e9ebbb858b94f65f9469b0f494",
+      "committedAt": "2026-10-13T13:15:39Z",
+      "subject": "Merge pull request #6679 from meilisearch/fix-embedder-leftovers",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 32.721304917000005,
+        "profileBytes": 18459807744,
+        "incrementalBytes": 6529499136,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 32.512779916999975,
+        "profileBytes": 13475192832,
+        "incrementalBytes": 3996270592,
+        "units": 860
+      }
+    },
+    {
+      "step": 5,
+      "commit": "dae34d0eae213ba1edaa46519f344f9beca5df23",
+      "committedAt": "2026-10-14T15:57:33Z",
+      "subject": "Merge pull request #6571 from itsamine27/optimize_next_function",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.43194199999992,
+        "profileBytes": 18627842048,
+        "incrementalBytes": 6357798912,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.838148042000014,
+        "profileBytes": 13315342336,
+        "incrementalBytes": 3822477312,
+        "units": 860
+      }
+    },
+    {
+      "step": 6,
+      "commit": "d427ec2478e727629fa7dd7ef7d632cfb2f0bf79",
+      "committedAt": "2026-10-15T07:44:39Z",
+      "subject": "Merge pull request #6684 from meilisearch/disallow-ai-contributions",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.853283292000066,
+        "profileBytes": 18620297216,
+        "incrementalBytes": 6350233600,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.527122250000016,
+        "profileBytes": 13306761216,
+        "incrementalBytes": 3813896192,
+        "units": 860
+      }
+    },
+    {
+      "step": 7,
+      "commit": "541dd6e94c5d6101684610b1af1b50c5aa4e2915",
+      "committedAt": "2026-10-15T15:01:07Z",
+      "subject": "Merge pull request #6681 from meilisearch/give-up-embeddings",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 80.34630895800004,
+        "profileBytes": 19786588160,
+        "incrementalBytes": 7324094464,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 69.43996666699996,
+        "profileBytes": 14271168512,
+        "incrementalBytes": 4786077696,
+        "units": 860
+      }
+    },
+    {
+      "step": 8,
+      "commit": "451f092da1c5352c92b757508d1a1aeefb88bb19",
+      "committedAt": "2026-10-19T16:39:28Z",
+      "subject": "Merge pull request #6692 from meilisearch/docs/readme-geo-aeo-update",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.98734079200006,
+        "profileBytes": 19777589248,
+        "incrementalBytes": 6735519744,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.36949870800006,
+        "profileBytes": 13701660672,
+        "incrementalBytes": 4216569856,
+        "units": 860
+      }
+    },
+    {
+      "step": 9,
+      "commit": "820d4ec8acb803a3895b29e8b7f2cfd867a125aa",
+      "committedAt": "2026-10-20T07:56:31Z",
+      "subject": "Merge pull request #6678 from meilisearch/fix/openapi-request-body-rendering",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 58.94482958399993,
+        "profileBytes": 20915441664,
+        "incrementalBytes": 7334817792,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 66.49961645800003,
+        "profileBytes": 14289793024,
+        "incrementalBytes": 4802433024,
+        "units": 860
+      }
+    },
+    {
+      "step": 10,
+      "commit": "d274f237574416854bcf3028aa4a93c05a560884",
+      "committedAt": "2026-10-20T15:26:29Z",
+      "subject": "Merge pull request #6649 from meilisearch/sampling-for-facet-distribution",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 93.431812042,
+        "profileBytes": 22132502528,
+        "incrementalBytes": 7416053760,
+        "units": 892
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 72.98886591699998,
+        "profileBytes": 14376054784,
+        "incrementalBytes": 4887048192,
+        "units": 860
+      }
+    },
+    {
+      "step": 11,
+      "commit": "8b7c2172b9bf8be7d05f09d7174a8c15449a2c1d",
+      "committedAt": "2026-10-21T08:07:33Z",
+      "subject": "Merge pull request #6672 from meilisearch/dependabot/cargo/rustls-0.23.45",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 126.64644583299989,
+        "profileBytes": 28919345152,
+        "incrementalBytes": 9939156992,
+        "units": 943
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 141.4934751249999,
+        "profileBytes": 12139724800,
+        "incrementalBytes": 2649681920,
+        "units": 860
+      }
+    },
+    {
+      "step": 12,
+      "commit": "7b6f9f39bd91b04d4551673780cfeb31cb3f5e7b",
+      "committedAt": "2026-10-22T13:56:04Z",
+      "subject": "Merge pull request #6687 from meilisearch/better-db-opening",
+      "changes": {
+        "files": 45,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 88.56810079200007,
+        "profileBytes": 33381339136,
+        "incrementalBytes": 12224311296,
+        "units": 965
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 92.44563945899996,
+        "profileBytes": 12212973568,
+        "incrementalBytes": 2708189184,
+        "units": 865
+      }
+    },
+    {
+      "step": 13,
+      "commit": "47567abc0e7e86b9f561ef2dbe9fd9764c6955d8",
+      "committedAt": "2026-10-26T09:01:45Z",
+      "subject": "Merge pull request #6697 from meilisearch/update-version-v1.56.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 87.34073529199999,
+        "profileBytes": 38267031552,
+        "incrementalBytes": 14771392512,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 88.82398070900003,
+        "profileBytes": 12174815232,
+        "incrementalBytes": 2674388992,
+        "units": 865
+      }
+    },
+    {
+      "step": 14,
+      "commit": "3429b35005e5b116c888da75f4ff482b2af47856",
+      "committedAt": "2026-10-26T15:10:08Z",
+      "subject": "Merge pull request #6698 from meilisearch/fix-debian-ci",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.520989166999936,
+        "profileBytes": 38695522304,
+        "incrementalBytes": 15209103360,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.184209917000029,
+        "profileBytes": 12615397376,
+        "incrementalBytes": 3111481344,
+        "units": 865
+      }
+    },
+    {
+      "step": 15,
+      "commit": "9bbe2813f55fb856d1d710470a8020240c292e32",
+      "committedAt": "2026-10-26T16:29:04Z",
+      "subject": "Merge pull request #6689 from meilisearch/reduce-flaky-iterations",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.6936707919999,
+        "profileBytes": 38667497472,
+        "incrementalBytes": 15181058048,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.274379583000206,
+        "profileBytes": 12606382080,
+        "incrementalBytes": 3091148800,
+        "units": 865
+      }
+    },
+    {
+      "step": 16,
+      "commit": "5ec13cf578494a771e2239a8cee1ca6be0e042a5",
+      "committedAt": "2026-10-28T09:27:44Z",
+      "subject": "Merge pull request #6695 from meilisearch/fix-filter-memory-and-time",
+      "changes": {
+        "files": 23,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 77.0136191250002,
+        "profileBytes": 40503099392,
+        "incrementalBytes": 17017262080,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 88.86820958300005,
+        "profileBytes": 14437003264,
+        "incrementalBytes": 4923940864,
+        "units": 865
+      }
+    },
+    {
+      "step": 17,
+      "commit": "64bbe61fb5524a5187c146ec3a4be1158d278875",
+      "committedAt": "2026-10-28T14:32:43Z",
+      "subject": "Merge pull request #6703 from meilisearch/avoid-mul-overflow",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 45.609389583000215,
+        "profileBytes": 40931106816,
+        "incrementalBytes": 16268017664,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 47.14591833399981,
+        "profileBytes": 13671948288,
+        "incrementalBytes": 4145905664,
+        "units": 865
+      }
+    },
+    {
+      "step": 18,
+      "commit": "b4e8ddf7aeef383185a68a32e01eaa2be1fb037e",
+      "committedAt": "2026-10-28T16:18:43Z",
+      "subject": "Merge pull request #6567 from meilisearch/dependabot/github_actions/mislav/bump-homebrew-formula-action-4.2",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 34.4265830000001,
+        "profileBytes": 40900317184,
+        "incrementalBytes": 15929786368,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.257322416000068,
+        "profileBytes": 13366112256,
+        "incrementalBytes": 3827679232,
+        "units": 865
+      }
+    },
+    {
+      "step": 19,
+      "commit": "4f04b8e1ac914dd2ab1f0b255f13ad9260ab6a74",
+      "committedAt": "2026-10-28T16:42:53Z",
+      "subject": "Merge pull request #6569 from meilisearch/dependabot/github_actions/actions/setup-node-7.0.0",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.291367874999997,
+        "profileBytes": 40872943616,
+        "incrementalBytes": 15916204032,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.80437958399998,
+        "profileBytes": 13339889664,
+        "incrementalBytes": 3813847040,
+        "units": 865
+      }
+    },
+    {
+      "step": 20,
+      "commit": "ef98c47fd91a869d2957f1f6e8c91a8e55a16afc",
+      "committedAt": "2026-10-28T16:48:45Z",
+      "subject": "Merge pull request #6570 from meilisearch/dependabot/github_actions/actions/setup-python-7.0.0",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.937634583000094,
+        "profileBytes": 40872972288,
+        "incrementalBytes": 15916212224,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.603931292000226,
+        "profileBytes": 13341642752,
+        "incrementalBytes": 3815600128,
+        "units": 865
+      }
+    },
+    {
+      "step": 21,
+      "commit": "df02dbad02d08f5594b6116d8f9682c4b82948b2",
+      "committedAt": "2026-10-29T09:01:52Z",
+      "subject": "Merge pull request #6700 from meilisearch/fix-ignored-nested-fields-mk2",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.423858291999906,
+        "profileBytes": 41348124672,
+        "incrementalBytes": 16277762048,
+        "units": 997
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.686702249999623,
+        "profileBytes": 13658193920,
+        "incrementalBytes": 4159381504,
+        "units": 865
+      }
+    },
+    {
+      "step": 22,
+      "commit": "8ba42cd4ed889d7970e8368dcd9892562bd6ad66",
+      "committedAt": "2026-10-29T10:55:34Z",
+      "subject": "Merge pull request #6706 from meilisearch/dependabot/cargo/rustls-0.23.46",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 137.95665395799978,
+        "profileBytes": 48105877504,
+        "incrementalBytes": 18757836800,
+        "units": 1046
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 136.06598308299994,
+        "profileBytes": 12173676544,
+        "incrementalBytes": 2674065408,
+        "units": 865
+      }
+    },
+    {
+      "step": 23,
+      "commit": "ba0774ff7d4ea6fe8116d40da843326b001c58e5",
+      "committedAt": "2026-10-29T14:24:20Z",
+      "subject": "Merge pull request #6568 from meilisearch/dependabot/github_actions/actions/checkout-7.0.1",
+      "changes": {
+        "files": 15,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 41.45556779200025,
+        "profileBytes": 48537735168,
+        "incrementalBytes": 19187187712,
+        "units": 1046
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.17885300000012,
+        "profileBytes": 12606205952,
+        "incrementalBytes": 3106594816,
+        "units": 865
+      }
+    },
+    {
+      "step": 24,
+      "commit": "3a8f3f3586282c0ca96581a937fa3114cfd44b68",
+      "committedAt": "2026-10-29T14:59:36Z",
+      "subject": "Merge pull request #6699 from mavrodikomsd-eng/clamp-snapshot-remove-tasks-map-size",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.789100500000176,
+        "profileBytes": 48610775040,
+        "incrementalBytes": 19261554688,
+        "units": 1046
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.651535625000019,
+        "profileBytes": 12680720384,
+        "incrementalBytes": 3179978752,
+        "units": 865
+      }
+    },
+    {
+      "step": 25,
+      "commit": "421053d3f573efb3c1e5d857efb4e0408e599fd3",
+      "committedAt": "2026-11-02T08:42:36Z",
+      "subject": "Merge pull request #6709 from meilisearch/update-version-v1.56.1",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 74.41620458299992,
+        "profileBytes": 53536313344,
+        "incrementalBytes": 21855420416,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 84.01876854200009,
+        "profileBytes": 12200017920,
+        "incrementalBytes": 2696589312,
+        "units": 865
+      }
+    },
+    {
+      "step": 26,
+      "commit": "33da0a523f1c074a168471924f25e8ff5aa1638b",
+      "committedAt": "2026-11-02T09:14:40Z",
+      "subject": "Merge pull request #6712 from meilisearch/dependabot/github_actions/docker/build-push-action-7.4.0",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.336487833000254,
+        "profileBytes": 53942308864,
+        "incrementalBytes": 22261415936,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.25459654199984,
+        "profileBytes": 12634824704,
+        "incrementalBytes": 3131396096,
+        "units": 865
+      }
+    },
+    {
+      "step": 27,
+      "commit": "eca7616eb3a1e7527cbeef3d7d1712c28fd2f3a2",
+      "committedAt": "2026-11-02T09:36:26Z",
+      "subject": "Merge pull request #6714 from meilisearch/dependabot/github_actions/docker/login-action-4.7.0",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.988454208000098,
+        "profileBytes": 53919186944,
+        "incrementalBytes": 22238273536,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.805195334000047,
+        "profileBytes": 12613578752,
+        "incrementalBytes": 3110150144,
+        "units": 865
+      }
+    },
+    {
+      "step": 28,
+      "commit": "60b534ae1f0954f73ac37c1e62602d309a6dfb14",
+      "committedAt": "2026-11-02T09:45:01Z",
+      "subject": "Merge pull request #6705 from meilisearch/engprod-2955-rust189-alpine322-is-using-outdated-ca-certificate-packages",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.781001459000166,
+        "profileBytes": 53918220288,
+        "incrementalBytes": 22237286400,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.04657687500026,
+        "profileBytes": 12601372672,
+        "incrementalBytes": 3097944064,
+        "units": 865
+      }
+    },
+    {
+      "step": 29,
+      "commit": "87f5c2cdb3728eb8cce24c2159039415415cc49e",
+      "committedAt": "2026-11-02T10:30:51Z",
+      "subject": "Merge pull request #6713 from meilisearch/dependabot/github_actions/actions/download-artifact-8.0.2",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.545538042000029,
+        "profileBytes": 53918244864,
+        "incrementalBytes": 22237290496,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.811394915999845,
+        "profileBytes": 12601434112,
+        "incrementalBytes": 3098005504,
+        "units": 865
+      }
+    },
+    {
+      "step": 30,
+      "commit": "fccb3537c728d30cb52ef0fb4e00ce239713ec30",
+      "committedAt": "2026-11-02T11:00:40Z",
+      "subject": "Merge pull request #6711 from meilisearch/dependabot/github_actions/dart-lang/setup-dart-1.8.1",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.549285916999914,
+        "profileBytes": 53919203328,
+        "incrementalBytes": 22238228480,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.582349125000183,
+        "profileBytes": 12601364480,
+        "incrementalBytes": 3097935872,
+        "units": 865
+      }
+    },
+    {
+      "step": 31,
+      "commit": "c18c81973ad5d3e126f4583cdd16a9ec1719aa4a",
+      "committedAt": "2026-11-04T17:41:28Z",
+      "subject": "Merge pull request #6716 from meilisearch/chore/update-rails-tests",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.11532091600029,
+        "profileBytes": 53932343296,
+        "incrementalBytes": 22236442624,
+        "units": 1078
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.91702333300002,
+        "profileBytes": 12594036736,
+        "incrementalBytes": 3078778880,
+        "units": 865
+      }
+    },
+    {
+      "step": 32,
+      "commit": "b71fd6a5e275a65ddefe6556cf18f86b6fb14f52",
+      "committedAt": "2026-11-09T10:34:28Z",
+      "subject": "Merge pull request #6726 from meilisearch/update-version-v1.56.2",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 72.07839991599974,
+        "profileBytes": 58851831808,
+        "incrementalBytes": 24828993536,
+        "units": 1110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 89.05156149999983,
+        "profileBytes": 12168015872,
+        "incrementalBytes": 2668011520,
+        "units": 865
+      }
+    },
+    {
+      "step": 33,
+      "commit": "8c7bfcfa9bcff7083bcb5d184fa2a523a23884d8",
+      "committedAt": "2026-11-09T10:36:54Z",
+      "subject": "Merge pull request #6725 from meilisearch/remove-dbg-and-check-for-them",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 65.83177949999971,
+        "profileBytes": 60077039616,
+        "incrementalBytes": 26070949888,
+        "units": 1110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.748921792000065,
+        "profileBytes": 13445984256,
+        "incrementalBytes": 3947814912,
+        "units": 865
+      }
+    },
+    {
+      "step": 34,
+      "commit": "44a859369504cf84cfcdb7c87031c1b375566898",
+      "committedAt": "2026-11-10T12:13:18Z",
+      "subject": "Merge pull request #6715 from meilisearch/dsr-target",
+      "changes": {
+        "files": 11,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 56.60262375000026,
+        "profileBytes": 60877324288,
+        "incrementalBytes": 26646757376,
+        "units": 1110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 80.13519075000006,
+        "profileBytes": 14029549568,
+        "incrementalBytes": 4521680896,
+        "units": 865
+      }
+    },
+    {
+      "step": 35,
+      "commit": "4ef8a91f27ee6affff3f59bc46a9e07a2a761636",
+      "committedAt": "2026-11-10T15:39:16Z",
+      "subject": "Merge pull request #6718 from meilisearch/fix-homebrew-action-version-comment",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.295610708999913,
+        "profileBytes": 60848275456,
+        "incrementalBytes": 26039078912,
+        "units": 1110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.233344707999844,
+        "profileBytes": 13433966592,
+        "incrementalBytes": 3933437952,
+        "units": 865
+      }
+    },
+    {
+      "step": 36,
+      "commit": "c25aa858ba9caa5a19faf6958f43a170cc0b7ebc",
+      "committedAt": "2026-11-12T09:08:16Z",
+      "subject": "Merge pull request #6731 from meilisearch/fix-merge-issues",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 55.29518800000008,
+        "profileBytes": 61580390400,
+        "incrementalBytes": 26548076544,
+        "units": 1110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.42074787499988,
+        "profileBytes": 13928050688,
+        "incrementalBytes": 4427890688,
+        "units": 865
+      }
+    },
+    {
+      "step": 37,
+      "commit": "e9ab8c7b00fa9ba9f5ea91f8dbfaf57c17f96bfa",
+      "committedAt": "2026-11-12T15:59:20Z",
+      "subject": "Merge pull request #6735 from meilisearch/update-version-v1.57.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 93.40373483299976,
+        "profileBytes": 66444673024,
+        "incrementalBytes": 29092184064,
+        "units": 1142
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 84.36292066699966,
+        "profileBytes": 12172189696,
+        "incrementalBytes": 2649939968,
+        "units": 865
+      }
+    },
+    {
+      "step": 38,
+      "commit": "1b782653f25c6ff70084c1a510cd6d2608af458d",
+      "committedAt": "2026-11-12T17:00:54Z",
+      "subject": "Merge pull request #6734 from meilisearch/switch-macos-runner",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.905197833999992,
+        "profileBytes": 66884063232,
+        "incrementalBytes": 29530116096,
+        "units": 1142
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.557121708000079,
+        "profileBytes": 12578230272,
+        "incrementalBytes": 3056484352,
+        "units": 865
+      }
+    },
+    {
+      "step": 39,
+      "commit": "5c0ebb47293e9795bfb6206dee3229a144765910",
+      "committedAt": "2026-11-16T09:07:55Z",
+      "subject": "Merge pull request #6732 from meilisearch/improve-lmdb-licensing",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 27.346151541000232,
+        "profileBytes": 66844155904,
+        "incrementalBytes": 29491646464,
+        "units": 1142
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.522616124999708,
+        "profileBytes": 12553400320,
+        "incrementalBytes": 3031654400,
+        "units": 865
+      }
+    },
+    {
+      "step": 40,
+      "commit": "cdd2e6a7d04eaaf25c43de754d314c5aeb0e01e5",
+      "committedAt": "2026-11-16T10:47:36Z",
+      "subject": "Merge pull request #6739 from meilisearch/upgrade-rust-100",
+      "changes": {
+        "files": 9,
+        "lockfile": true,
+        "manifests": 6
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 167.57544037499977,
+        "profileBytes": 76374249472,
+        "incrementalBytes": 31982649344,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 140.26915916700008,
+        "profileBytes": 11864252416,
+        "incrementalBytes": 2532986880,
+        "units": 858
+      }
+    },
+    {
+      "step": 41,
+      "commit": "156b44e2c975b353f4d319011eb331baa9fa8560",
+      "committedAt": "2026-11-16T13:07:30Z",
+      "subject": "Merge pull request #6708 from meilisearch/setting-disable-word-position",
+      "changes": {
+        "files": 35,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 77.17270366600016,
+        "profileBytes": 77496963072,
+        "incrementalBytes": 31980888064,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 68.25414724999946,
+        "profileBytes": 11885035520,
+        "incrementalBytes": 2548809728,
+        "units": 858
+      }
+    },
+    {
+      "step": 42,
+      "commit": "8da741e275a2267df37db0ed174ee74086121c1b",
+      "committedAt": "2026-11-16T14:36:34Z",
+      "subject": "Merge pull request #6738 from meilisearch/upgrade-ubuntu",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.121081624999642,
+        "profileBytes": 77484916736,
+        "incrementalBytes": 31965184000,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.575431667000055,
+        "profileBytes": 11867353088,
+        "incrementalBytes": 2531127296,
+        "units": 858
+      }
+    },
+    {
+      "step": 43,
+      "commit": "d15a0866971def449e598fe65a8d076e61f3c4c4",
+      "committedAt": "2026-11-17T10:12:10Z",
+      "subject": "Merge pull request #6740 from meilisearch/fix-ngrams-in-typo-rr",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.11232245900016,
+        "profileBytes": 77575802880,
+        "incrementalBytes": 31945375744,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.71377424999979,
+        "profileBytes": 11857948672,
+        "incrementalBytes": 2512556032,
+        "units": 858
+      }
+    },
+    {
+      "step": 44,
+      "commit": "01794fd9078b40def7b1f46c9475d0281b1ddb02",
+      "committedAt": "2026-11-18T11:13:08Z",
+      "subject": "Merge pull request #6742 from meilisearch/readme-product-hunt-searchandising",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.395490291999653,
+        "profileBytes": 77551226880,
+        "incrementalBytes": 31920771072,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.547468333999626,
+        "profileBytes": 11836563456,
+        "incrementalBytes": 2493882368,
+        "units": 858
+      }
+    },
+    {
+      "step": 45,
+      "commit": "9a44a8e825f20a028f80d1c7f76ff2a146e743e7",
+      "committedAt": "2026-11-19T10:52:31Z",
+      "subject": "Merge pull request #6744 from meilisearch/fix-macos-ci-runner",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.736933416999877,
+        "profileBytes": 77550432256,
+        "incrementalBytes": 31925682176,
+        "units": 2000
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.317386250000448,
+        "profileBytes": 11829104640,
+        "incrementalBytes": 2492461056,
+        "units": 858
+      }
+    },
+    {
+      "step": 46,
+      "commit": "36dabf361a17c223e91cadc8ecf0378e90affc4b",
+      "committedAt": "2026-11-23T09:49:19Z",
+      "subject": "Merge pull request #6750 from meilisearch/update-version-v1.58.0",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 67.54646262499969,
+        "profileBytes": 82261139456,
+        "incrementalBytes": 34354982912,
+        "units": 2032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 79.25281620799936,
+        "profileBytes": 11868110848,
+        "incrementalBytes": 2532818944,
+        "units": 858
+      }
+    },
+    {
+      "step": 47,
+      "commit": "475b3218118dda11cfafc8332a2d5576d501cf4d",
+      "committedAt": "2026-11-24T14:43:47Z",
+      "subject": "Merge pull request #6733 from meilisearch/fix-latest-and-major-tags",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.485727457999253,
+        "profileBytes": 82239295488,
+        "incrementalBytes": 34323181568,
+        "units": 2032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.573405542000197,
+        "profileBytes": 11847659520,
+        "incrementalBytes": 2512367616,
+        "units": 858
+      }
+    },
+    {
+      "step": 48,
+      "commit": "9dbecfa0ac597316b5ed24c945d20b13369039be",
+      "committedAt": "2026-11-24T15:33:52Z",
+      "subject": "Merge pull request #6496 from 0xfandom/fix/6482-max-total-hits-metadata",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.272457333000377,
+        "profileBytes": 82247753728,
+        "incrementalBytes": 34333171712,
+        "units": 2032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.085071875000372,
+        "profileBytes": 11846029312,
+        "incrementalBytes": 2510737408,
+        "units": 858
+      }
+    },
+    {
+      "step": 49,
+      "commit": "78b61e06e7f861c762ccc231b6acf02cb96057f0",
+      "committedAt": "2026-11-26T08:10:57Z",
+      "subject": "Merge pull request #6751 from meilisearch/performance-distinct",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.65321975000016,
+        "profileBytes": 82613293056,
+        "incrementalBytes": 34325164032,
+        "units": 2032
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 48.084191957999955,
+        "profileBytes": 11859386368,
+        "incrementalBytes": 2523815936,
+        "units": 858
+      }
+    },
+    {
+      "step": 50,
+      "commit": "9fb6a904009c42a950c911592d96b0689e6f0c0e",
+      "committedAt": "2026-11-26T10:47:49Z",
+      "subject": "Merge pull request #6701 from meilisearch/failing-embedding-filter",
+      "changes": {
+        "files": 44,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 72.32237937500048,
+        "profileBytes": 87352532992,
+        "incrementalBytes": 36774617088,
+        "units": 2064
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 99.37172812500037,
+        "profileBytes": 11894652928,
+        "incrementalBytes": 2551496704,
+        "units": 858
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

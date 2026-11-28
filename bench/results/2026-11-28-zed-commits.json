@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T11:35:11.366Z",
+  "question": "How big does debug/ get across zed's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "zed",
+    "repo": "https://github.com/zed-industries/zed",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "ea2b627f3ad98e5359713beb165128365b7b09dc",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/zed-industries/zed",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "2acb26ac1acef02b535c7f64f5653439e1c747e2",
+      "committedAt": "2026-11-24T19:12:35Z",
+      "subject": "gpui: Make frame and input latency telemetry consistent across platforms (#67387)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 585.6082757500001,
+        "profileBytes": 21631696896,
+        "incrementalBytes": 8737320960,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 241.35195937499998,
+        "profileBytes": 21557907456,
+        "incrementalBytes": 8662286336,
+        "units": 1486
+      }
+    },
+    {
+      "step": 2,
+      "commit": "aa06397a1d88189b779b3c781c3e6835aa0cb888",
+      "committedAt": "2026-11-24T19:13:09Z",
+      "subject": "workspace: Keep pinned tabs when restoring past max_tabs (#67431)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 51.58496100000001,
+        "profileBytes": 22664200192,
+        "incrementalBytes": 8744415232,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 66.79419150000007,
+        "profileBytes": 21639864320,
+        "incrementalBytes": 8747110400,
+        "units": 1486
+      }
+    },
+    {
+      "step": 3,
+      "commit": "f614e6ed9ae658297be8d494e8a96b396a27d152",
+      "committedAt": "2026-11-24T19:40:24Z",
+      "subject": "sum_tree: Build an empty tree in one pass when an edit fills it (#67374)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 81.46872783300002,
+        "profileBytes": 24333320192,
+        "incrementalBytes": 8767156224,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 71.26059575000009,
+        "profileBytes": 21650612224,
+        "incrementalBytes": 8757047296,
+        "units": 1486
+      }
+    },
+    {
+      "step": 4,
+      "commit": "c016f436e60bfa5105de53837935e9de94eb0867",
+      "committedAt": "2026-11-24T19:41:38Z",
+      "subject": "markdown: Skip the window-wide refresh after parsing once the element is painted (#67255)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 75.23457879099995,
+        "profileBytes": 26111590400,
+        "incrementalBytes": 8752115712,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 77.00482887499989,
+        "profileBytes": 21640114176,
+        "incrementalBytes": 8746516480,
+        "units": 1486
+      }
+    },
+    {
+      "step": 5,
+      "commit": "0be6d5990f9f6e3917464603a99808502cc824af",
+      "committedAt": "2026-11-24T20:01:40Z",
+      "subject": "Remove deprecated `package.authors` from Cargo manifests (#67435)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.585652207999956,
+        "profileBytes": 25987465216,
+        "incrementalBytes": 8626229248,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.234213208000176,
+        "profileBytes": 21634322432,
+        "incrementalBytes": 8738217984,
+        "units": 1486
+      }
+    },
+    {
+      "step": 6,
+      "commit": "335d29c6d93bccf0814e52dd1445e13c5b204e57",
+      "committedAt": "2026-11-24T20:28:35Z",
+      "subject": "sandbox: Let embedders name the Windows sandbox launcher (#67437)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.47826754199993,
+        "profileBytes": 25999237120,
+        "incrementalBytes": 8635871232,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.75282133399998,
+        "profileBytes": 21533995008,
+        "incrementalBytes": 8639873024,
+        "units": 1486
+      }
+    },
+    {
+      "step": 7,
+      "commit": "f98c2c100d217ace3ca99564cfc4573612d43d47",
+      "committedAt": "2026-11-24T20:34:09Z",
+      "subject": "terminal: Highlight links on hover in mouse mode (#67319)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 56.14360554199992,
+        "profileBytes": 27546701824,
+        "incrementalBytes": 8755179520,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 48.21540208299994,
+        "profileBytes": 21636947968,
+        "incrementalBytes": 8743350272,
+        "units": 1486
+      }
+    },
+    {
+      "step": 8,
+      "commit": "2664a0aa1eae5dabf8f8273c03f88d53061ca7dc",
+      "committedAt": "2026-11-24T22:47:01Z",
+      "subject": "agent: Speed up locating old text in large files (#67395)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.50597062499984,
+        "profileBytes": 27709251584,
+        "incrementalBytes": 8663998464,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.72686199999996,
+        "profileBytes": 21557268480,
+        "incrementalBytes": 8663584768,
+        "units": 1486
+      }
+    },
+    {
+      "step": 9,
+      "commit": "fa6e2e98c703d6fa65aef299d4f07ddc28b8a466",
+      "committedAt": "2026-11-25T06:06:40Z",
+      "subject": "gpui: Remove `.unwrap()` on every GPUI entity borrow (#67361)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 122.15426291699987,
+        "profileBytes": 29090205696,
+        "incrementalBytes": 8671932416,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 137.01769183300016,
+        "profileBytes": 21634265088,
+        "incrementalBytes": 8724942848,
+        "units": 1486
+      }
+    },
+    {
+      "step": 10,
+      "commit": "77228009dd267dcf8ab9a20eef5802b2a8ea4afa",
+      "committedAt": "2026-11-25T07:29:31Z",
+      "subject": "gpui: Add BoundsTree test suite (#67443)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 148.00798950000015,
+        "profileBytes": 30861107200,
+        "incrementalBytes": 8767574016,
+        "units": 1486
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 135.06042587499974,
+        "profileBytes": 21658820608,
+        "incrementalBytes": 8764993536,
+        "units": 1486
+      }
+    },
+    {
+      "step": 11,
+      "commit": "ced6b5e2cd906fc432b98965572e2bac674647ab",
+      "committedAt": "2026-11-25T09:17:20Z",
+      "subject": "bedrock: Rework the provider around run-time model discovery (#67258)",
+      "changes": {
+        "files": 14,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 172.05286704199995,
+        "profileBytes": 45199458304,
+        "incrementalBytes": 15989538816,
+        "units": 1752
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 166.9077205000003,
+        "profileBytes": 24322793472,
+        "incrementalBytes": 8791584768,
+        "units": 1522
+      }
+    },
+    {
+      "step": 12,
+      "commit": "f38d614b4b58bb44cc19d08ef5dd3efba918f9a3",
+      "committedAt": "2026-11-25T09:29:07Z",
+      "subject": "Update Docker logo (#67425)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.169940500000026,
+        "profileBytes": 45052436480,
+        "incrementalBytes": 15846105088,
+        "units": 1752
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.135633499999996,
+        "profileBytes": 24311021568,
+        "incrementalBytes": 8780615680,
+        "units": 1522
+      }
+    },
+    {
+      "step": 13,
+      "commit": "e84c6c61adb54bc6140a85b307d18cf970c24ab5",
+      "committedAt": "2026-11-25T11:47:59Z",
+      "subject": "Document hosted Gemini 4 and GPT-6.2 models (#67457)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.655453916000202,
+        "profileBytes": 45055053824,
+        "incrementalBytes": 15846961152,
+        "units": 1752
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.579299125000368,
+        "profileBytes": 24233811968,
+        "incrementalBytes": 8705736704,
+        "units": 1522
+      }
+    },
+    {
+      "step": 14,
+      "commit": "cd585371e8bf275664f4ae3434bb1e0a7fe6b7e9",
+      "committedAt": "2026-11-25T12:45:43Z",
+      "subject": "gpui: Bump resvg and usvg to 0.49 to fix an SVG filter crash (#67423)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 147.36246587500023,
+        "profileBytes": 56943542272,
+        "incrementalBytes": 23705681920,
+        "units": 1936
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 163.13377920900007,
+        "profileBytes": 24536412160,
+        "incrementalBytes": 8808890368,
+        "units": 1535
+      }
+    },
+    {
+      "step": 15,
+      "commit": "552644414c580ed540f027f6439881ea5c88d02a",
+      "committedAt": "2026-11-25T16:36:51Z",
+      "subject": "Bump Zed to v1.32.0 (#67467)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.39742274999991,
+        "profileBytes": 58099511296,
+        "incrementalBytes": 23695798272,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.204717000000178,
+        "profileBytes": 24499167232,
+        "incrementalBytes": 8771645440,
+        "units": 1535
+      }
+    },
+    {
+      "step": 16,
+      "commit": "65bbc884e995e9ad9fb0e768ead53e1bec638ed4",
+      "committedAt": "2026-11-25T17:32:52Z",
+      "subject": "editor: Search full lines in Vim visual line selections (#67394)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.29147108400008,
+        "profileBytes": 58969092096,
+        "incrementalBytes": 23760310272,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 45.44705099999998,
+        "profileBytes": 24498749440,
+        "incrementalBytes": 8771002368,
+        "units": 1535
+      }
+    },
+    {
+      "step": 17,
+      "commit": "4c29482f0a2c8a3011b2bd36fd2cfc8c988605e5",
+      "committedAt": "2026-11-25T18:30:32Z",
+      "subject": "google_ai: Default citation_sources when Gemini omits it (#67474)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.20062674999982,
+        "profileBytes": 59092574208,
+        "incrementalBytes": 23756656640,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.471151709000114,
+        "profileBytes": 24472924160,
+        "incrementalBytes": 8745181184,
+        "units": 1535
+      }
+    },
+    {
+      "step": 18,
+      "commit": "a6ade22288670bf8062677862da62edb839a46e6",
+      "committedAt": "2026-11-25T18:36:19Z",
+      "subject": "file_finder: Skip the active file when matched by its directory (#67393)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.89751612500008,
+        "profileBytes": 59070861312,
+        "incrementalBytes": 23725219840,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.393439541999717,
+        "profileBytes": 24425013248,
+        "incrementalBytes": 8697270272,
+        "units": 1535
+      }
+    },
+    {
+      "step": 19,
+      "commit": "32062546d514d3955939ae408ed5c3c75f2f2111",
+      "committedAt": "2026-11-25T19:22:15Z",
+      "subject": "project: Drop per-buffer LSP data when a buffer is released (#67440)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 50.530210332999935,
+        "profileBytes": 59663720448,
+        "incrementalBytes": 23707877376,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 67.66138841699996,
+        "profileBytes": 24422572032,
+        "incrementalBytes": 8680165376,
+        "units": 1535
+      }
+    },
+    {
+      "step": 20,
+      "commit": "89722948b89b5c35bbf963721d5148384b75c712",
+      "committedAt": "2026-11-25T19:43:51Z",
+      "subject": "terminal_view: Draw tab cells as spaces (#67471)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.616909041000063,
+        "profileBytes": 59691925504,
+        "incrementalBytes": 23706017792,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.11744495799998,
+        "profileBytes": 24407363584,
+        "incrementalBytes": 8679751680,
+        "units": 1535
+      }
+    },
+    {
+      "step": 21,
+      "commit": "aeabc0823d09452d4c06b4a8e6c64f86df0e0d63",
+      "committedAt": "2026-11-25T19:46:51Z",
+      "subject": "fs: Reduce time spent matching event path ancestors in `watcher_ids_covering` (#67293)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 59.53926641699998,
+        "profileBytes": 61410230272,
+        "incrementalBytes": 23828381696,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 63.673362542000135,
+        "profileBytes": 24537022464,
+        "incrementalBytes": 8809172992,
+        "units": 1535
+      }
+    },
+    {
+      "step": 22,
+      "commit": "dc1a4bfd0582ff16f8d45ea405185dec5ef3a751",
+      "committedAt": "2026-11-25T20:09:38Z",
+      "subject": "trusted_worktrees: Fix case-sensitive path comparison on Windows (#67078)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 65.92070304200007,
+        "profileBytes": 62825680896,
+        "incrementalBytes": 23792934912,
+        "units": 1939
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 58.422091374999845,
+        "profileBytes": 24484769792,
+        "incrementalBytes": 8756662272,
+        "units": 1535
+      }
+    },
+    {
+      "step": 23,
+      "commit": "6ba65ce3be7fc08eec910088ea1472174aa4a002",
+      "committedAt": "2026-11-25T20:34:57Z",
+      "subject": "crashes: Update crash-handler to fix child processes hanging on macOS (#67378)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.36658666699985,
+        "profileBytes": 64035975168,
+        "incrementalBytes": 23839014912,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.67670808399981,
+        "profileBytes": 24392630272,
+        "incrementalBytes": 8664530944,
+        "units": 1535
+      }
+    },
+    {
+      "step": 24,
+      "commit": "8aeb64f7444d25e91e3369bf7f4985d03bf336de",
+      "committedAt": "2026-11-25T21:14:10Z",
+      "subject": "dev_container: Respect readonly mounts (#66071)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.424697292000054,
+        "profileBytes": 64134340608,
+        "incrementalBytes": 23819210752,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.587471082999837,
+        "profileBytes": 24377196544,
+        "incrementalBytes": 8649003008,
+        "units": 1535
+      }
+    },
+    {
+      "step": 25,
+      "commit": "a3ce8d5e88e35697b2ba1cf9cb3c6816089b8281",
+      "committedAt": "2026-11-26T00:21:02Z",
+      "subject": "search: Replace from the editor while buffer search is open (#67470)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.28436154199997,
+        "profileBytes": 64889937920,
+        "incrementalBytes": 23863525376,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 47.800937208999876,
+        "profileBytes": 24422400000,
+        "incrementalBytes": 8693723136,
+        "units": 1535
+      }
+    },
+    {
+      "step": 26,
+      "commit": "fd0b7732b8da3ef65ea210fb8d6b2eb82857df1d",
+      "committedAt": "2026-11-26T10:19:49Z",
+      "subject": "search: Align query input text with the filter inputs (#67493)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.596189542000182,
+        "profileBytes": 64836014080,
+        "incrementalBytes": 23789522944,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.85141808399977,
+        "profileBytes": 24358068224,
+        "incrementalBytes": 8629354496,
+        "units": 1535
+      }
+    },
+    {
+      "step": 27,
+      "commit": "e4fa16422543ab77b129d7f4ad825630b993ecdd",
+      "committedAt": "2026-11-26T10:56:03Z",
+      "subject": "Keep FIFOs in a project from stalling the scanner and git jobs (#67356)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 73.25600533400011,
+        "profileBytes": 66675269632,
+        "incrementalBytes": 23966265344,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 90.13087108399998,
+        "profileBytes": 24523141120,
+        "incrementalBytes": 8794521600,
+        "units": 1535
+      }
+    },
+    {
+      "step": 28,
+      "commit": "8202394e984087c42906aafbf44ff267ab8aff1e",
+      "committedAt": "2026-11-26T12:47:27Z",
+      "subject": "path: Find the first differing byte in RelPath::cmp with XOR (#67122)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 67.69212312499992,
+        "profileBytes": 68360376320,
+        "incrementalBytes": 23973720064,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 70.23707279200013,
+        "profileBytes": 24537366528,
+        "incrementalBytes": 8808681472,
+        "units": 1535
+      }
+    },
+    {
+      "step": 29,
+      "commit": "bbde02be430d018f2c590671d22f89304be03d8b",
+      "committedAt": "2026-11-26T13:07:36Z",
+      "subject": "markdown: Select one line on triple-click in code blocks (#67392)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 65.4879319579997,
+        "profileBytes": 68192751616,
+        "incrementalBytes": 23779016704,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 48.08036625000043,
+        "profileBytes": 24354156544,
+        "incrementalBytes": 8625471488,
+        "units": 1535
+      }
+    },
+    {
+      "step": 30,
+      "commit": "cd848a6671d5929eac22dd505a6ac90184cc906e",
+      "committedAt": "2026-11-26T15:07:02Z",
+      "subject": "Update hosted Claude model references (#67477)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.042237666999922,
+        "profileBytes": 68194971648,
+        "incrementalBytes": 23779471360,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.316819458000362,
+        "profileBytes": 24354172928,
+        "incrementalBytes": 8625487872,
+        "units": 1535
+      }
+    },
+    {
+      "step": 31,
+      "commit": "9727b5a7f6ff3880b1addd537a603ae1809533da",
+      "committedAt": "2026-11-26T16:21:02Z",
+      "subject": "devcontainer: Only set user with chown (#67492)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 46.8466407080004,
+        "profileBytes": 68744048640,
+        "incrementalBytes": 23862476800,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 51.28036366700009,
+        "profileBytes": 24430661632,
+        "incrementalBytes": 8685805568,
+        "units": 1535
+      }
+    },
+    {
+      "step": 32,
+      "commit": "03a874000c6e6c373a84797f0636019ce0c6f5cc",
+      "committedAt": "2026-11-26T16:35:30Z",
+      "subject": "dev_container: Fall back to process environment for localEnv (#66581)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.63779129199963,
+        "profileBytes": 68857507840,
+        "incrementalBytes": 23868710912,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.643932541999966,
+        "profileBytes": 24435724288,
+        "incrementalBytes": 8690606080,
+        "units": 1535
+      }
+    },
+    {
+      "step": 33,
+      "commit": "be8084623bdee15143ea5d131476ec4685795e81",
+      "committedAt": "2026-11-26T16:49:43Z",
+      "subject": "dev_container: Support array and numeric feature options (#63978) (#64025)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.399784874999895,
+        "profileBytes": 68887257088,
+        "incrementalBytes": 23781519360,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 32.25091574999969,
+        "profileBytes": 24336289792,
+        "incrementalBytes": 8591355904,
+        "units": 1535
+      }
+    },
+    {
+      "step": 34,
+      "commit": "a0e666ae930a85ab38947e2d49222b0ea99f1c2f",
+      "committedAt": "2026-11-26T16:56:47Z",
+      "subject": "vim: Show yank highlight in characterwise visual mode (#67158)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.659043874999508,
+        "profileBytes": 68898414592,
+        "incrementalBytes": 23754846208,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.304765625,
+        "profileBytes": 24329805824,
+        "incrementalBytes": 8584871936,
+        "units": 1535
+      }
+    },
+    {
+      "step": 35,
+      "commit": "961ac220b8b65c293ceee59444ae0df7e2ff0708",
+      "committedAt": "2026-11-27T00:45:44Z",
+      "subject": "outline_panel: Apply default expansion depth to outlines loaded later (#67516)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.725540166999213,
+        "profileBytes": 68907585536,
+        "incrementalBytes": 23756189696,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.845165374999866,
+        "profileBytes": 24331145216,
+        "incrementalBytes": 8586211328,
+        "units": 1535
+      }
+    },
+    {
+      "step": 36,
+      "commit": "150c2aaeca8778c2759bba92b19247b0901d536f",
+      "committedAt": "2026-11-27T04:13:20Z",
+      "subject": "editor: Improve performance with many cursors (#67508)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.774896457999944,
+        "profileBytes": 69839577088,
+        "incrementalBytes": 23863001088,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 41.5997729589995,
+        "profileBytes": 24436609024,
+        "incrementalBytes": 8691376128,
+        "units": 1535
+      }
+    },
+    {
+      "step": 37,
+      "commit": "b47d9288336ac4a37d6365ca753ada32dde2b618",
+      "committedAt": "2026-11-27T06:15:53Z",
+      "subject": "agent_ui: Fix subagent card staying failed after a successful retry (#67156)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.95653120900039,
+        "profileBytes": 70108844032,
+        "incrementalBytes": 23843995648,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.34219308399968,
+        "profileBytes": 24405200896,
+        "incrementalBytes": 8676048896,
+        "units": 1535
+      }
+    },
+    {
+      "step": 38,
+      "commit": "46375fbf64574f01dc08fd2d2998aa7bbb7f0377",
+      "committedAt": "2026-11-27T07:08:10Z",
+      "subject": "gpui_linux: Fix X11 file drop position with display scaling (#66866)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.298220416000113,
+        "profileBytes": 70067593216,
+        "incrementalBytes": 23800115200,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.570532125000842,
+        "profileBytes": 24399921152,
+        "incrementalBytes": 8655441920,
+        "units": 1535
+      }
+    },
+    {
+      "step": 39,
+      "commit": "ae31872139cb5badeb879ded17ec0ac3eaf36354",
+      "committedAt": "2026-11-27T12:22:04Z",
+      "subject": "remote: Fix switching git worktrees inside a dev container (#63613)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 59.89792608300038,
+        "profileBytes": 71802335232,
+        "incrementalBytes": 23983214592,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 57.875868000000715,
+        "profileBytes": 24527978496,
+        "incrementalBytes": 8798838784,
+        "units": 1535
+      }
+    },
+    {
+      "step": 40,
+      "commit": "ed8dc1b6ca115f3ce70117ebb448dfb61ea030bf",
+      "committedAt": "2026-11-27T12:23:12Z",
+      "subject": "Fix TCP-based debugging in dev containers (#65778)",
+      "changes": {
+        "files": 17,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 97.4792775419997,
+        "profileBytes": 73475809280,
+        "incrementalBytes": 23982673920,
+        "units": 1942
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 98.01835641700029,
+        "profileBytes": 24545460224,
+        "incrementalBytes": 8815591424,
+        "units": 1535
+      }
+    },
+    {
+      "step": 41,
+      "commit": "da3a2740330a76c4c5985a4e34186962b5486db4",
+      "committedAt": "2026-11-27T17:14:20Z",
+      "subject": "gpui_macos: Replace CAMetalDisplayLink with CADisplayLink (#67486)",
+      "changes": {
+        "files": 8,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.589257458000443,
+        "profileBytes": 74858274816,
+        "incrementalBytes": 24125730816,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.583604708000085,
+        "profileBytes": 25993383936,
+        "incrementalBytes": 9026543616,
+        "units": 1541
+      }
+    },
+    {
+      "step": 42,
+      "commit": "e5f67788a86a3b9981e3b26e4c29ae93060b3d9a",
+      "committedAt": "2026-11-27T18:54:28Z",
+      "subject": "remote: Upload dev container files as the remote user (#67528)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 68.82634350000042,
+        "profileBytes": 76545183744,
+        "incrementalBytes": 24163049472,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 63.08218475000002,
+        "profileBytes": 25956958208,
+        "incrementalBytes": 8989016064,
+        "units": 1541
+      }
+    },
+    {
+      "step": 43,
+      "commit": "72bad71c4125e0d5ae84f03df91cb05f786501dd",
+      "committedAt": "2026-11-27T19:39:03Z",
+      "subject": "editor: Improved performance of multi cursor edits within tsx/jsx files (#67559)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.688418874999506,
+        "profileBytes": 76785008640,
+        "incrementalBytes": 24071077888,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 30.183415250000543,
+        "profileBytes": 25907912704,
+        "incrementalBytes": 8939950080,
+        "units": 1541
+      }
+    },
+    {
+      "step": 44,
+      "commit": "11e4141daab052916566e2f617f128b15b5b7d1c",
+      "committedAt": "2026-11-27T21:46:09Z",
+      "subject": "editor: Reduce frame time with many cursors (#67549)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 68.22697937500011,
+        "profileBytes": 78606303232,
+        "incrementalBytes": 24177954816,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 69.65140000000038,
+        "profileBytes": 25984491520,
+        "incrementalBytes": 9016463360,
+        "units": 1541
+      }
+    },
+    {
+      "step": 45,
+      "commit": "8795f8f3b0af7af6be60555314196c4bbe065ae3",
+      "committedAt": "2026-11-28T08:59:27Z",
+      "subject": "Update `Pyrefly` documentation (#67575)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.65760841599945,
+        "profileBytes": 78500999168,
+        "incrementalBytes": 24074022912,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.521583166999742,
+        "profileBytes": 25976717312,
+        "incrementalBytes": 9008689152,
+        "units": 1541
+      }
+    },
+    {
+      "step": 46,
+      "commit": "b0aa2a9a4104a5df9208b503dea19d1192cf55f7",
+      "committedAt": "2026-11-28T09:11:47Z",
+      "subject": "editor: Sync git blame once per buffer in blame_for_rows (#67574)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 45.64611412500031,
+        "profileBytes": 79252549632,
+        "incrementalBytes": 24108392448,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 32.504366749999114,
+        "profileBytes": 25931677696,
+        "incrementalBytes": 8963596288,
+        "units": 1541
+      }
+    },
+    {
+      "step": 47,
+      "commit": "d1db0e7288eb1865d3a12e22f5a5342745b30c09",
+      "committedAt": "2026-11-28T09:13:15Z",
+      "subject": "editor: Compute sort-lines keys once per line (#67570)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 34.16916158300079,
+        "profileBytes": 79575060480,
+        "incrementalBytes": 24075640832,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 35.11332529099938,
+        "profileBytes": 25870340096,
+        "incrementalBytes": 8902230016,
+        "units": 1541
+      }
+    },
+    {
+      "step": 48,
+      "commit": "82f4d197c848804207c2850f6771f2cbe22aa888",
+      "committedAt": "2026-11-28T09:14:42Z",
+      "subject": "worktree: Remove unused PathEntry::is_ignored (#67572)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 60.89552533300035,
+        "profileBytes": 81359302656,
+        "incrementalBytes": 24175915008,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 71.6890065829996,
+        "profileBytes": 25988616192,
+        "incrementalBytes": 9020510208,
+        "units": 1541
+      }
+    },
+    {
+      "step": 49,
+      "commit": "f99301cdff929ec9f499e1dbd951e471d11e17f1",
+      "committedAt": "2026-11-28T09:17:00Z",
+      "subject": "livekit_client: Reuse the pixel buffer pool for remote video frames (#67568)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.585827707999385,
+        "profileBytes": 81271799808,
+        "incrementalBytes": 24075370496,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.989432500000111,
+        "profileBytes": 25882783744,
+        "incrementalBytes": 8914677760,
+        "units": 1541
+      }
+    },
+    {
+      "step": 50,
+      "commit": "0f009536a0262b3c0e1e10d25ad87162bab43a7f",
+      "committedAt": "2026-11-28T09:42:27Z",
+      "subject": "language_core: Break reference cycle in the text highlight cache (#67573)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 73.78483966600056,
+        "profileBytes": 83100987392,
+        "incrementalBytes": 24125739008,
+        "units": 1948
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 76.10487349999975,
+        "profileBytes": 25986629632,
+        "incrementalBytes": 9016545280,
+        "units": 1541
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

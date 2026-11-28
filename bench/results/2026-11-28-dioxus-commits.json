@@ -1,0 +1,1349 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T17:02:12.493Z",
+  "question": "How big does debug/ get across dioxus's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "dioxus",
+    "repo": "https://github.com/DioxusLabs/dioxus",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked",
+      "--workspace"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench/fix",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5c5b2ec592ab098dff82594b9a0d0692de6e742e",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/DioxusLabs/dioxus",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "d358d58dc1a100d058e5a6d14d0724ae843f7a65",
+      "committedAt": "2026-10-25T15:32:28Z",
+      "subject": "Retry notarization ticket stapling on transient failures (#6009)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 120.973597542,
+        "profileBytes": 24660942848,
+        "incrementalBytes": 1913409536,
+        "units": 1401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 111.160227167,
+        "profileBytes": 24723398656,
+        "incrementalBytes": 1953329152,
+        "units": 1401
+      }
+    },
+    {
+      "step": 2,
+      "commit": "e690d49d803b65efce44d0c82ec96df2f587c447",
+      "committedAt": "2026-10-26T15:44:11Z",
+      "subject": "Upgrade `convert_case` to 0.12.0 (#6012)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 69.57219025000002,
+        "profileBytes": 35221872640,
+        "incrementalBytes": 3694645248,
+        "units": 1490
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 72.50723829100002,
+        "profileBytes": 24713719808,
+        "incrementalBytes": 1962192896,
+        "units": 1401
+      }
+    },
+    {
+      "step": 3,
+      "commit": "7bd964ae9469daafcb76b73556162d9082be255b",
+      "committedAt": "2026-10-27T10:49:17Z",
+      "subject": "stores: let #[store] methods return impl Trait (#5995)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.22107179199997,
+        "profileBytes": 35167072256,
+        "incrementalBytes": 3638898688,
+        "units": 1490
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.445748083000012,
+        "profileBytes": 24685223936,
+        "incrementalBytes": 1933697024,
+        "units": 1401
+      }
+    },
+    {
+      "step": 4,
+      "commit": "47a4486d7842c613e4a7d0e8c14966f486773c44",
+      "committedAt": "2026-10-29T01:44:40Z",
+      "subject": "Rename dioxus-core to dioxus-vdom (#6021)",
+      "changes": {
+        "files": 364,
+        "lockfile": true,
+        "manifests": 31
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.05744779200002,
+        "profileBytes": 45743644672,
+        "incrementalBytes": 5397151744,
+        "units": 1584
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 44.94211029199994,
+        "profileBytes": 24743116800,
+        "incrementalBytes": 1956958208,
+        "units": 1401
+      }
+    },
+    {
+      "step": 5,
+      "commit": "3d50a01bdcb49192a86450576b087148a3df14b5",
+      "committedAt": "2026-10-29T03:25:45Z",
+      "subject": "Invert dioxus-router's dependency on dioxus-fullstack-core (#6022)",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.16040433400008,
+        "profileBytes": 54904098816,
+        "incrementalBytes": 6176288768,
+        "units": 1643
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.58105258399993,
+        "profileBytes": 33871286272,
+        "incrementalBytes": 2702970880,
+        "units": 1460
+      }
+    },
+    {
+      "step": 6,
+      "commit": "9f7d2eb1b9d518baacebd74f49eb4ac982f470eb",
+      "committedAt": "2026-10-29T06:41:59Z",
+      "subject": "Resolve renamed `dioxus` in vdom-macro and router-macro via proc-macro-crate (#6023)",
+      "changes": {
+        "files": 8,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 61.114337791999915,
+        "profileBytes": 66010324992,
+        "incrementalBytes": 7959601152,
+        "units": 1742
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 63.24259458299994,
+        "profileBytes": 44976693248,
+        "incrementalBytes": 4477952000,
+        "units": 1559
+      }
+    },
+    {
+      "step": 7,
+      "commit": "6d305314f97bc3ef19b9dbaeb4747b0fa8ba6d0a",
+      "committedAt": "2026-10-29T16:24:59Z",
+      "subject": "Add `dioxus-core` crate and base the dioxus prelude on it (#6024)",
+      "changes": {
+        "files": 13,
+        "lockfile": true,
+        "manifests": 4
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 38.27953958400001,
+        "profileBytes": 75002753024,
+        "incrementalBytes": 8625012736,
+        "units": 1800
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.061711374999955,
+        "profileBytes": 53941915648,
+        "incrementalBytes": 5127294976,
+        "units": 1617
+      }
+    },
+    {
+      "step": 8,
+      "commit": "430cfb563f1b70602ef387f0c80f171d84527b41",
+      "committedAt": "2026-10-29T18:35:45Z",
+      "subject": "web: make dioxus-devtools an optional dependency behind the devtools feature (#6028)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.550379874999985,
+        "profileBytes": 74919157760,
+        "incrementalBytes": 8546811904,
+        "units": 1800
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.409031750000082,
+        "profileBytes": 53942571008,
+        "incrementalBytes": 5127950336,
+        "units": 1617
+      }
+    },
+    {
+      "step": 9,
+      "commit": "1a1f8c0285616ce4231b1aff14531a713e86cd43",
+      "committedAt": "2026-11-02T00:09:20Z",
+      "subject": "Publish static musl dx binaries and build Linux gnu binaries on Ubuntu 22.04 (#6052)",
+      "changes": {
+        "files": 6,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.5983012080000485,
+        "profileBytes": 74933170176,
+        "incrementalBytes": 8549179392,
+        "units": 1800
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.388232209000038,
+        "profileBytes": 53944217600,
+        "incrementalBytes": 5129596928,
+        "units": 1617
+      }
+    },
+    {
+      "step": 10,
+      "commit": "fef213761c648360a0544d770099d37ee5192b5a",
+      "committedAt": "2026-11-02T01:07:41Z",
+      "subject": "cli: link Android libraries with 16 KB page alignment (#6051)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.651102292000083,
+        "profileBytes": 74999767040,
+        "incrementalBytes": 8553172992,
+        "units": 1800
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.010404999999912,
+        "profileBytes": 53948301312,
+        "incrementalBytes": 5133664256,
+        "units": 1617
+      }
+    },
+    {
+      "step": 11,
+      "commit": "555c5be39b55950f37ea6b17dc1adb6983419439",
+      "committedAt": "2026-11-02T09:51:41Z",
+      "subject": "fix(manganis): stop the Android JNI alias from shadowing `Result` in the prelude (#6044)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.987482207999914,
+        "profileBytes": 74994925568,
+        "incrementalBytes": 8547446784,
+        "units": 1800
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.968517665999942,
+        "profileBytes": 53912330240,
+        "incrementalBytes": 5094895616,
+        "units": 1617
+      }
+    },
+    {
+      "step": 12,
+      "commit": "bb03bd75715da692e8a4c88ae078323d4b31cfb8",
+      "committedAt": "2026-11-02T15:16:02Z",
+      "subject": "Eliminate the `dioxus-base-types` crate (#6054)",
+      "changes": {
+        "files": 37,
+        "lockfile": true,
+        "manifests": 15
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.182485790999955,
+        "profileBytes": 85523054592,
+        "incrementalBytes": 10286215168,
+        "units": 1891
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 100.92632033300016,
+        "profileBytes": 25359859712,
+        "incrementalBytes": 2018975744,
+        "units": 1419
+      }
+    },
+    {
+      "step": 13,
+      "commit": "f23af2fba852571bb6501767180c686141fad567",
+      "committedAt": "2026-11-02T16:45:49Z",
+      "subject": "Rename `dioxus-cli-*` packages to `dx-*` (#6055)",
+      "changes": {
+        "files": 138,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.988058750000082,
+        "profileBytes": 86216265728,
+        "incrementalBytes": 10713853952,
+        "units": 1895
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.424853666999844,
+        "profileBytes": 25363238912,
+        "incrementalBytes": 2020171776,
+        "units": 1421
+      }
+    },
+    {
+      "step": 14,
+      "commit": "4a3149c8243863519fa3f71487b4ac28bc69600a",
+      "committedAt": "2026-11-02T22:04:30Z",
+      "subject": "Split `dx-env` out of `dioxus-cli-config` (#6056)",
+      "changes": {
+        "files": 31,
+        "lockfile": true,
+        "manifests": 12
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.771683207999914,
+        "profileBytes": 96788164608,
+        "incrementalBytes": 12427235328,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 54.20446820799983,
+        "profileBytes": 35842387968,
+        "incrementalBytes": 3692953600,
+        "units": 1516
+      }
+    },
+    {
+      "step": 15,
+      "commit": "7dfd07eb7a7ef130f49de043327e762e24cd484e",
+      "committedAt": "2026-11-02T22:39:27Z",
+      "subject": "Rename generic `DIOXUS_*` env vars to `DX_*` (#6057)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.304207666000117,
+        "profileBytes": 96904208384,
+        "incrementalBytes": 12462788608,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 35.881876707999965,
+        "profileBytes": 35817594880,
+        "incrementalBytes": 3667468288,
+        "units": 1516
+      }
+    },
+    {
+      "step": 16,
+      "commit": "17d9a5924e845e4f37deca3fada6c35d1d836af0",
+      "committedAt": "2026-11-09T15:02:18Z",
+      "subject": "CI: bump stable Rust pin to 1.94.1 (#6070)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.874672291999916,
+        "profileBytes": 96897683456,
+        "incrementalBytes": 12455223296,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.701207291999832,
+        "profileBytes": 35810488320,
+        "incrementalBytes": 3660361728,
+        "units": 1516
+      }
+    },
+    {
+      "step": 17,
+      "commit": "97adf7915e1adfef4e2da436c9bd0b6add0dfa39",
+      "committedAt": "2026-11-11T11:59:03Z",
+      "subject": "fix(fullstack): bubble Bytes::from_request errors instead of panicking (#5803)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.93331200000015,
+        "profileBytes": 96912797696,
+        "incrementalBytes": 12467896320,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.40601241700002,
+        "profileBytes": 35804561408,
+        "incrementalBytes": 3654385664,
+        "units": 1516
+      }
+    },
+    {
+      "step": 18,
+      "commit": "0876d5e3b1ff4790cebb20b66eb53ec60913e102",
+      "committedAt": "2026-11-21T23:58:46Z",
+      "subject": "Fix FreeBSD/BSD support in dx CLI and dioxus-asset-resolver (#6104)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.64081804100005,
+        "profileBytes": 96960577536,
+        "incrementalBytes": 12456931328,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.374389167000075,
+        "profileBytes": 35807580160,
+        "incrementalBytes": 3657404416,
+        "units": 1516
+      }
+    },
+    {
+      "step": 19,
+      "commit": "0a7242a2a72b08975584bf8ecb05076a5ee0b9c7",
+      "committedAt": "2026-11-22T00:02:35Z",
+      "subject": "Fix clippy lints from Rust 1.100 (#6078)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 30.79473241699999,
+        "profileBytes": 96962670592,
+        "incrementalBytes": 12448919552,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.41555649999995,
+        "profileBytes": 35788652544,
+        "incrementalBytes": 3649486848,
+        "units": 1516
+      }
+    },
+    {
+      "step": 20,
+      "commit": "80b7ae907a8161ff6f02c8bbad88c2fca9003748",
+      "committedAt": "2026-11-24T14:47:19Z",
+      "subject": "Remove redundant homepage fields from Cargo.toml (#6112)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 6
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 36.057465666000034,
+        "profileBytes": 96915103744,
+        "incrementalBytes": 12400566272,
+        "units": 1990
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.270029583999888,
+        "profileBytes": 35773607936,
+        "incrementalBytes": 3634442240,
+        "units": 1516
+      }
+    },
+    {
+      "step": 21,
+      "commit": "81fc1b4ec064a44ba4c628c42fe9534af1bf4787",
+      "committedAt": "2026-11-25T09:50:39Z",
+      "subject": "Sync Dioxus Native with Blitz 0.3.0-beta.5 (#6114)",
+      "changes": {
+        "files": 18,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 72.76649379199999,
+        "profileBytes": 109956349952,
+        "incrementalBytes": 14193340416,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 85.98764920799994,
+        "profileBytes": 29222330368,
+        "incrementalBytes": 3939012608,
+        "units": 1578
+      }
+    },
+    {
+      "step": 22,
+      "commit": "7b93ab5e68d80facdd8e53a0587a99d2a7976ef4",
+      "committedAt": "2026-11-25T10:06:41Z",
+      "subject": "feat(html): add swap_event_converter and update_event_converter (#6119)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.746832292000065,
+        "profileBytes": 109892026368,
+        "incrementalBytes": 14126592000,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.569584999999964,
+        "profileBytes": 29183664128,
+        "incrementalBytes": 3900346368,
+        "units": 1578
+      }
+    },
+    {
+      "step": 23,
+      "commit": "0d633cf4afa4b50babaa3532414bd481da4267c0",
+      "committedAt": "2026-11-25T10:10:49Z",
+      "subject": "native-dom: sync public event constructors/exports from blitz#1760 (#6120)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.83431429200014,
+        "profileBytes": 109902233600,
+        "incrementalBytes": 14132445184,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.4304187080001,
+        "profileBytes": 29179609088,
+        "incrementalBytes": 3896283136,
+        "units": 1578
+      }
+    },
+    {
+      "step": 24,
+      "commit": "bbd95340e653d92dbeb4fc29ac5a2fd815f2e685",
+      "committedAt": "2026-11-25T10:22:03Z",
+      "subject": "Speed up const evaluation of asset link sections (#6111)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.932937957999997,
+        "profileBytes": 109911863296,
+        "incrementalBytes": 14140952576,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.806020416999935,
+        "profileBytes": 29187231744,
+        "incrementalBytes": 3903807488,
+        "units": 1578
+      }
+    },
+    {
+      "step": 25,
+      "commit": "b7ad73f0d321753b884367e6d64d42a18735fb01",
+      "committedAt": "2026-11-25T14:33:13Z",
+      "subject": "Add mounted pointer capture for web and desktop (#6121)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.507337541999995,
+        "profileBytes": 109962739712,
+        "incrementalBytes": 14150881280,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.529684541000055,
+        "profileBytes": 29195382784,
+        "incrementalBytes": 3909328896,
+        "units": 1578
+      }
+    },
+    {
+      "step": 26,
+      "commit": "aa878d593051b3441806979f0e9afd0207612209",
+      "committedAt": "2026-11-25T15:04:42Z",
+      "subject": "Give pen pointers their own pointer ID in Dioxus Native (#6125)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.169239209000022,
+        "profileBytes": 109954355200,
+        "incrementalBytes": 14141313024,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.828292666999857,
+        "profileBytes": 29190385664,
+        "incrementalBytes": 3904331776,
+        "units": 1578
+      }
+    },
+    {
+      "step": 27,
+      "commit": "88e2fed52c4d6337de447149eb628252ac00b045",
+      "committedAt": "2026-11-26T12:38:40Z",
+      "subject": "ci: disable macOS (beta) Playwright job (#6139)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.742103791000089,
+        "profileBytes": 109891330048,
+        "incrementalBytes": 14079623168,
+        "units": 2239
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.048267583000008,
+        "profileBytes": 29139705856,
+        "incrementalBytes": 3856924672,
+        "units": 1578
+      }
+    },
+    {
+      "step": 28,
+      "commit": "07753c9e717c60abcb567f502dd040b5abc2be4a",
+      "committedAt": "2026-11-26T12:43:55Z",
+      "subject": "dx: Fix cargo fingerprints busting and build dir resolution (#6137)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 51.3292688750003,
+        "profileBytes": 120158363648,
+        "incrementalBytes": 15231000576,
+        "units": 2313
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 64.00033883300004,
+        "profileBytes": 37397045248,
+        "incrementalBytes": 3786768384,
+        "units": 1646
+      }
+    },
+    {
+      "step": 29,
+      "commit": "4796964099f3f3eed50f952e921b92ff2bb0271e",
+      "committedAt": "2026-11-26T13:08:16Z",
+      "subject": "dx: When using a shared target dir, keep intermediate files separate per workspace (#6140)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.660424833999947,
+        "profileBytes": 120217038848,
+        "incrementalBytes": 15223504896,
+        "units": 2313
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.870227083000355,
+        "profileBytes": 37357334528,
+        "incrementalBytes": 3747500032,
+        "units": 1646
+      }
+    },
+    {
+      "step": 30,
+      "commit": "ae32d835c65889b53f171811788eea3737bb1b63",
+      "committedAt": "2026-11-26T13:12:10Z",
+      "subject": "dx: archive fat-link deps from cargo's build dir and skip empty cached archives (#6138)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.927876415999606,
+        "profileBytes": 120279830528,
+        "incrementalBytes": 15223914496,
+        "units": 2313
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.724519249999895,
+        "profileBytes": 37357158400,
+        "incrementalBytes": 3747323904,
+        "units": 1646
+      }
+    },
+    {
+      "step": 31,
+      "commit": "c92e8c74454351c3f293eb84e1109a6abce3ea18",
+      "committedAt": "2026-11-26T23:10:42Z",
+      "subject": "Rename dioxus-const-vec to const-array-vec (#6144)",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 5
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 45.730579334000126,
+        "profileBytes": 131209138176,
+        "incrementalBytes": 17080008704,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 74.51034508399991,
+        "profileBytes": 26553597952,
+        "incrementalBytes": 1936228352,
+        "units": 1522
+      }
+    },
+    {
+      "step": 32,
+      "commit": "1608a4700fccee3a8d0b995d6aec733605f6d8e7",
+      "committedAt": "2026-11-26T23:11:29Z",
+      "subject": "notes: document each crate in CRATES.md, grouped by layer (#6143)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.189526959000155,
+        "profileBytes": 131197808640,
+        "incrementalBytes": 17067794432,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.41196987499995,
+        "profileBytes": 26540990464,
+        "incrementalBytes": 1923620864,
+        "units": 1522
+      }
+    },
+    {
+      "step": 33,
+      "commit": "afff8a4327f4100be30867486f09297112511d11",
+      "committedAt": "2026-11-26T23:13:57Z",
+      "subject": "notes: add crate counts to each group in CRATES.md (#6145)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.36275120899966,
+        "profileBytes": 131199348736,
+        "incrementalBytes": 17068449792,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.189573125000112,
+        "profileBytes": 26541645824,
+        "incrementalBytes": 1924276224,
+        "units": 1522
+      }
+    },
+    {
+      "step": 34,
+      "commit": "22599d90e8d1f9f0fe90fad1400f65c18478d78a",
+      "committedAt": "2026-11-26T23:18:03Z",
+      "subject": "notes: add external repository categories to CRATES.md (#6146)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.811411249999888,
+        "profileBytes": 131200233472,
+        "incrementalBytes": 17068449792,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.195007207999938,
+        "profileBytes": 26541580288,
+        "incrementalBytes": 1924210688,
+        "units": 1522
+      }
+    },
+    {
+      "step": 35,
+      "commit": "d61dc98e72291e8ef6a42ce8395760694d07358d",
+      "committedAt": "2026-11-26T23:19:17Z",
+      "subject": "notes: add dioxus-test, docsite and dioxus-template to CRATES.md (#6147)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.306748625000008,
+        "profileBytes": 131170816000,
+        "incrementalBytes": 17038147584,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.714333209000062,
+        "profileBytes": 26505461760,
+        "incrementalBytes": 1888092160,
+        "units": 1522
+      }
+    },
+    {
+      "step": 36,
+      "commit": "60748099db268dfd13a6463bf51d8fa09477178e",
+      "committedAt": "2026-11-26T23:21:57Z",
+      "subject": "notes: remove docsite from CRATES.md (#6148)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.635872208000161,
+        "profileBytes": 131158794240,
+        "incrementalBytes": 17025241088,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.947394166999962,
+        "profileBytes": 26501132288,
+        "incrementalBytes": 1883762688,
+        "units": 1522
+      }
+    },
+    {
+      "step": 37,
+      "commit": "5846aa745181f1570ee09cba5f69a04cc9648960",
+      "committedAt": "2026-11-27T00:03:29Z",
+      "subject": "Use `dioxus-core` rather than `dioxus` in core crate tests (#6149)",
+      "changes": {
+        "files": 71,
+        "lockfile": true,
+        "manifests": 11
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.862495833999944,
+        "profileBytes": 131159756800,
+        "incrementalBytes": 17025318912,
+        "units": 2412
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.54876237499993,
+        "profileBytes": 26503684096,
+        "incrementalBytes": 1886314496,
+        "units": 1522
+      }
+    },
+    {
+      "step": 38,
+      "commit": "99db8514b02c7f8c707dbcad621babf4d0981e95",
+      "committedAt": "2026-11-27T00:18:17Z",
+      "subject": "Bump versions for 0.8.0-alpha.4 release (#6150)",
+      "changes": {
+        "files": 5,
+        "lockfile": true,
+        "manifests": 4
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.01303745800024,
+        "profileBytes": 142282342400,
+        "incrementalBytes": 19001167872,
+        "units": 2545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 46.61412408400001,
+        "profileBytes": 26582863872,
+        "incrementalBytes": 1979805696,
+        "units": 1512
+      }
+    },
+    {
+      "step": 39,
+      "commit": "8131250ca8b43ef1e502d0d751bc13e22d7a999a",
+      "committedAt": "2026-11-27T00:25:15Z",
+      "subject": "Use path dependencies for internal dev-dependencies",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 10
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.41666145799961,
+        "profileBytes": 142185820160,
+        "incrementalBytes": 18907459584,
+        "units": 2545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.098999499999918,
+        "profileBytes": 26571272192,
+        "incrementalBytes": 1968214016,
+        "units": 1512
+      }
+    },
+    {
+      "step": 40,
+      "commit": "b884f2a47121618d86146987f268d57cd71b53a8",
+      "committedAt": "2026-11-27T00:42:01Z",
+      "subject": "Use path dev-dependencies on dioxus in core library crates",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 4
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.397452291999944,
+        "profileBytes": 142178512896,
+        "incrementalBytes": 18899214336,
+        "units": 2545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.132146000000182,
+        "profileBytes": 26539704320,
+        "incrementalBytes": 1933332480,
+        "units": 1512
+      }
+    },
+    {
+      "step": 41,
+      "commit": "518b0b5d7530b20575c021cee06d56dd606dfe66",
+      "committedAt": "2026-11-27T00:43:31Z",
+      "subject": "Use path dev-dependencies for all in-repo crates",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 12
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.062481166000012,
+        "profileBytes": 142178127872,
+        "incrementalBytes": 18897891328,
+        "units": 2545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.12251008399995,
+        "profileBytes": 26531254272,
+        "incrementalBytes": 1928196096,
+        "units": 1512
+      }
+    },
+    {
+      "step": 42,
+      "commit": "9f8a6c3aa0b0bbba6e086dc9e714972dd379153c",
+      "committedAt": "2026-11-27T00:47:41Z",
+      "subject": "Move dioxus-asset-resolver to the base category",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.2441422919998875,
+        "profileBytes": 142179721216,
+        "incrementalBytes": 18898546688,
+        "units": 2545
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.934334542000201,
+        "profileBytes": 26525089792,
+        "incrementalBytes": 1921196032,
+        "units": 1512
+      }
+    },
+    {
+      "step": 43,
+      "commit": "5cd99d29d6875e755b5d341a9550a07a368614f6",
+      "committedAt": "2026-11-27T03:21:28Z",
+      "subject": "Upgrade Blitz to 0.3.0-beta.6 (#6153)",
+      "changes": {
+        "files": 6,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 30.93261862500012,
+        "profileBytes": 151878934528,
+        "incrementalBytes": 19671416832,
+        "units": 2611
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.237225417000243,
+        "profileBytes": 26608963584,
+        "incrementalBytes": 1945997312,
+        "units": 1512
+      }
+    },
+    {
+      "step": 44,
+      "commit": "c5f991137e284c31f06a0000458bbf06d7425232",
+      "committedAt": "2026-11-27T03:37:27Z",
+      "subject": "Implement pointer capture in Dioxus Native (#6135)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.823099791000132,
+        "profileBytes": 151866118144,
+        "incrementalBytes": 19650314240,
+        "units": 2611
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.029076042000206,
+        "profileBytes": 26592288768,
+        "incrementalBytes": 1927847936,
+        "units": 1512
+      }
+    },
+    {
+      "step": 45,
+      "commit": "765a83a91d3c899bc9ed1c989cfb1b0856faf570",
+      "committedAt": "2026-11-27T03:52:06Z",
+      "subject": "Support onresize in Dioxus Native (#6152)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.477222207999787,
+        "profileBytes": 151918886912,
+        "incrementalBytes": 19656867840,
+        "units": 2611
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.953650499999988,
+        "profileBytes": 26602647552,
+        "incrementalBytes": 1936486400,
+        "units": 1512
+      }
+    },
+    {
+      "step": 46,
+      "commit": "736f4ae77ab0d940e9c115c415fc7b77c5895226",
+      "committedAt": "2026-11-27T03:52:24Z",
+      "subject": "Sync Native pointer capture with Blitz (#6154)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.061470415999647,
+        "profileBytes": 151917641728,
+        "incrementalBytes": 19653992448,
+        "units": 2611
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.09222387500014,
+        "profileBytes": 26592968704,
+        "incrementalBytes": 1926717440,
+        "units": 1512
+      }
+    },
+    {
+      "step": 47,
+      "commit": "75d1c3ac67851061ad81184d482a43ada3f8ba66",
+      "committedAt": "2026-11-27T15:47:34Z",
+      "subject": "dx: enable https and ssh features on git2 0.21 (#6161)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.583554541000165,
+        "profileBytes": 152604798976,
+        "incrementalBytes": 20034789376,
+        "units": 2623
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 30.32429529199982,
+        "profileBytes": 27284168704,
+        "incrementalBytes": 2311540736,
+        "units": 1524
+      }
+    },
+    {
+      "step": 48,
+      "commit": "17f91c563c736b333fa4eb81258aff40a8fa2524",
+      "committedAt": "2026-11-27T16:09:13Z",
+      "subject": "Build musl dx binaries with cargo instead of cross (#6158)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.380025874999818,
+        "profileBytes": 152592547840,
+        "incrementalBytes": 20021583872,
+        "units": 2623
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.407378792000003,
+        "profileBytes": 27272503296,
+        "incrementalBytes": 2299875328,
+        "units": 1524
+      }
+    },
+    {
+      "step": 49,
+      "commit": "96f4e3a021c34d93d14f12ebdd799e66ce34a112",
+      "committedAt": "2026-11-27T17:05:24Z",
+      "subject": "Add dioxus-timers (moved from dioxus-sdk-time) (#6162)",
+      "changes": {
+        "files": 11,
+        "lockfile": true,
+        "manifests": 3
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.715489959000145,
+        "profileBytes": 152620244992,
+        "incrementalBytes": 20047683584,
+        "units": 2624
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.642129042000043,
+        "profileBytes": 27298586624,
+        "incrementalBytes": 2325311488,
+        "units": 1525
+      }
+    },
+    {
+      "step": 50,
+      "commit": "d1d883956cb9d762e1f14d1429b03e3ccb4234ac",
+      "committedAt": "2026-11-27T17:51:35Z",
+      "subject": "dx: vendor OpenSSL in musl builds (#6164)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.752014334000181,
+        "profileBytes": 152621264896,
+        "incrementalBytes": 20047749120,
+        "units": 2624
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.501803874999751,
+        "profileBytes": 27298652160,
+        "incrementalBytes": 2325377024,
+        "units": 1525
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

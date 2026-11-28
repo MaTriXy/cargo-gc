@@ -5,8 +5,9 @@ Autocompactable `./target` dir for cargo projects.
 With cargo-gc, your agents can continuously build your cargo projects and use up to 92% less
 space on disk. Imagine all the builds you could now run!
 
-Put `cargo gc` in front of your Cargo commands, and `target/` stays near the size of its first
-build instead of growing with every commit you build: after tauri's last 50 commits on macOS,
+Put `cargo gc` in front of your Cargo commands, and in most projects `target/` stays near the
+size of its first build instead of growing with every commit you build: after tauri's last 50
+commits on macOS,
 its `target/debug` was 9.7 GiB instead of 54.9 GiB. Nothing is rebuilt that Cargo would not
 rebuild anyway. It works on macOS, Linux and Windows.
 
@@ -57,22 +58,26 @@ needs. cargo-gc removes only what your builds can no longer use.
 
 | Project | First build | `cargo build` | `cargo gc build` | Less |
 |---|--:|--:|--:|--:|
+| [dioxus](https://github.com/DioxusLabs/dioxus) | 23.0 GiB | 142.1 GiB | 25.4 GiB | 82.1% |
+| [warp](https://github.com/warpdotdev/warp) | 20.2 GiB | 132.9 GiB | 23.7 GiB | 82.2% |
+| [meilisearch](https://github.com/meilisearch/meilisearch) | 11.3 GiB | 81.4 GiB | 11.1 GiB | 86.4% |
 | [tauri](https://github.com/tauri-apps/tauri) | 7.9 GiB | 54.9 GiB | 9.7 GiB | 82.2% |
 | [uv](https://github.com/astral-sh/uv) | 5.5 GiB | 38.6 GiB | 5.3 GiB | 86.2% |
 | [nushell](https://github.com/nushell/nushell) | 6.1 GiB | 26.3 GiB | 6.9 GiB | 73.6% |
 | [starship](https://github.com/starship/starship) | 2.1 GiB | 21.0 GiB | 2.1 GiB | 89.8% |
-| [delta](https://github.com/dandavison/delta) | 0.6 GiB | 3.3 GiB | 1.0 GiB | 68.6% |
+| [vaultwarden](https://github.com/dani-garcia/vaultwarden) | 2.5 GiB | 14.1 GiB | 2.6 GiB | 81.2% |
 | [just](https://github.com/casey/just) | 0.6 GiB | 2.7 GiB | 0.6 GiB | 76.6% |
-| [bat](https://github.com/sharkdp/bat) | 0.9 GiB | 2.0 GiB | 1.2 GiB | 38.3% |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | 0.3 GiB | 0.8 GiB | 0.3 GiB | 65.7% |
 | [fd](https://github.com/sharkdp/fd) | 0.2 GiB | 0.6 GiB | 0.2 GiB | 72.7% |
 
 **Linux**
 
 | Project | First build | `cargo build` | `cargo gc build` | Less |
 |---|--:|--:|--:|--:|
+| [codex](https://github.com/openai/codex) | 25.1 GiB | 103.6 GiB | 88.2 GiB | 14.8% |
 | [nushell](https://github.com/nushell/nushell) | 7.9 GiB | 32.6 GiB | 8.3 GiB | 74.4% |
 | [starship](https://github.com/starship/starship) | 2.3 GiB | 29.5 GiB | 2.3 GiB | 92.2% |
+| [rustdesk](https://github.com/rustdesk/rustdesk) | 7.2 GiB | 10.6 GiB | 7.2 GiB | 32.0% |
+| [oxc](https://github.com/oxc-project/oxc) | 4.5 GiB | 9.3 GiB | 4.5 GiB | 51.1% |
 | [delta](https://github.com/dandavison/delta) | 0.8 GiB | 5.1 GiB | 1.4 GiB | 72.7% |
 | [bat](https://github.com/sharkdp/bat) | 1.1 GiB | 2.6 GiB | 1.2 GiB | 52.0% |
 | [just](https://github.com/casey/just) | 0.7 GiB | 2.5 GiB | 0.8 GiB | 70.5% |
@@ -91,8 +96,13 @@ needs. cargo-gc removes only what your builds can no longer use.
 | [fd](https://github.com/sharkdp/fd) | 0.2 GiB | 1.0 GiB | 0.4 GiB | 59.9% |
 <!-- /results -->
 
-First build is the first of those commits, built from scratch. At every commit, both compiled
-the same crates. [Machines, method and raw data](bench/README.md).
+These are each system's 10 largest savings. First build is the first of those commits, built
+from scratch. At every commit, both compiled the same crates.
+[Every run, with machines, method and raw data](bench/README.md).
+
+codex grew anyway, mostly in rustc's incremental caches: on Linux they went from 8.4 to 42.6
+GiB, against 49.3 GiB with plain Cargo, because cargo gc keeps one cache for each build of a
+crate it keeps, and those crates were still in use.
 
 ## Use
 
@@ -187,6 +197,8 @@ build directory is not `target`. If you also use Swatinem/rust-cache, set its
   `rust-analyzer.check.overrideCommand`.
 - A binary built before a crate it uses was recompiled, and not rebuilt since, loses that
   crate's debug info: rebuild it to debug it.
+- A git dependency that moves to a new commit at the same version keeps its earlier builds
+  until they age out after `--keep` generations: `Cargo.lock` lists the same name and version.
 - On Windows, programs that `cargo run` and `cargo test` start see a pipe for stderr rather
   than a console, and `--max-size` counts file lengths rather than allocated space.
 

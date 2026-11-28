@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T13:53:25.981Z",
+  "question": "How big does debug/ get across rustdesk's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "rustdesk",
+    "repo": "https://github.com/rustdesk/rustdesk",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/work/c",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "9e947ab2da5e7ba6a053a93f65a95514194c228c",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 64,
+      "memoryBytes": 130450386944,
+      "os": "linux 7.0.0-43-generic x64"
+    },
+    "project": {
+      "repo": "https://github.com/rustdesk/rustdesk",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "d4df77e2fd42d0b7afc3ddb78aceae539033ee37",
+      "committedAt": "2026-11-14T09:03:41+08:00",
+      "subject": "fix(lang): keep the ?key= and @public syntax in the ID field tooltips (#17016)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 142.040017127,
+        "profileBytes": 7756009472,
+        "incrementalBytes": 898699264,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 156.249791032,
+        "profileBytes": 7756238848,
+        "incrementalBytes": 898736128,
+        "units": 1051
+      }
+    },
+    {
+      "step": 2,
+      "commit": "a89a82f911d9e1bfe742e79ccb2aeaaa3c950d20",
+      "committedAt": "2026-11-14T10:24:40+08:00",
+      "subject": "fix(fs): recognise compressed file extensions in any letter case (#17017)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.301047168000018,
+        "profileBytes": 7742939136,
+        "incrementalBytes": 885596160,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.34682802100002,
+        "profileBytes": 7743180800,
+        "incrementalBytes": 885645312,
+        "units": 1051
+      }
+    },
+    {
+      "step": 3,
+      "commit": "fc9713c1b8ed78e780f7b1d35c63e80a05c5bdd9",
+      "committedAt": "2026-11-14T13:05:31+08:00",
+      "subject": "Update Portuguese translations for address book and forever (#17038)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.572463846000026,
+        "profileBytes": 7742447616,
+        "incrementalBytes": 885108736,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.514597658000014,
+        "profileBytes": 7742689280,
+        "incrementalBytes": 885153792,
+        "units": 1051
+      }
+    },
+    {
+      "step": 4,
+      "commit": "febee50a6e25630e471f2d3f5044044edde4db31",
+      "committedAt": "2026-11-15T11:20:09+08:00",
+      "subject": "fix: subscribe clipboard services from permission switches only after authorization (#17065)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.651824808000004,
+        "profileBytes": 7743713280,
+        "incrementalBytes": 886362112,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.537390371999994,
+        "profileBytes": 7743967232,
+        "incrementalBytes": 886415360,
+        "units": 1051
+      }
+    },
+    {
+      "step": 5,
+      "commit": "fcb485bb9033a1e31869ae8e84574a1bf58b8c03",
+      "committedAt": "2026-11-15T11:49:36+08:00",
+      "subject": "Ignore keyboard and clipboard switches on non-remote connections (#17062)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.041507130999992,
+        "profileBytes": 7743090688,
+        "incrementalBytes": 885731328,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.164513949000042,
+        "profileBytes": 7743332352,
+        "incrementalBytes": 885776384,
+        "units": 1051
+      }
+    },
+    {
+      "step": 6,
+      "commit": "506e111460f49f3a7bd92097f200c5b8de7b26a1",
+      "committedAt": "2026-11-15T22:58:13+08:00",
+      "subject": "fix(android): sync input service state to enable-keyboard without the UI (#17064)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9674642659999663,
+        "profileBytes": 7743094784,
+        "incrementalBytes": 885731328,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7706030749999918,
+        "profileBytes": 7743336448,
+        "incrementalBytes": 885776384,
+        "units": 1051
+      }
+    },
+    {
+      "step": 7,
+      "commit": "7949eca16c15b3eb86d89a9d4f5ac223026dd215",
+      "committedAt": "2026-11-15T22:58:36+08:00",
+      "subject": "fix(android): enforce keyboard permission for remote input (#17061)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.334942142000013,
+        "profileBytes": 7742828544,
+        "incrementalBytes": 885469184,
+        "units": 1051
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.96241285000008,
+        "profileBytes": 7743074304,
+        "incrementalBytes": 885518336,
+        "units": 1051
+      }
+    },
+    {
+      "step": 8,
+      "commit": "5b937c3a68c202f93f2e1172a7644d8ecd652c80",
+      "committedAt": "2026-11-16T12:29:21+08:00",
+      "subject": "chore: update webpki-roots to latest Mozilla root store (#17074)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 72.72930690499989,
+        "profileBytes": 11409735680,
+        "incrementalBytes": 1780568064,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 55.77151028799999,
+        "profileBytes": 7757033472,
+        "incrementalBytes": 899596288,
+        "units": 1051
+      }
+    },
+    {
+      "step": 9,
+      "commit": "bca767fcdb8a0b76938b7aeb4ab2782062c53237",
+      "committedAt": "2026-11-16T16:38:35+08:00",
+      "subject": "fix(terminal): background opacity, 1.0 (#17075)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.464014908000012,
+        "profileBytes": 11409739776,
+        "incrementalBytes": 1780568064,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.168837281999993,
+        "profileBytes": 7757041664,
+        "incrementalBytes": 899596288,
+        "units": 1051
+      }
+    },
+    {
+      "step": 10,
+      "commit": "3e953e886a874956d8351d6c25e340ea82dd2343",
+      "committedAt": "2026-11-16T17:30:15+08:00",
+      "subject": "fix: win, reg update, check (#17040)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8854382650000043,
+        "profileBytes": 11409739776,
+        "incrementalBytes": 1780568064,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8558165240000235,
+        "profileBytes": 7757041664,
+        "incrementalBytes": 899596288,
+        "units": 1051
+      }
+    },
+    {
+      "step": 11,
+      "commit": "a98450a995fc0ecc7245494d4e1d1e592bf1f203",
+      "committedAt": "2026-11-17T10:28:25+08:00",
+      "subject": "fix(linux): keep the cursor visible over blank X11 cursors (#17078)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.898649773000042,
+        "profileBytes": 11398627328,
+        "incrementalBytes": 1769435136,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.00774542000005,
+        "profileBytes": 7745933312,
+        "incrementalBytes": 888467456,
+        "units": 1051
+      }
+    },
+    {
+      "step": 12,
+      "commit": "d1d497ff3cb849cb9833b950b94f80126042095e",
+      "committedAt": "2026-11-17T10:52:16+08:00",
+      "subject": "fix(linux/uinput): round relative mouse moves symmetrically (#17087)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.739785358000084,
+        "profileBytes": 11400384512,
+        "incrementalBytes": 1771180032,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.239669255999964,
+        "profileBytes": 7747678208,
+        "incrementalBytes": 890208256,
+        "units": 1051
+      }
+    },
+    {
+      "step": 13,
+      "commit": "b633360372912970a122d915f85bd37dcfb443f2",
+      "committedAt": "2026-11-17T11:01:31+08:00",
+      "subject": "Initialize libsodium before anything uses it (#16974)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.36391956999991,
+        "profileBytes": 11399004160,
+        "incrementalBytes": 1769795584,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.07503982800001,
+        "profileBytes": 7746306048,
+        "incrementalBytes": 888819712,
+        "units": 1051
+      }
+    },
+    {
+      "step": 14,
+      "commit": "54416dcaa127d209f2cfbdc4b08235bae78ccfe6",
+      "committedAt": "2026-11-17T16:59:44+08:00",
+      "subject": "fix(wayland): preserve unmatched streams and validate display offset cache (#17073)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.280756311999983,
+        "profileBytes": 11404062720,
+        "incrementalBytes": 1774669824,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.252481127000063,
+        "profileBytes": 7751372800,
+        "incrementalBytes": 893698048,
+        "units": 1051
+      }
+    },
+    {
+      "step": 15,
+      "commit": "985429669a011729705c293bb6c646024bc3845d",
+      "committedAt": "2026-11-17T23:54:37+08:00",
+      "subject": "docs: point hbb_common links to its own repository (#17094)",
+      "changes": {
+        "files": 29,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6985486500000115,
+        "profileBytes": 11404075008,
+        "incrementalBytes": 1774669824,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2002409579999511,
+        "profileBytes": 7751385088,
+        "incrementalBytes": 893698048,
+        "units": 1051
+      }
+    },
+    {
+      "step": 16,
+      "commit": "d40e1da715fa1694ff4712f394b81a6df6bcd612",
+      "committedAt": "2026-11-18T16:46:05+08:00",
+      "subject": "fix(mobile): align the virtual mouse handle with the peer cursor (#17108)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7218186320000095,
+        "profileBytes": 11404075008,
+        "incrementalBytes": 1774669824,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7824929319999646,
+        "profileBytes": 7751385088,
+        "incrementalBytes": 893698048,
+        "units": 1051
+      }
+    },
+    {
+      "step": 17,
+      "commit": "669cb8ac62aa20d3626395877d7dd0357aec7ed2",
+      "committedAt": "2026-11-18T22:38:27+08:00",
+      "subject": "feat: allow custom clients to hide username and password login (#17092)",
+      "changes": {
+        "files": 58,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.137730814000008,
+        "profileBytes": 11397722112,
+        "incrementalBytes": 1768259584,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.85948053300008,
+        "profileBytes": 7745011712,
+        "incrementalBytes": 887287808,
+        "units": 1051
+      }
+    },
+    {
+      "step": 18,
+      "commit": "0d1cc898288dc5547402ef38164f8555ad10d6a0",
+      "committedAt": "2026-11-19T17:43:55+08:00",
+      "subject": "Fix/privacy mode2 initialization (#17090)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.06371300300001,
+        "profileBytes": 11398598656,
+        "incrementalBytes": 1769144320,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 35.68124992500001,
+        "profileBytes": 7745900544,
+        "incrementalBytes": 888164352,
+        "units": 1051
+      }
+    },
+    {
+      "step": 19,
+      "commit": "742e507ca66cec7858462ab912d2550628a94de1",
+      "committedAt": "2026-11-19T18:03:34+08:00",
+      "subject": "Feat: Windows, and an option to skip firewall rules (#17107)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4103727730000393,
+        "profileBytes": 11398606848,
+        "incrementalBytes": 1769144320,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3696438540000235,
+        "profileBytes": 7745900544,
+        "incrementalBytes": 888164352,
+        "units": 1051
+      }
+    },
+    {
+      "step": 20,
+      "commit": "dcb6291116158c7cbd9cb40b5a5c5f7986468904",
+      "committedAt": "2026-11-19T18:23:29+08:00",
+      "subject": "Fix/windows clipboard response leak (#17113)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.733317307000048,
+        "profileBytes": 11392311296,
+        "incrementalBytes": 1762848768,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.208152489,
+        "profileBytes": 7739604992,
+        "incrementalBytes": 881868800,
+        "units": 1051
+      }
+    },
+    {
+      "step": 21,
+      "commit": "c50ae975128e3061ee5c209f4eb8fb4a2605380f",
+      "committedAt": "2026-11-19T20:35:50+08:00",
+      "subject": "fix: omit preset address book password from sysinfo uploads (#17130)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.498179000000004,
+        "profileBytes": 11398184960,
+        "incrementalBytes": 1768730624,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.249392525999923,
+        "profileBytes": 7745482752,
+        "incrementalBytes": 887758848,
+        "units": 1051
+      }
+    },
+    {
+      "step": 22,
+      "commit": "304e60492dc87717767c2aab7191c7bbe3af1fe7",
+      "committedAt": "2026-11-20T12:22:59+08:00",
+      "subject": "fix(windows): show an installation tip for a missing service (#16948)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.622268481000095,
+        "profileBytes": 11397300224,
+        "incrementalBytes": 1767849984,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.53927629900002,
+        "profileBytes": 7744598016,
+        "incrementalBytes": 886874112,
+        "units": 1051
+      }
+    },
+    {
+      "step": 23,
+      "commit": "a3b42dfb90dc4742dfdf69b4281c1a73118eb8c0",
+      "committedAt": "2026-11-20T13:06:14+08:00",
+      "subject": "docs: update Chinese README file structure (#17139)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.149482888000086,
+        "profileBytes": 11397312512,
+        "incrementalBytes": 1767849984,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9053876430001109,
+        "profileBytes": 7744610304,
+        "incrementalBytes": 886874112,
+        "units": 1051
+      }
+    },
+    {
+      "step": 24,
+      "commit": "1beb7b30c681cda41565ba875e9dcb7958fdf0ab",
+      "committedAt": "2026-11-20T16:08:54+08:00",
+      "subject": "docs: fix the CONTRIBUTING link in README-PTBR (#17132)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7535727819998282,
+        "profileBytes": 11397312512,
+        "incrementalBytes": 1767849984,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8000427570000757,
+        "profileBytes": 7744610304,
+        "incrementalBytes": 886874112,
+        "units": 1051
+      }
+    },
+    {
+      "step": 25,
+      "commit": "326deef884f6937f384bc880b7b0da4306670a06",
+      "committedAt": "2026-11-20T16:09:10+08:00",
+      "subject": "Update Italian language (#17126)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.96873671099986,
+        "profileBytes": 11397083136,
+        "incrementalBytes": 1767620608,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.88077629900002,
+        "profileBytes": 7744385024,
+        "incrementalBytes": 886648832,
+        "units": 1051
+      }
+    },
+    {
+      "step": 26,
+      "commit": "da85f7ae699471bd07135d5f44beeba2eabb4c96",
+      "committedAt": "2026-11-20T16:09:39+08:00",
+      "subject": "i18n(fa): overhaul Persian translations, fix RTL word ordering, and standardize terminology (#17101)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.608486391999993,
+        "profileBytes": 11397107712,
+        "incrementalBytes": 1767657472,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.261822285,
+        "profileBytes": 7744405504,
+        "incrementalBytes": 886677504,
+        "units": 1051
+      }
+    },
+    {
+      "step": 27,
+      "commit": "4171ba4d177ff9dab8d1abf6638edb6e87684ac5",
+      "committedAt": "2026-11-20T16:09:57+08:00",
+      "subject": "Translate elevated_foreground_window_tip in Turkish (#17093)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.917841043999886,
+        "profileBytes": 11397136384,
+        "incrementalBytes": 1767677952,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.874803249999882,
+        "profileBytes": 7744425984,
+        "incrementalBytes": 886697984,
+        "units": 1051
+      }
+    },
+    {
+      "step": 28,
+      "commit": "144a743d0a5c124f9dd374bdc1ecc9eb5d433401",
+      "committedAt": "2026-11-20T17:15:28+08:00",
+      "subject": "Keep the caret in dialog text fields on Flutter 3.44 desktop builds (#17146)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1979351629999,
+        "profileBytes": 11397144576,
+        "incrementalBytes": 1767677952,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8320813959999941,
+        "profileBytes": 7744425984,
+        "incrementalBytes": 886697984,
+        "units": 1051
+      }
+    },
+    {
+      "step": 29,
+      "commit": "eedf39e3cb1a4007374f134ff6fd5ec007bcb6b7",
+      "committedAt": "2026-11-21T00:19:47+08:00",
+      "subject": "docs: fix broken nightly and server-demo links in VN/DA READMEs (#17150)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7347253250000068,
+        "profileBytes": 11397144576,
+        "incrementalBytes": 1767677952,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8254761939998716,
+        "profileBytes": 7744425984,
+        "incrementalBytes": 886697984,
+        "units": 1051
+      }
+    },
+    {
+      "step": 30,
+      "commit": "e0f1154f74d1943288618f8f90eb9fc53b28dc72",
+      "committedAt": "2026-11-21T10:11:12+08:00",
+      "subject": "docs: use https for DCO links and fix the NL self-host server URL (#17152)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7819975610000547,
+        "profileBytes": 11397144576,
+        "incrementalBytes": 1767677952,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9347226869999431,
+        "profileBytes": 7744425984,
+        "incrementalBytes": 886697984,
+        "units": 1051
+      }
+    },
+    {
+      "step": 31,
+      "commit": "817ba32b25c4930cd0b8ca7a89aa59b9d4cc94e2",
+      "committedAt": "2026-11-21T13:02:01+08:00",
+      "subject": "Fix/macos update dmg eject (#16921)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.858896393999923,
+        "profileBytes": 11397144576,
+        "incrementalBytes": 1767677952,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7208513439998496,
+        "profileBytes": 7744430080,
+        "incrementalBytes": 886697984,
+        "units": 1051
+      }
+    },
+    {
+      "step": 32,
+      "commit": "8e1433d4a24852302700c4dd54e8b901f350077c",
+      "committedAt": "2026-11-21T22:15:42+08:00",
+      "subject": "Fix/cm chat remote input (#17119)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.124964237000096,
+        "profileBytes": 11397750784,
+        "incrementalBytes": 1768288256,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.974311086000178,
+        "profileBytes": 7745052672,
+        "incrementalBytes": 887312384,
+        "units": 1051
+      }
+    },
+    {
+      "step": 33,
+      "commit": "534b047525a2ac3cfea4cd2be5e551298b95f436",
+      "committedAt": "2026-11-22T15:38:59+08:00",
+      "subject": "Send navigation, Windows and Menu keys with the extended flag on Windows (#17174)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3712354220000562,
+        "profileBytes": 11397763072,
+        "incrementalBytes": 1768288256,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5833965729998891,
+        "profileBytes": 7745056768,
+        "incrementalBytes": 887312384,
+        "units": 1051
+      }
+    },
+    {
+      "step": 34,
+      "commit": "be181a9d182491a5859fc1bf3ced99bc5aa86a8c",
+      "committedAt": "2026-11-22T17:14:24+08:00",
+      "subject": "Fix/tcp websocket error propagation (#16946)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 45.046406142999885,
+        "profileBytes": 11407781888,
+        "incrementalBytes": 1777717248,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 56.879783553000074,
+        "profileBytes": 7755067392,
+        "incrementalBytes": 896733184,
+        "units": 1051
+      }
+    },
+    {
+      "step": 35,
+      "commit": "90f3fb136b6ea804643b6125ef9fe2d7bbc6551c",
+      "committedAt": "2026-11-23T00:04:20+08:00",
+      "subject": "fix(linux): capture Wayland portals that offer only DMA-BUF (niri) (#17175)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 48.72461974900006,
+        "profileBytes": 11408183296,
+        "incrementalBytes": 1777627136,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 44.53759264400019,
+        "profileBytes": 7755468800,
+        "incrementalBytes": 896643072,
+        "units": 1051
+      }
+    },
+    {
+      "step": 36,
+      "commit": "5a64e7a61ff88b81d576b1f7c5789343f26438d8",
+      "committedAt": "2026-11-23T00:38:35+08:00",
+      "subject": "macOS: implement View Camera (remote camera viewing) (#17135)",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.53022889899998,
+        "profileBytes": 11400896512,
+        "incrementalBytes": 1770348544,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.568571094000013,
+        "profileBytes": 7748198400,
+        "incrementalBytes": 889368576,
+        "units": 1051
+      }
+    },
+    {
+      "step": 37,
+      "commit": "66fabdf305eff91385e4944c0565fa8ef5a7b730",
+      "committedAt": "2026-11-23T09:34:55+08:00",
+      "subject": "docs: move video codec from hbb_common to scrap in README file structure (#17189)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.511192144999979,
+        "profileBytes": 11400900608,
+        "incrementalBytes": 1770348544,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3936666630001273,
+        "profileBytes": 7748198400,
+        "incrementalBytes": 889368576,
+        "units": 1051
+      }
+    },
+    {
+      "step": 38,
+      "commit": "9724512429b053be04cdb843345e99ddcccdb80e",
+      "committedAt": "2026-11-23T13:24:48+08:00",
+      "subject": "feat(linux): ship DRM capture in every Linux package behind allow-drm-capture (#17089)",
+      "changes": {
+        "files": 76,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.469783567999954,
+        "profileBytes": 11402174464,
+        "incrementalBytes": 1771368448,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 41.64093971100007,
+        "profileBytes": 7749488640,
+        "incrementalBytes": 890384384,
+        "units": 1051
+      }
+    },
+    {
+      "step": 39,
+      "commit": "cc3300d1bbe3e832e8882daf52df12fe5b2e0100",
+      "committedAt": "2026-11-23T17:15:47+08:00",
+      "subject": "refact: Remove outdated selinux helper card (#17197)",
+      "changes": {
+        "files": 55,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.76958054700005,
+        "profileBytes": 11399921664,
+        "incrementalBytes": 1769172992,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.645295731999912,
+        "profileBytes": 7747231744,
+        "incrementalBytes": 888188928,
+        "units": 1051
+      }
+    },
+    {
+      "step": 40,
+      "commit": "51f94394ce61e1f3d26229565c326b2862cbdd1f",
+      "committedAt": "2026-11-23T17:38:04+08:00",
+      "subject": "refact: Remove unused selinux check",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.80133963000006,
+        "profileBytes": 11394531328,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.664756551000057,
+        "profileBytes": 7741841408,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 41,
+      "commit": "e5afd9c75b540e09f23590b297e0782a843b52fc",
+      "committedAt": "2026-11-24T23:12:22+08:00",
+      "subject": "Add pull request template",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2505855579997878,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1079784190000501,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 42,
+      "commit": "003637af9fbd7d921a8dd075a97dd9d7d7dca1b9",
+      "committedAt": "2026-11-24T23:15:05+08:00",
+      "subject": "PR template: require video or screenshots for UI changes",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6924054320000578,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7741975149998906,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 43,
+      "commit": "0039611d7bbbc28d2126dfc29336efa07f0fc871",
+      "committedAt": "2026-11-24T23:16:46+08:00",
+      "subject": "PR template: link the approval and testing policies in visible text",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6816473250000272,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0526230540000834,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 44,
+      "commit": "b03e55e2665efe8dfb537a75461dd29061721f2f",
+      "committedAt": "2026-11-24T23:17:16+08:00",
+      "subject": "PR template: match the \"may be closed\" wording of discussion #17223",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7286733630001545,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.88906315000006,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 45,
+      "commit": "a02f76c48dc48299c0da0c93c2f15b01960b98a2",
+      "committedAt": "2026-11-24T23:20:24+08:00",
+      "subject": "PR template: ask for cross-review by other AI models",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7086994709998835,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8104416119998786,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 46,
+      "commit": "a0c0963c483fc8f1aeed4547787d1673adcb583c",
+      "committedAt": "2026-11-24T23:46:30+08:00",
+      "subject": "Add PR evidence check and AI cross-review section",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6940787249999121,
+        "profileBytes": 11394535424,
+        "incrementalBytes": 1763774464,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8145203050000127,
+        "profileBytes": 7741845504,
+        "incrementalBytes": 882798592,
+        "units": 1051
+      }
+    },
+    {
+      "step": 47,
+      "commit": "45e34a69239c2c2467fd02af8ee97263ff26ef23",
+      "committedAt": "2026-11-26T23:14:19+08:00",
+      "subject": "Update it.rs (#17265)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.916854341000086,
+        "profileBytes": 11399155712,
+        "incrementalBytes": 1768394752,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.601551410000074,
+        "profileBytes": 7746465792,
+        "incrementalBytes": 887418880,
+        "units": 1051
+      }
+    },
+    {
+      "step": 48,
+      "commit": "5c680b4d86c994a9de8a598c9afc7e5d3d5061bd",
+      "committedAt": "2026-11-27T23:34:34+08:00",
+      "subject": "Make the idle API heartbeat interval configurable (#17256)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.11156711199996,
+        "profileBytes": 11402792960,
+        "incrementalBytes": 1772019712,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.989990448000142,
+        "profileBytes": 7750090752,
+        "incrementalBytes": 891035648,
+        "units": 1051
+      }
+    },
+    {
+      "step": 49,
+      "commit": "104ef2a86505ba4988dd7dca040aa92de49ab139",
+      "committedAt": "2026-11-27T23:50:30+08:00",
+      "subject": "fix(fs): compare modified time in whole seconds in write confirmation (#17290)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.77208650199999,
+        "profileBytes": 11395883008,
+        "incrementalBytes": 1765122048,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 28.280394327000018,
+        "profileBytes": 7743188992,
+        "incrementalBytes": 884129792,
+        "units": 1051
+      }
+    },
+    {
+      "step": 50,
+      "commit": "f30effa2987c20fa24748c926a004ceb035d7f1b",
+      "committedAt": "2026-11-28T18:09:12+08:00",
+      "subject": "fix(terminal): bump portable-pty so 32-bit Windows calls ConPTY as stdcall (#17302)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.303384498000145,
+        "profileBytes": 11400142848,
+        "incrementalBytes": 1769377792,
+        "units": 1077
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.140440616999985,
+        "profileBytes": 7747436544,
+        "incrementalBytes": 888389632,
+        "units": 1051
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

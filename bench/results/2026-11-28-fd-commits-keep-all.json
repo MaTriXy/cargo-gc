@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T14:05:48.540Z",
+  "question": "How big does debug/ get across fd's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "fd",
+    "repo": "https://github.com/sharkdp/fd",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 1000000,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench/keepall",
+    "minFreeBytes": 5368709120
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "f81c03378872d5723edb95fe61bc30ac1050760f",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+    "machine": {
+      "model": "Mac16,8",
+      "cpu": "Apple M4 Pro",
+      "cores": 12,
+      "memoryBytes": 51539607552,
+      "os": "darwin 25.6.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/sharkdp/fd",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 1000000 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "468cd4371a64b5b5c4d683366793abfbb154aaeb",
+      "committedAt": "2026-09-16T00:43:22-06:00",
+      "subject": "docs(exec): clarify command ordering and output grouping for -x/--exec",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.795498416999997,
+        "profileBytes": 183205888,
+        "incrementalBytes": 22986752,
+        "units": 77
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.992429084,
+        "profileBytes": 182763520,
+        "incrementalBytes": 23121920,
+        "units": 77
+      }
+    },
+    {
+      "step": 2,
+      "commit": "5bbfa3eb1d1f3df78b9def10ea1c074307f9f22e",
+      "committedAt": "2026-09-16T00:43:22-06:00",
+      "subject": "docs(exec): explain repeated commands for each file",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.3458117500000006,
+        "profileBytes": 182128640,
+        "incrementalBytes": 21696512,
+        "units": 77
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.4406322909999942,
+        "profileBytes": 181342208,
+        "incrementalBytes": 21700608,
+        "units": 77
+      }
+    },
+    {
+      "step": 3,
+      "commit": "19a55aadcda234e3152281cd918161b2a8558177",
+      "committedAt": "2026-09-20T00:48:11-06:00",
+      "subject": "docs(help): pattern is mandatory for path",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.3619025830000027,
+        "profileBytes": 183447552,
+        "incrementalBytes": 22745088,
+        "units": 77
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7091421249999983,
+        "profileBytes": 181403648,
+        "incrementalBytes": 21762048,
+        "units": 77
+      }
+    },
+    {
+      "step": 4,
+      "commit": "9e8927e8f3ee7bb699df55cb0b440f848dce6857",
+      "committedAt": "2026-09-20T00:50:40-06:00",
+      "subject": "build(deps): bump clap_complete from 4.6.5 to 4.6.9",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.766661833999999,
+        "profileBytes": 221372416,
+        "incrementalBytes": 45465600,
+        "units": 79
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.0321195,
+        "profileBytes": 182480896,
+        "incrementalBytes": 22855680,
+        "units": 77
+      }
+    },
+    {
+      "step": 5,
+      "commit": "e46230b2c3d4c9fd5b101efa53cebc24a91f273b",
+      "committedAt": "2026-09-24T00:58:42-06:00",
+      "subject": "test: Don't fail on Windows without `echo` and GNU `ls`",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.15476724999998986,
+        "profileBytes": 221372416,
+        "incrementalBytes": 45465600,
+        "units": 79
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.21791062499998953,
+        "profileBytes": 182480896,
+        "incrementalBytes": 22855680,
+        "units": 77
+      }
+    },
+    {
+      "step": 6,
+      "commit": "2797c4a6d579ebb1bac8a6b3c58ab9db90bed116",
+      "committedAt": "2026-09-24T00:58:42-06:00",
+      "subject": "test: run test_exec_with_separator on Windows when echo is available",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.16501933300000382,
+        "profileBytes": 221372416,
+        "incrementalBytes": 45465600,
+        "units": 79
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.19867849999999454,
+        "profileBytes": 182480896,
+        "incrementalBytes": 22855680,
+        "units": 77
+      }
+    },
+    {
+      "step": 7,
+      "commit": "ce97e473ebaec49697c07daa50a7bc2b32f713d2",
+      "committedAt": "2026-09-24T01:34:13-06:00",
+      "subject": "Merge pull request #2039 from hexbinoct/fix/min-depth-broken-symlink",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.529073541999998,
+        "profileBytes": 222965760,
+        "incrementalBytes": 45240320,
+        "units": 79
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3033921249999985,
+        "profileBytes": 182652928,
+        "incrementalBytes": 23027712,
+        "units": 77
+      }
+    },
+    {
+      "step": 8,
+      "commit": "3460b1e96c3c54ce524dd1763ff361607e323a7f",
+      "committedAt": "2026-10-02T18:49:54-06:00",
+      "subject": "Merge pull request #2148 from sharkdp/dependabot/cargo/crossbeam-channel-0.5.17",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.070949374999996,
+        "profileBytes": 262045696,
+        "incrementalBytes": 68620288,
+        "units": 81
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.270363208999989,
+        "profileBytes": 182296576,
+        "incrementalBytes": 22667264,
+        "units": 77
+      }
+    },
+    {
+      "step": 9,
+      "commit": "9fe5cb7860163d6ed8889d014d8e00aab7e05bd5",
+      "committedAt": "2026-10-04T22:52:14-06:00",
+      "subject": "Merge pull request #2143 from tmccombs/broken-symlink-refactor",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.0828071659999985,
+        "profileBytes": 260800512,
+        "incrementalBytes": 67018752,
+        "units": 81
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.196385750000001,
+        "profileBytes": 181477376,
+        "incrementalBytes": 21848064,
+        "units": 77
+      }
+    },
+    {
+      "step": 10,
+      "commit": "b010841c6d2ecb37cb6cd9125de25b465a48eab4",
+      "committedAt": "2026-10-05T19:06:39-06:00",
+      "subject": "Merge pull request #2150 from nyurik/binstall",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.26915908299999136,
+        "profileBytes": 260800512,
+        "incrementalBytes": 67018752,
+        "units": 81
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2811156670000055,
+        "profileBytes": 181477376,
+        "incrementalBytes": 21848064,
+        "units": 77
+      }
+    },
+    {
+      "step": 11,
+      "commit": "c71afdf0c5eb19b3ee9462a5c25b07a0c71f3317",
+      "committedAt": "2026-10-05T19:08:46-06:00",
+      "subject": "Merge pull request #2147 from sharkdp/dependabot/cargo/globset-0.4.20",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.610774208000002,
+        "profileBytes": 303169536,
+        "incrementalBytes": 90247168,
+        "units": 84
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.476168166999997,
+        "profileBytes": 183070720,
+        "incrementalBytes": 23429120,
+        "units": 77
+      }
+    },
+    {
+      "step": 12,
+      "commit": "24c8a829f6c92ef57082cae000b52a1d27c899a4",
+      "committedAt": "2026-10-05T19:10:02-06:00",
+      "subject": "Merge pull request #2145 from sharkdp/dependabot/cargo/jiff-0.2.37",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.109710167000012,
+        "profileBytes": 354672640,
+        "incrementalBytes": 113049600,
+        "units": 86
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.312813874999993,
+        "profileBytes": 181698560,
+        "incrementalBytes": 22544384,
+        "units": 77
+      }
+    },
+    {
+      "step": 13,
+      "commit": "14dcd92fb76ca0ebc2e82671a275f67c790d25fc",
+      "committedAt": "2026-10-05T21:00:00-06:00",
+      "subject": "Merge pull request #2144 from sharkdp/dependabot/cargo/normpath-1.5.2",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.8760266250000277,
+        "profileBytes": 391733248,
+        "incrementalBytes": 135659520,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.308677124999988,
+        "profileBytes": 181825536,
+        "incrementalBytes": 22671360,
+        "units": 77
+      }
+    },
+    {
+      "step": 14,
+      "commit": "b6ca4e02167833c2c492de6ae9d06b56488d4696",
+      "committedAt": "2026-10-17T00:12:31-06:00",
+      "subject": "Merge pull request #2152 from sharkdp/dependabot/github_actions/vedantmgoyal9/winget-releaser-b7370d4d152efdce803a26cc6ca9eee58cb2ad54",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.4019537919999857,
+        "profileBytes": 391733248,
+        "incrementalBytes": 135659520,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.42305466700001854,
+        "profileBytes": 181825536,
+        "incrementalBytes": 22671360,
+        "units": 77
+      }
+    },
+    {
+      "step": 15,
+      "commit": "91f5abbfa5064346841421c0f833a222469a7a86",
+      "committedAt": "2026-10-17T15:55:08-06:00",
+      "subject": "Merge pull request #2179 from ump45nose/man-no-ignore-parent",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.11003837500000373,
+        "profileBytes": 391733248,
+        "incrementalBytes": 135659520,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.13972262499999488,
+        "profileBytes": 181825536,
+        "incrementalBytes": 22671360,
+        "units": 77
+      }
+    },
+    {
+      "step": 16,
+      "commit": "dbfe46bd1d068a7e5b41086298ce23052c8d521f",
+      "committedAt": "2026-10-17T22:16:47-06:00",
+      "subject": "Merge pull request #2168 from ump45nose/completion-gibibytes",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.11499245900000096,
+        "profileBytes": 391733248,
+        "incrementalBytes": 135659520,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.1910966250000056,
+        "profileBytes": 181825536,
+        "incrementalBytes": 22671360,
+        "units": 77
+      }
+    },
+    {
+      "step": 17,
+      "commit": "41ee5e954c55dd4b212a7ed2ed7ad6c9779a63b2",
+      "committedAt": "2026-10-20T01:45:47-06:00",
+      "subject": "Merge pull request #2173 from manish-9245/fix/382-filetypes-ctor",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.533583083000005,
+        "profileBytes": 391589888,
+        "incrementalBytes": 134971392,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.568429084000003,
+        "profileBytes": 181088256,
+        "incrementalBytes": 21925888,
+        "units": 77
+      }
+    },
+    {
+      "step": 18,
+      "commit": "c3dccad2456fa56f3371b3db10fb34a1ef8b3e3f",
+      "committedAt": "2026-10-20T22:46:43-06:00",
+      "subject": "Merge pull request #2160 from sharkdp/dependabot/github_actions/actions/upload-artifact-7.0.2",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.13119012499999372,
+        "profileBytes": 391589888,
+        "incrementalBytes": 134971392,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.1428633329999866,
+        "profileBytes": 181088256,
+        "incrementalBytes": 21925888,
+        "units": 77
+      }
+    },
+    {
+      "step": 19,
+      "commit": "cfed17a2bc4a2a27eeb90932b94f4c5680a78741",
+      "committedAt": "2026-10-21T00:04:16-06:00",
+      "subject": "Merge pull request #2165 from ump45nose/completion-and-takes-a-pattern",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.1245582080000022,
+        "profileBytes": 391589888,
+        "incrementalBytes": 134971392,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.14797770799999124,
+        "profileBytes": 181088256,
+        "incrementalBytes": 21925888,
+        "units": 77
+      }
+    },
+    {
+      "step": 20,
+      "commit": "8888f6d9df20c4981bfae2efaec63953ce61f8d4",
+      "committedAt": "2026-10-21T23:58:45-06:00",
+      "subject": "Merge pull request #1739 from adamnemecek/master",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2172608330000076,
+        "profileBytes": 391667712,
+        "incrementalBytes": 134873088,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2390339159999857,
+        "profileBytes": 180989952,
+        "incrementalBytes": 21827584,
+        "units": 77
+      }
+    },
+    {
+      "step": 21,
+      "commit": "9e904639aee44df4507200cf0ed5e8531e120d6f",
+      "committedAt": "2026-10-22T00:29:09-06:00",
+      "subject": "Merge pull request #2187 from ump45nose/docs/threads-default-cap",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.029928749999992,
+        "profileBytes": 392949760,
+        "incrementalBytes": 135880704,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9591330000000016,
+        "profileBytes": 181006336,
+        "incrementalBytes": 21843968,
+        "units": 77
+      }
+    },
+    {
+      "step": 22,
+      "commit": "e3eead9da73fb6bcc41f692304e3c8f968a3ceb1",
+      "committedAt": "2026-10-23T01:31:04-06:00",
+      "subject": "Merge pull request #2185 from mabunemeh/fix-inline-flags-smart-case",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4722361249999958,
+        "profileBytes": 393572352,
+        "incrementalBytes": 135135232,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7859826250000042,
+        "profileBytes": 181284864,
+        "incrementalBytes": 22089728,
+        "units": 77
+      }
+    },
+    {
+      "step": 23,
+      "commit": "08a3a48a5a26302e463a2ccedc61da2598536664",
+      "committedAt": "2026-10-23T22:27:13-06:00",
+      "subject": "Merge pull request #2190 from NavpreetSSidhu/man-type-list-indent",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.39230162499999277,
+        "profileBytes": 393572352,
+        "incrementalBytes": 135135232,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.4390798340000038,
+        "profileBytes": 181284864,
+        "incrementalBytes": 22089728,
+        "units": 77
+      }
+    },
+    {
+      "step": 24,
+      "commit": "c44735ec0f130c2486afe9c976937c03b57a8c62",
+      "committedAt": "2026-10-24T13:06:58-06:00",
+      "subject": "Merge pull request #2172 from ump45nose/completion-type-dir-alias",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.4272340839999961,
+        "profileBytes": 393572352,
+        "incrementalBytes": 135135232,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.5401040410000132,
+        "profileBytes": 181284864,
+        "incrementalBytes": 22089728,
+        "units": 77
+      }
+    },
+    {
+      "step": 25,
+      "commit": "d76b4e3e5b380081f01c4e6c1caaf688038679a9",
+      "committedAt": "2026-10-27T21:27:06-06:00",
+      "subject": "Merge pull request #2196 from parneetsingh022/main",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.522833917000011,
+        "profileBytes": 393363456,
+        "incrementalBytes": 134893568,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7030573750000038,
+        "profileBytes": 181043200,
+        "incrementalBytes": 21848064,
+        "units": 77
+      }
+    },
+    {
+      "step": 26,
+      "commit": "afcefdd4edabe1a888e2b5ea7b06b497aac83626",
+      "committedAt": "2026-10-27T22:15:11-06:00",
+      "subject": "Merge pull request #2183 from tmccombs/zsh-updates",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6514683329999971,
+        "profileBytes": 393363456,
+        "incrementalBytes": 134893568,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3918390420000069,
+        "profileBytes": 181043200,
+        "incrementalBytes": 21848064,
+        "units": 77
+      }
+    },
+    {
+      "step": 27,
+      "commit": "87c69e8f9b348b429488d7f07405ab125d6ece42",
+      "committedAt": "2026-10-27T23:09:39-06:00",
+      "subject": "Merge pull request #2157 from ump45nose/doc-no-ignore-typo",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.684645208000002,
+        "profileBytes": 394592256,
+        "incrementalBytes": 135909376,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.972220708000008,
+        "profileBytes": 181071872,
+        "incrementalBytes": 21876736,
+        "units": 77
+      }
+    },
+    {
+      "step": 28,
+      "commit": "22d11e135263621eebd1521f99d54413f8da164e",
+      "committedAt": "2026-10-27T23:40:36-06:00",
+      "subject": "Merge pull request #2162 from ump45nose/completion-no-ignore-parent-desc",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.519036666,
+        "profileBytes": 394592256,
+        "incrementalBytes": 135909376,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.49842699999999607,
+        "profileBytes": 181071872,
+        "incrementalBytes": 21876736,
+        "units": 77
+      }
+    },
+    {
+      "step": 29,
+      "commit": "3c784f63b8e7976650682d550926bb79e9e1f640",
+      "committedAt": "2026-10-27T23:54:24-06:00",
+      "subject": "Merge pull request #2193 from NavpreetSSidhu/unrestricted-overrides",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.736153250000003,
+        "profileBytes": 398036992,
+        "incrementalBytes": 136044544,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.307879958000005,
+        "profileBytes": 182411264,
+        "incrementalBytes": 23257088,
+        "units": 77
+      }
+    },
+    {
+      "step": 30,
+      "commit": "434d80ef92df18e7e7b68c5a6d4501b688bd0567",
+      "committedAt": "2026-10-27T23:55:14-06:00",
+      "subject": "Merge pull request #2146 from sharkdp/dependabot/cargo/test-case-3.4.0",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.4402490000000107,
+        "profileBytes": 398036992,
+        "incrementalBytes": 136044544,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6606112089999951,
+        "profileBytes": 182411264,
+        "incrementalBytes": 23257088,
+        "units": 77
+      }
+    },
+    {
+      "step": 31,
+      "commit": "1a07935edccca1f54c53afb827e1935e73a046f1",
+      "committedAt": "2026-10-28T00:59:50-06:00",
+      "subject": "Merge pull request #2178 from ump45nose/zsh-format-option",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.37567379100000836,
+        "profileBytes": 398036992,
+        "incrementalBytes": 136044544,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.32182491699999083,
+        "profileBytes": 182411264,
+        "incrementalBytes": 23257088,
+        "units": 77
+      }
+    },
+    {
+      "step": 32,
+      "commit": "b7a0a29d07c3d0e9e0a41155019acada08831a6c",
+      "committedAt": "2026-10-28T01:16:47-06:00",
+      "subject": "Merge pull request #2203 from tmccombs/changelog-fix",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.13297487500001443,
+        "profileBytes": 398036992,
+        "incrementalBytes": 136044544,
+        "units": 88
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3248389579999785,
+        "profileBytes": 182411264,
+        "incrementalBytes": 23257088,
+        "units": 77
+      }
+    },
+    {
+      "step": 33,
+      "commit": "5e10274e350b5c20407dcfa6d42be6971242b377",
+      "committedAt": "2026-10-28T23:04:04-06:00",
+      "subject": "Merge pull request #2191 from tmccombs/pattern-refactor",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 53.75824966700002,
+        "profileBytes": 549146624,
+        "incrementalBytes": 156385280,
+        "units": 153
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.54744200000004,
+        "profileBytes": 183947264,
+        "incrementalBytes": 22835200,
+        "units": 81
+      }
+    },
+    {
+      "step": 34,
+      "commit": "8b14e8dc5f1bd8c2656d735e80f1e6335b335bbf",
+      "committedAt": "2026-10-30T01:33:38-06:00",
+      "subject": "Merge pull request #2202 from meop/ci/windows-arm64-gnullvm",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5774225839999854,
+        "profileBytes": 544940032,
+        "incrementalBytes": 156385280,
+        "units": 153
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.20671374999999534,
+        "profileBytes": 183947264,
+        "incrementalBytes": 22835200,
+        "units": 81
+      }
+    },
+    {
+      "step": 35,
+      "commit": "e40fab1fadd1450bac8c57b55eb4c6828b99ca0a",
+      "committedAt": "2026-10-31T23:19:09-06:00",
+      "subject": "Merge pull request #2208 from Duo-ee/fix-2207-verbatim-prefix",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2879361250000074,
+        "profileBytes": 543358976,
+        "incrementalBytes": 154783744,
+        "units": 153
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3854866249999613,
+        "profileBytes": 182976512,
+        "incrementalBytes": 21864448,
+        "units": 81
+      }
+    },
+    {
+      "step": 36,
+      "commit": "cc4e40fa4e32d61733cd72926e233a3fb6c8d56d",
+      "committedAt": "2026-11-01T00:37:10-06:00",
+      "subject": "Merge pull request #2164 from paoValle/fix/2121-mimalloc-ld-preload",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.18122012499999254,
+        "profileBytes": 542838784,
+        "incrementalBytes": 154783744,
+        "units": 153
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2502907499999856,
+        "profileBytes": 182976512,
+        "incrementalBytes": 21864448,
+        "units": 81
+      }
+    },
+    {
+      "step": 37,
+      "commit": "193d0df1d0ad455e44506953a2cd80428203ff35",
+      "committedAt": "2026-11-04T02:08:33-07:00",
+      "subject": "Merge pull request #2214 from sharkdp/release-10.5.1",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.1164834169999813,
+        "profileBytes": 579653632,
+        "incrementalBytes": 177528832,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.355820083999948,
+        "profileBytes": 184385536,
+        "incrementalBytes": 23273472,
+        "units": 81
+      }
+    },
+    {
+      "step": 38,
+      "commit": "4bb679ed874f60a81ceda4e0803d34549fc4ed98",
+      "committedAt": "2026-11-06T23:10:40-07:00",
+      "subject": "Merge pull request #2218 from tmccombs/zsh-fix",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.13626258399995278,
+        "profileBytes": 579653632,
+        "incrementalBytes": 177528832,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.22798937500000466,
+        "profileBytes": 184385536,
+        "incrementalBytes": 23273472,
+        "units": 81
+      }
+    },
+    {
+      "step": 39,
+      "commit": "ef6d6b15f78c279aabd086e3c0167fa97180f7a3",
+      "committedAt": "2026-11-06T23:20:58-07:00",
+      "subject": "Merge pull request #2182 from tmccombs/smart-case-docs",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6449420829999726,
+        "profileBytes": 580235264,
+        "incrementalBytes": 176898048,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.358482625000004,
+        "profileBytes": 184123392,
+        "incrementalBytes": 23011328,
+        "units": 81
+      }
+    },
+    {
+      "step": 40,
+      "commit": "3a8edbecfd8d1f8ffec390cf3993037016d64468",
+      "committedAt": "2026-11-06T23:26:35-07:00",
+      "subject": "Merge pull request #2197 from BTF-Kabir-2020/fix/format-raw-bytes-piped",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0288447079999605,
+        "profileBytes": 580071424,
+        "incrementalBytes": 176689152,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8756597910000128,
+        "profileBytes": 183021568,
+        "incrementalBytes": 21909504,
+        "units": 81
+      }
+    },
+    {
+      "step": 41,
+      "commit": "edc62af8ada7409ad7eff5473069382d5f6da6a6",
+      "committedAt": "2026-11-06T23:47:48-07:00",
+      "subject": "docs: update Guix package link",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.1005341250000056,
+        "profileBytes": 580071424,
+        "incrementalBytes": 176689152,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2498506669999915,
+        "profileBytes": 183021568,
+        "incrementalBytes": 21909504,
+        "units": 81
+      }
+    },
+    {
+      "step": 42,
+      "commit": "e5849a085aa56ca914333ab226de7a9b4fbfabb2",
+      "committedAt": "2026-11-06T23:48:29-07:00",
+      "subject": "Merge pull request #2093 from sharkdp/dependabot/github_actions/actions/attest-4.2.2",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.14058779100002722,
+        "profileBytes": 580071424,
+        "incrementalBytes": 176689152,
+        "units": 154
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.16215241600002628,
+        "profileBytes": 183021568,
+        "incrementalBytes": 21909504,
+        "units": 81
+      }
+    },
+    {
+      "step": 43,
+      "commit": "39886c0cb34453cda21163df0c0c76fc9c011a21",
+      "committedAt": "2026-11-07T00:22:11-07:00",
+      "subject": "Merge pull request #2219 from tmccombs/release-10.5.2",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.801265291999967,
+        "profileBytes": 617553920,
+        "incrementalBytes": 200101888,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3025800000000163,
+        "profileBytes": 184143872,
+        "incrementalBytes": 23031808,
+        "units": 81
+      }
+    },
+    {
+      "step": 44,
+      "commit": "24d90b28d25438af2a8f2e7f7e46d03d6828da94",
+      "committedAt": "2026-11-08T23:43:32-07:00",
+      "subject": "Merge pull request #2222 from azchohfi/windows-delay-load",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.1339747919999645,
+        "profileBytes": 617553920,
+        "incrementalBytes": 200101888,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.13756558300001778,
+        "profileBytes": 184143872,
+        "incrementalBytes": 23031808,
+        "units": 81
+      }
+    },
+    {
+      "step": 45,
+      "commit": "6cf330283cfdcd1b8a6100beec7375bbb58975a3",
+      "committedAt": "2026-11-13T22:30:50-07:00",
+      "subject": "Merge pull request #2124 from pederbe/learn/2113-strip-prefix-search-paths",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3991040839999913,
+        "profileBytes": 616357888,
+        "incrementalBytes": 198639616,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4858868750000256,
+        "profileBytes": 183066624,
+        "incrementalBytes": 21954560,
+        "units": 81
+      }
+    },
+    {
+      "step": 46,
+      "commit": "b80cd53e65615060a62a5ea349a0d78b65d7029e",
+      "committedAt": "2026-11-18T01:06:20-07:00",
+      "subject": "Merge pull request #2100 from jaideeppyne/fix/type-modifier-union",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1474248329999972,
+        "profileBytes": 616312832,
+        "incrementalBytes": 198586368,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3369268750000047,
+        "profileBytes": 183013376,
+        "incrementalBytes": 21901312,
+        "units": 81
+      }
+    },
+    {
+      "step": 47,
+      "commit": "f8d4e0e7de6e502b80b6d77f169e5b4a20f6742d",
+      "committedAt": "2026-11-21T00:41:11-07:00",
+      "subject": "Merge pull request #2223 from sharkdp/dependabot/github_actions/softprops/action-gh-release-3.0.4",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.14276808399998117,
+        "profileBytes": 616312832,
+        "incrementalBytes": 198586368,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.16845262500003447,
+        "profileBytes": 183013376,
+        "incrementalBytes": 21901312,
+        "units": 81
+      }
+    },
+    {
+      "step": 48,
+      "commit": "b6bcfa249f92f3f7954b66fd9a2ac7d7c0867b10",
+      "committedAt": "2026-11-24T01:40:54-07:00",
+      "subject": "Merge pull request #2224 from DawnofGenX/fix/validate-threads-2078",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9409063329999918,
+        "profileBytes": 619446272,
+        "incrementalBytes": 199819264,
+        "units": 155
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.390249582999968,
+        "profileBytes": 183361536,
+        "incrementalBytes": 22241280,
+        "units": 81
+      }
+    },
+    {
+      "step": 49,
+      "commit": "610a2af36603566c50a0e5dfd75cd8b0726ba517",
+      "committedAt": "2026-11-24T09:41:23-07:00",
+      "subject": "Merge pull request #2240 from tmccombs/jiff-update",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.160128582999984,
+        "profileBytes": 677330944,
+        "incrementalBytes": 223895552,
+        "units": 158
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.261171832999971,
+        "profileBytes": 185249792,
+        "incrementalBytes": 23621632,
+        "units": 81
+      }
+    },
+    {
+      "step": 50,
+      "commit": "2e8648f10fe55af6258ab90ab889eb8b96033379",
+      "committedAt": "2026-11-24T21:28:35-07:00",
+      "subject": "Merge pull request #2241 from Dani-Google/patch-1",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.10388983300002291,
+        "profileBytes": 677330944,
+        "incrementalBytes": 223895552,
+        "units": 158
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.12278787499997998,
+        "profileBytes": 185249792,
+        "incrementalBytes": 23621632,
+        "units": 81
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

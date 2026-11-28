@@ -1,0 +1,1350 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T13:27:13.955Z",
+  "question": "How big does debug/ get across vaultwarden's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "vaultwarden",
+    "repo": "https://github.com/dani-garcia/vaultwarden",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked",
+      "--features",
+      "sqlite"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/dani-garcia/vaultwarden",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "44c4853d373c35774709a4f3129133f5d37ca204",
+      "committedAt": "2026-10-25T17:08:08+01:00",
+      "subject": "Upgrade to Rocket v0.5.2 (#7890)",
+      "changes": null,
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 88.064033,
+        "profileBytes": 2635636736,
+        "incrementalBytes": 621420544,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 81.30879466700002,
+        "profileBytes": 2635722752,
+        "incrementalBytes": 621420544,
+        "units": 622
+      }
+    },
+    {
+      "step": 2,
+      "commit": "0f44744ef86a2a7bea615af1c024044ce5736187",
+      "committedAt": "2026-10-25T20:42:35+01:00",
+      "subject": "Fix typo (#7864)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.590907625000021,
+        "profileBytes": 3052498944,
+        "incrementalBytes": 1039036416,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.900746625,
+        "profileBytes": 3053535232,
+        "incrementalBytes": 1039233024,
+        "units": 622
+      }
+    },
+    {
+      "step": 3,
+      "commit": "e2d63cfca31aab36c95de8304cd995d170db962e",
+      "committedAt": "2026-10-28T21:28:02+01:00",
+      "subject": "Remove expired cookies from the icon cookie jar (#7905)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.880378916999994,
+        "profileBytes": 3116351488,
+        "incrementalBytes": 1101094912,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.043508499999998,
+        "profileBytes": 3114958848,
+        "incrementalBytes": 1100898304,
+        "units": 622
+      }
+    },
+    {
+      "step": 4,
+      "commit": "a96912bf21a9baa3a35e0506d5a110572840d1a3",
+      "committedAt": "2026-10-28T21:54:06+01:00",
+      "subject": "fix(attachments): enforce quota at v2 metadata reservation (#7450)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.852071999999986,
+        "profileBytes": 3160563712,
+        "incrementalBytes": 1076715520,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.257738167000003,
+        "profileBytes": 3090591744,
+        "incrementalBytes": 1076649984,
+        "units": 622
+      }
+    },
+    {
+      "step": 5,
+      "commit": "64ae55ceb2e33aa08e7291d50ca010c679064842",
+      "committedAt": "2026-10-28T23:14:28+01:00",
+      "subject": "Align cipher org checks & attachment notification with upstream (#7906)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.220967749999982,
+        "profileBytes": 3185901568,
+        "incrementalBytes": 1067646976,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.063994875000034,
+        "profileBytes": 3081293824,
+        "incrementalBytes": 1067319296,
+        "units": 622
+      }
+    },
+    {
+      "step": 6,
+      "commit": "b723afe08a57cb83d7fbe77af11e4fabacf3cb22",
+      "committedAt": "2026-10-29T22:15:26+01:00",
+      "subject": "Document two feature flags in .env.template (#7841)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.530774290999979,
+        "profileBytes": 3184050176,
+        "incrementalBytes": 1036541952,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.964869958000024,
+        "profileBytes": 3050450944,
+        "incrementalBytes": 1036476416,
+        "units": 622
+      }
+    },
+    {
+      "step": 7,
+      "commit": "80d1859452bc15bec3d03261dc6c41ea877a75b4",
+      "committedAt": "2026-10-29T22:18:00+01:00",
+      "subject": "Fix push device unregistration endpoint (#7891)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.147216958999984,
+        "profileBytes": 3234758656,
+        "incrementalBytes": 1085657088,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.145421957999991,
+        "profileBytes": 3099631616,
+        "incrementalBytes": 1085657088,
+        "units": 622
+      }
+    },
+    {
+      "step": 8,
+      "commit": "be5d3ad907bbe560dfe77b5078c6e6823267e95d",
+      "committedAt": "2026-10-29T22:22:12+01:00",
+      "subject": "Don't return internal error details in bulk member responses; gate SSO token logging (#7777)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.923091375000018,
+        "profileBytes": 3270291456,
+        "incrementalBytes": 1067257856,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.885630292000016,
+        "profileBytes": 3081109504,
+        "incrementalBytes": 1067388928,
+        "units": 622
+      }
+    },
+    {
+      "step": 9,
+      "commit": "863395f5e28eab5f939e341bb700320c5eb8e0d7",
+      "committedAt": "2026-10-29T22:25:23+01:00",
+      "subject": "Add configurable Fill Assist rules URL (#7791)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 34.545614457999996,
+        "profileBytes": 3388489728,
+        "incrementalBytes": 1158828032,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 33.10665133299999,
+        "profileBytes": 3172868096,
+        "incrementalBytes": 1159090176,
+        "units": 622
+      }
+    },
+    {
+      "step": 10,
+      "commit": "42660af757559a1d530a0a1fe42581d013aca1d8",
+      "committedAt": "2026-10-29T22:32:37+01:00",
+      "subject": "Add registration email verification clicked endpoint (#7790)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 32.93795974999998,
+        "profileBytes": 3473068032,
+        "incrementalBytes": 1146363904,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 34.34898833299999,
+        "profileBytes": 3161522176,
+        "incrementalBytes": 1147670528,
+        "units": 622
+      }
+    },
+    {
+      "step": 11,
+      "commit": "0dbc92f2b709ab0dc5b58a6633cbad4dda5d4603",
+      "committedAt": "2026-10-29T22:33:26+01:00",
+      "subject": "Make 2FA remember duration configurable (#7421)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.915925916000038,
+        "profileBytes": 3578281984,
+        "incrementalBytes": 1159487488,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.15278925000003,
+        "profileBytes": 3174612992,
+        "incrementalBytes": 1160728576,
+        "units": 622
+      }
+    },
+    {
+      "step": 12,
+      "commit": "f1c7eccd4a3dc9505b87d1f71f915e8bb503466b",
+      "committedAt": "2026-10-29T22:38:39+01:00",
+      "subject": "Bump user revision once for bulk cipher move (#7840)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.765403540999976,
+        "profileBytes": 3639357440,
+        "incrementalBytes": 1126850560,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.494739458999945,
+        "profileBytes": 3140997120,
+        "incrementalBytes": 1127112704,
+        "units": 622
+      }
+    },
+    {
+      "step": 13,
+      "commit": "e056359a42656ecb844c856dcc9cff36ca322224",
+      "committedAt": "2026-10-29T23:16:14+01:00",
+      "subject": "Send logout notification when deleting a user (#7839)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.236131582999953,
+        "profileBytes": 3764584448,
+        "incrementalBytes": 1193746432,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.939484083000107,
+        "profileBytes": 3207557120,
+        "incrementalBytes": 1193680896,
+        "units": 622
+      }
+    },
+    {
+      "step": 14,
+      "commit": "acb574b7684876aa54ff3e4246316b1eccdf6627",
+      "committedAt": "2026-11-01T16:30:35+01:00",
+      "subject": "Two small fixes for upstream parity (#7918)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.866568750000093,
+        "profileBytes": 3794235392,
+        "incrementalBytes": 1098563584,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.867737332999939,
+        "profileBytes": 3112374272,
+        "incrementalBytes": 1098498048,
+        "units": 622
+      }
+    },
+    {
+      "step": 15,
+      "commit": "79ee29d501624b25e063b86bddf1ba57d4e3092b",
+      "committedAt": "2026-11-01T17:09:56+01:00",
+      "subject": "Add HTTP auth and policy revocation audit events (#7919)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.947182082999962,
+        "profileBytes": 3862274048,
+        "incrementalBytes": 1137631232,
+        "units": 622
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.078339416999953,
+        "profileBytes": 3151441920,
+        "incrementalBytes": 1137565696,
+        "units": 622
+      }
+    },
+    {
+      "step": 16,
+      "commit": "5d870b796fddcaf0fc35691b688933cdada70259",
+      "committedAt": "2026-11-01T18:59:00+01:00",
+      "subject": "Clippy fixes, crate and web-vault updates (#7920)",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 57.47016254200006,
+        "profileBytes": 5248106496,
+        "incrementalBytes": 1751384064,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 54.89195641700004,
+        "profileBytes": 2744750080,
+        "incrementalBytes": 623366144,
+        "units": 685
+      }
+    },
+    {
+      "step": 17,
+      "commit": "6ed6921cc2b0e03b4d74189574d2a5e71c512e97",
+      "committedAt": "2026-11-01T22:38:18+01:00",
+      "subject": "Escape request values in log messages (#7921)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.254152832999942,
+        "profileBytes": 5761601536,
+        "incrementalBytes": 2265133056,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.50328820800001,
+        "profileBytes": 3258630144,
+        "incrementalBytes": 1137246208,
+        "units": 685
+      }
+    },
+    {
+      "step": 18,
+      "commit": "286499781ad7c8e2a3c173ced6f4e0a1fa28b8ad",
+      "committedAt": "2026-11-02T20:28:51+01:00",
+      "subject": "Add Fill Assist feature flag in .env.template (#7928)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.285023041000008,
+        "profileBytes": 5741875200,
+        "incrementalBytes": 2173095936,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.556632041999954,
+        "profileBytes": 3166593024,
+        "incrementalBytes": 1045209088,
+        "units": 685
+      }
+    },
+    {
+      "step": 19,
+      "commit": "82fc47e83e39c5d09e85a6f259c8ab51166735d1",
+      "committedAt": "2026-11-03T00:12:56+01:00",
+      "subject": "Redact query values in request logs (#7929)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.065840000000083,
+        "profileBytes": 5797724160,
+        "incrementalBytes": 2227277824,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.003682458000025,
+        "profileBytes": 3220815872,
+        "incrementalBytes": 1099390976,
+        "units": 685
+      }
+    },
+    {
+      "step": 20,
+      "commit": "904b80115d774fe3238408c19303720ef6def2b2",
+      "committedAt": "2026-11-04T22:11:52+01:00",
+      "subject": "[PR 1] Add experimental Custom Roles foundation (#7847)",
+      "changes": {
+        "files": 20,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 47.05081295800011,
+        "profileBytes": 5980405760,
+        "incrementalBytes": 2346233856,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.606896874999975,
+        "profileBytes": 3340402688,
+        "incrementalBytes": 1218215936,
+        "units": 685
+      }
+    },
+    {
+      "step": 21,
+      "commit": "17b159beff4b892f07f61f38ce2fe452e55251c1",
+      "committedAt": "2026-11-04T22:17:54+01:00",
+      "subject": "Don't let OpenDAL create a missing config folder (#7935)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.22607683299994,
+        "profileBytes": 6031556608,
+        "incrementalBytes": 2234441728,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.839532832999947,
+        "profileBytes": 3228807168,
+        "incrementalBytes": 1106620416,
+        "units": 685
+      }
+    },
+    {
+      "step": 22,
+      "commit": "5ad0c6d41acc703863e30f237dfc7626bb81616d",
+      "committedAt": "2026-11-12T22:30:00+01:00",
+      "subject": "Support blob-encrypted ciphers and match upstream's key id checks (#7764)",
+      "changes": {
+        "files": 11,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.05178616599995,
+        "profileBytes": 6129602560,
+        "incrementalBytes": 2296033280,
+        "units": 770
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 33.59770637499983,
+        "profileBytes": 3290406912,
+        "incrementalBytes": 1168080896,
+        "units": 685
+      }
+    },
+    {
+      "step": 23,
+      "commit": "d28c8339fb81302fcca4130fb28f607581ac0d50",
+      "committedAt": "2026-11-12T22:30:20+01:00",
+      "subject": "Implement V2 registration support (#7765)",
+      "changes": {
+        "files": 18,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 93.32982608300006,
+        "profileBytes": 7069351936,
+        "incrementalBytes": 2936619008,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 87.86492191600009,
+        "profileBytes": 4246876160,
+        "incrementalBytes": 1808732160,
+        "units": 691
+      }
+    },
+    {
+      "step": 24,
+      "commit": "7c82fbed0c13817f9eba9243bbd6509118dbfa9f",
+      "committedAt": "2026-11-12T22:30:39+01:00",
+      "subject": "Implement V2 key rotation support (#7766)",
+      "changes": {
+        "files": 25,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 56.044181832999925,
+        "profileBytes": 7689281536,
+        "incrementalBytes": 3555565568,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 54.08315991599998,
+        "profileBytes": 4850151424,
+        "incrementalBytes": 2427678720,
+        "units": 691
+      }
+    },
+    {
+      "step": 25,
+      "commit": "1430a645471cd896895539dd4dfc689faff1e276",
+      "committedAt": "2026-11-13T14:31:57+01:00",
+      "subject": "[PR 2] Add administrative cipher access for Custom Roles (#7938)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 70.08224566600006,
+        "profileBytes": 7849668608,
+        "incrementalBytes": 3542069248,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 55.08127087499993,
+        "profileBytes": 4837302272,
+        "incrementalBytes": 2414182400,
+        "units": 691
+      }
+    },
+    {
+      "step": 26,
+      "commit": "730048e3c66bc82ecd4034491ec21b7b0380ce7a",
+      "committedAt": "2026-11-13T18:59:10+01:00",
+      "subject": "Move the cipher content mapping into its own function (#7952)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.591206790999976,
+        "profileBytes": 7903227904,
+        "incrementalBytes": 3441369088,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.383458208000054,
+        "profileBytes": 4736864256,
+        "incrementalBytes": 2313744384,
+        "units": 691
+      }
+    },
+    {
+      "step": 27,
+      "commit": "d2d1294098e8eb371992327fb00f7b6edf3db63f",
+      "committedAt": "2026-11-13T19:48:10+01:00",
+      "subject": "Run the Bitwarden SDK's live end-to-end tests against Vaultwarden (#7953)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.84881329200021,
+        "profileBytes": 7935266816,
+        "incrementalBytes": 3435171840,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.69071062499983,
+        "profileBytes": 4731383808,
+        "incrementalBytes": 2308263936,
+        "units": 691
+      }
+    },
+    {
+      "step": 28,
+      "commit": "a8de8c78200ef0b78e28679da1f2da18a16d586e",
+      "committedAt": "2026-11-13T20:24:59+01:00",
+      "subject": "[PR 3] Add collection permissions for Custom Roles (#7951)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 54.209500584000025,
+        "profileBytes": 8096759808,
+        "incrementalBytes": 3563065344,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 59.36204704099987,
+        "profileBytes": 4860837888,
+        "incrementalBytes": 2437332992,
+        "units": 691
+      }
+    },
+    {
+      "step": 29,
+      "commit": "258b7f0254c2f3fb0fe2f0a53860045814d6483b",
+      "committedAt": "2026-11-13T20:38:00+01:00",
+      "subject": "Add macOS native credential sync to supported feature flags (#7942)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.094289624999977,
+        "profileBytes": 8126623744,
+        "incrementalBytes": 3439874048,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.900384416999994,
+        "profileBytes": 4736536576,
+        "incrementalBytes": 2313031680,
+        "units": 691
+      }
+    },
+    {
+      "step": 30,
+      "commit": "df1e918c79b3bfcbd85b659819f1d1d6b1bcd009",
+      "committedAt": "2026-11-14T00:14:54+01:00",
+      "subject": "Define threat model (#7957)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.348650249999947,
+        "profileBytes": 8100790272,
+        "incrementalBytes": 3383885824,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.53863358299993,
+        "profileBytes": 4679438336,
+        "incrementalBytes": 2255933440,
+        "units": 691
+      }
+    },
+    {
+      "step": 31,
+      "commit": "644ddfa0007d6be0f99faed43267169042762c51",
+      "committedAt": "2026-11-14T10:53:09+01:00",
+      "subject": "Speed up the Build workflow (#7961)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.074388415999945,
+        "profileBytes": 8094674944,
+        "incrementalBytes": 3376119808,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.86307262500003,
+        "profileBytes": 4671803392,
+        "incrementalBytes": 2248298496,
+        "units": 691
+      }
+    },
+    {
+      "step": 32,
+      "commit": "e03151d307b323a81ee0387f7da0c50cc3e1f713",
+      "committedAt": "2026-11-14T13:57:32+01:00",
+      "subject": "[PR 4] Add Manage Users permission for Custom Roles (#7960)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 64.790739541,
+        "profileBytes": 8232701952,
+        "incrementalBytes": 3512274944,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 54.76435045800009,
+        "profileBytes": 4807983104,
+        "incrementalBytes": 2384257024,
+        "units": 691
+      }
+    },
+    {
+      "step": 33,
+      "commit": "81ec0966cb96065d19ab0e89db026b25e98879b8",
+      "committedAt": "2026-11-14T19:51:44+01:00",
+      "subject": "Add Custom Roles group and policy permissions (#7962)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 64.89317024999997,
+        "profileBytes": 8364281856,
+        "incrementalBytes": 3533668352,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 66.37420816699998,
+        "profileBytes": 4827525120,
+        "incrementalBytes": 2403758080,
+        "units": 691
+      }
+    },
+    {
+      "step": 34,
+      "commit": "bd7beab76e42c3e9605f1c9b96814ee97f70e376",
+      "committedAt": "2026-11-15T00:46:59+01:00",
+      "subject": "V2 Encryption followups (#7963)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 54.24404066700023,
+        "profileBytes": 8528084992,
+        "incrementalBytes": 3581759488,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 66.843027458,
+        "profileBytes": 4878966784,
+        "incrementalBytes": 2453872640,
+        "units": 691
+      }
+    },
+    {
+      "step": 35,
+      "commit": "b0048fa27ff28ae498babf09a5e387dda0df476a",
+      "committedAt": "2026-11-15T11:41:04+01:00",
+      "subject": "[PR 6] Add organization data access permissions for Custom Roles (#7964)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 53.85164108299976,
+        "profileBytes": 8681095168,
+        "incrementalBytes": 3574874112,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 55.610580750000196,
+        "profileBytes": 4871933952,
+        "incrementalBytes": 2446987264,
+        "units": 691
+      }
+    },
+    {
+      "step": 36,
+      "commit": "00611ea80d4b2e1ea5afa76c6dd6fc7290068195",
+      "committedAt": "2026-11-15T15:25:06+01:00",
+      "subject": "Add Custom Roles account recovery permission (#7965)",
+      "changes": {
+        "files": 11,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 82.71504791600024,
+        "profileBytes": 8825618432,
+        "incrementalBytes": 3575300096,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 60.912483916,
+        "profileBytes": 4872417280,
+        "incrementalBytes": 2447413248,
+        "units": 691
+      }
+    },
+    {
+      "step": 37,
+      "commit": "4051a4d3a64d8d9f6e019c8c1646fbed54384d15",
+      "committedAt": "2026-11-15T21:20:46+01:00",
+      "subject": "Align policy enforcement and status codes with Bitwarden (#7970)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 34.7946342079998,
+        "profileBytes": 8968114176,
+        "incrementalBytes": 3551096832,
+        "units": 776
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.800041249999776,
+        "profileBytes": 4848328704,
+        "incrementalBytes": 2423209984,
+        "units": 691
+      }
+    },
+    {
+      "step": 38,
+      "commit": "4a0acc3314ee74cfa05d4fb803a9781d9b3caff0",
+      "committedAt": "2026-11-18T22:33:23+01:00",
+      "subject": "Modernize Rust code and Fixes (#7971)",
+      "changes": {
+        "files": 51,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 152.64609704199992,
+        "profileBytes": 11648729088,
+        "incrementalBytes": 4233220096,
+        "units": 1403
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 133.78495066699992,
+        "profileBytes": 2830004224,
+        "incrementalBytes": 690524160,
+        "units": 627
+      }
+    },
+    {
+      "step": 39,
+      "commit": "baff1cabae39f55fd5111d0724d1389d08d00a63",
+      "committedAt": "2026-11-19T15:01:35+01:00",
+      "subject": "Misc updates (#7980)",
+      "changes": {
+        "files": 14,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 90.1264790409999,
+        "profileBytes": 12600500224,
+        "incrementalBytes": 4907413504,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 85.58065950000007,
+        "profileBytes": 2829586432,
+        "incrementalBytes": 690589696,
+        "units": 627
+      }
+    },
+    {
+      "step": 40,
+      "commit": "2c9b7c06a9cbeda00e74949624740b6f0b852088",
+      "committedAt": "2026-11-22T23:07:36+01:00",
+      "subject": "Return an error instead of panicking on invalid attachment/cipher input (#7989)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.940711749999785,
+        "profileBytes": 12629549056,
+        "incrementalBytes": 4898197504,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.39471283299988,
+        "profileBytes": 2821677056,
+        "incrementalBytes": 682680320,
+        "units": 627
+      }
+    },
+    {
+      "step": 41,
+      "commit": "0a4909cfe03d2020af39b2ea508fc1afb46d8c1a",
+      "committedAt": "2026-11-22T23:09:18+01:00",
+      "subject": "Start support for sync (un)lock in 2026.11.0 onwards (#7986)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.847181290999986,
+        "profileBytes": 12661493760,
+        "incrementalBytes": 4898238464,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.32213816699991,
+        "profileBytes": 2820083712,
+        "incrementalBytes": 681086976,
+        "units": 627
+      }
+    },
+    {
+      "step": 42,
+      "commit": "c6e7da4b5c36495568923694031d5406deb3c736",
+      "committedAt": "2026-11-23T00:43:45+01:00",
+      "subject": "Add the Send controls policy (policy 21) (#7519)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 54.22411458300007,
+        "profileBytes": 12827205632,
+        "incrementalBytes": 4904779776,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 68.86095341699989,
+        "profileBytes": 2828353536,
+        "incrementalBytes": 689000448,
+        "units": 627
+      }
+    },
+    {
+      "step": 43,
+      "commit": "010c269e3751b0a9da1b21a4a7a2aadd1ce6d02a",
+      "committedAt": "2026-11-23T01:42:58+01:00",
+      "subject": "Improve and expand kdf_upgrade (#7855)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 41.62893754199985,
+        "profileBytes": 12988551168,
+        "incrementalBytes": 4919787520,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 38.39647179199988,
+        "profileBytes": 2843574272,
+        "incrementalBytes": 704008192,
+        "units": 627
+      }
+    },
+    {
+      "step": 44,
+      "commit": "cdf2035433eb355b707b9f1c764636e69cc87a2c",
+      "committedAt": "2026-11-23T01:52:37+01:00",
+      "subject": "Do not fail login when push device registration fails (#7378)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.945247917000204,
+        "profileBytes": 12998004736,
+        "incrementalBytes": 4898283520,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.031001042000018,
+        "profileBytes": 2822332416,
+        "incrementalBytes": 682766336,
+        "units": 627
+      }
+    },
+    {
+      "step": 45,
+      "commit": "6f7a7f70347e0cdde9d3506342ff04b22a9c78ce",
+      "committedAt": "2026-11-23T02:17:01+01:00",
+      "subject": "Improve Playwright tests (#7752)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.94669183399994,
+        "profileBytes": 13132886016,
+        "incrementalBytes": 4922880000,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 39.96628904199973,
+        "profileBytes": 2845876224,
+        "incrementalBytes": 706252800,
+        "units": 627
+      }
+    },
+    {
+      "step": 46,
+      "commit": "384fe6b4423e34cd62028fa1ebd1c54f69f3507e",
+      "committedAt": "2026-11-23T13:29:54+01:00",
+      "subject": "Add the Autotype GA policy (policy 23) (#7994)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 27.95205612500012,
+        "profileBytes": 13213323264,
+        "incrementalBytes": 4918779904,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.68324658300029,
+        "profileBytes": 2842558464,
+        "incrementalBytes": 702935040,
+        "units": 627
+      }
+    },
+    {
+      "step": 47,
+      "commit": "07c6b00da778ff6903a9a40c0f24f77daf93bea4",
+      "committedAt": "2026-11-23T23:55:26+01:00",
+      "subject": "Support IPC on Web UI for sync (un)lock (#8000)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.04077545899991,
+        "profileBytes": 13225529344,
+        "incrementalBytes": 4898828288,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.290426874999888,
+        "profileBytes": 2823782400,
+        "incrementalBytes": 684158976,
+        "units": 627
+      }
+    },
+    {
+      "step": 48,
+      "commit": "b12874bd83b7fc4c96611bfb8f6976313904a598",
+      "committedAt": "2026-11-24T01:53:04+01:00",
+      "subject": "Align several API responses and request checks with upstream (#8001)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.94097437500022,
+        "profileBytes": 13348126720,
+        "incrementalBytes": 4921360384,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 55.117153332999905,
+        "profileBytes": 2845962240,
+        "incrementalBytes": 706363392,
+        "units": 627
+      }
+    },
+    {
+      "step": 49,
+      "commit": "b91cab3c24a75f3dc01dffa93790bb34197f1680",
+      "committedAt": "2026-11-24T10:01:35+01:00",
+      "subject": "Update web vault to v2026.11.0, Playwright tests and dependencies (#8002)",
+      "changes": {
+        "files": 19,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.459430124999955,
+        "profileBytes": 13321961472,
+        "incrementalBytes": 4894564352,
+        "units": 1418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.178366709000432,
+        "profileBytes": 2819428352,
+        "incrementalBytes": 679829504,
+        "units": 627
+      }
+    },
+    {
+      "step": 50,
+      "commit": "dbd7829ed140ae3458abc97dedec9a4421ddff42",
+      "committedAt": "2026-11-24T13:28:59+01:00",
+      "subject": "Misc updates and fixes (#8006)",
+      "changes": {
+        "files": 6,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 143.88262241699965,
+        "profileBytes": 15153958912,
+        "incrementalBytes": 5581516800,
+        "units": 1563
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 117.87277887499984,
+        "profileBytes": 2842935296,
+        "incrementalBytes": 692363264,
+        "units": 627
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

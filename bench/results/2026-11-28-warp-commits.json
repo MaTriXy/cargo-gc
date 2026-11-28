@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T14:42:26.728Z",
+  "question": "How big does debug/ get across warp's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "warp",
+    "repo": "https://github.com/warpdotdev/warp",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench/fix",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "5c5b2ec592ab098dff82594b9a0d0692de6e742e",
+      "dirty": false
+    },
+    "cargo": "cargo 1.92.0 (344c4567c 2025-10-21)",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/warpdotdev/warp",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "a4ad25c41bbad3e1506f5ee914ba09348969a383",
+      "committedAt": "2026-11-18T07:20:25Z",
+      "subject": "Carry Factory experiment values through the execution bootstrap path (#16900)",
+      "changes": null,
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 348.13363487500004,
+        "profileBytes": 21718667264,
+        "incrementalBytes": 5877395456,
+        "units": 1316
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 445.74855120800004,
+        "profileBytes": 21724590080,
+        "incrementalBytes": 5883867136,
+        "units": 1316
+      }
+    },
+    {
+      "step": 2,
+      "commit": "01ff35f8a78cacc2d63be830b71362b1b26e4f1a",
+      "committedAt": "2026-11-18T10:52:15-05:00",
+      "subject": "Fix Claude launch commands in PowerShell (#16766)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 108.27130920799996,
+        "profileBytes": 24586694656,
+        "incrementalBytes": 8742965248,
+        "units": 1316
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 97.57399883299996,
+        "profileBytes": 24571269120,
+        "incrementalBytes": 8731512832,
+        "units": 1316
+      }
+    },
+    {
+      "step": 3,
+      "commit": "02d525eeba8b41ea9768279258febf6a8022113d",
+      "committedAt": "2026-11-18T12:03:51-05:00",
+      "subject": "hooks: use Cursor's field names in the Cursor adapter's tool_input (#16892)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 116.82356770799996,
+        "profileBytes": 25717387264,
+        "incrementalBytes": 9292992512,
+        "units": 1316
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 149.69074383299983,
+        "profileBytes": 25143324672,
+        "incrementalBytes": 9298329600,
+        "units": 1316
+      }
+    },
+    {
+      "step": 4,
+      "commit": "7599c843384a6fbc68cb1cd73ff496e007b9b866",
+      "committedAt": "2026-11-18T13:06:57-05:00",
+      "subject": "Start Claude ACP sessions in Manual permission mode by default (#16905)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 105.86984820799995,
+        "profileBytes": 26171416576,
+        "incrementalBytes": 8966905856,
+        "units": 1316
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 109.95824004200007,
+        "profileBytes": 24813133824,
+        "incrementalBytes": 8972910592,
+        "units": 1316
+      }
+    },
+    {
+      "step": 5,
+      "commit": "11a809346aa58b8c79ee00ba20a0fa26e6f0922b",
+      "committedAt": "2026-11-18T10:48:28-08:00",
+      "subject": "fix: update aws-smithy-json to 0.62.7 for CVE-2026-18140 (#16632)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 238.48725225000013,
+        "profileBytes": 35155570688,
+        "incrementalBytes": 12283846656,
+        "units": 1340
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 229.44723783300003,
+        "profileBytes": 22091612160,
+        "incrementalBytes": 6238638080,
+        "units": 1317
+      }
+    },
+    {
+      "step": 6,
+      "commit": "d89fbe47cc37425e5480bd6dc9ecbdcbe8a81dd8",
+      "committedAt": "2026-11-18T13:49:31-05:00",
+      "subject": "hooks: one event per file for batched reads and edits; time each hook from when it starts (#16894)",
+      "changes": {
+        "files": 25,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 219.61339491700008,
+        "profileBytes": 38486515712,
+        "incrementalBytes": 15589793792,
+        "units": 1340
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 223.07239495800016,
+        "profileBytes": 25442803712,
+        "incrementalBytes": 9586663424,
+        "units": 1317
+      }
+    },
+    {
+      "step": 7,
+      "commit": "51031f387aaf28ddb612fa3d1c4290d99acaf6ef",
+      "committedAt": "2026-11-18T13:51:04-05:00",
+      "subject": "Run Windows clipboard scenarios in one sequential test (#16906)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.101016708000097,
+        "profileBytes": 38431739904,
+        "incrementalBytes": 15535017984,
+        "units": 1340
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.281416166999843,
+        "profileBytes": 25441533952,
+        "incrementalBytes": 9585393664,
+        "units": 1317
+      }
+    },
+    {
+      "step": 8,
+      "commit": "076d2fa27cbb8956fc769cdf7296b2ad85770e3d",
+      "committedAt": "2026-11-18T20:03:35Z",
+      "subject": "Agent hooks: report how long each tool ran on postToolUse and postToolUseFailure (#16895)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 107.25960891700024,
+        "profileBytes": 39078539264,
+        "incrementalBytes": 15245234176,
+        "units": 1340
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 115.65785612499994,
+        "profileBytes": 25095962624,
+        "incrementalBytes": 9230024704,
+        "units": 1317
+      }
+    },
+    {
+      "step": 9,
+      "commit": "ecd06934d1f7dc6582a6e41528d376709c0bad9e",
+      "committedAt": "2026-11-18T12:44:43-08:00",
+      "subject": "Enable Preview URLs MCP in Stable, Preview, and Dogfood (#16817)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 223.84990774999977,
+        "profileBytes": 48834641920,
+        "incrementalBytes": 19430920192,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 234.24140395900002,
+        "profileBytes": 34765320192,
+        "incrementalBytes": 13421182976,
+        "units": 1325
+      }
+    },
+    {
+      "step": 10,
+      "commit": "11cfab87f5a16e629225fe4a24077d1ef7e221ad",
+      "committedAt": "2026-11-18T21:13:29Z",
+      "subject": "Update task to in progress on acp steered follow-ups (#16912)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 122.75856691699987,
+        "profileBytes": 51664404480,
+        "incrementalBytes": 22259793920,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 122.7322065829998,
+        "profileBytes": 37558120448,
+        "incrementalBytes": 16209903616,
+        "units": 1325
+      }
+    },
+    {
+      "step": 11,
+      "commit": "cfea9b732ae9f75569cb24927afc1325f17441f7",
+      "committedAt": "2026-11-18T21:26:13Z",
+      "subject": "Disable native Codex orchestration in Oz harness setup (#16915)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 91.63078104199981,
+        "profileBytes": 51942232064,
+        "incrementalBytes": 21966704640,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 104.62455800000019,
+        "profileBytes": 37286035456,
+        "incrementalBytes": 15938998272,
+        "units": 1325
+      }
+    },
+    {
+      "step": 12,
+      "commit": "cad3f6071b6cd292465770d524b1f3b7ce03b721",
+      "committedAt": "2026-11-18T13:47:40-08:00",
+      "subject": "Restore bot-only gh login for managed sandbox credentials (#16913)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 110.820373625,
+        "profileBytes": 52471238656,
+        "incrementalBytes": 22154960896,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 113.08515341700009,
+        "profileBytes": 37463183360,
+        "incrementalBytes": 16108470272,
+        "units": 1325
+      }
+    },
+    {
+      "step": 13,
+      "commit": "8514d38bcec543e84fd788fe813a739da7395b05",
+      "committedAt": "2026-11-18T21:48:29Z",
+      "subject": "Explain browser login requirement for Factory Git access (#16916)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.4466287910002285,
+        "profileBytes": 52403183616,
+        "incrementalBytes": 22100656128,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.947235875000246,
+        "profileBytes": 37463183360,
+        "incrementalBytes": 16108470272,
+        "units": 1325
+      }
+    },
+    {
+      "step": 14,
+      "commit": "76a9f5139e2d05ec4a73e3fce627f408426ba70d",
+      "committedAt": "2026-11-18T14:46:55-08:00",
+      "subject": "fix: bump shell-quote to 1.12.0 for CVE-2026-102422 (#16901)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.5569482090002857,
+        "profileBytes": 52403183616,
+        "incrementalBytes": 22100656128,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5374927500002087,
+        "profileBytes": 37463183360,
+        "incrementalBytes": 16108470272,
+        "units": 1325
+      }
+    },
+    {
+      "step": 15,
+      "commit": "69f2052a5e297e48ff9e840a8b334df73983dc84",
+      "committedAt": "2026-11-18T17:51:13-05:00",
+      "subject": "Agent hooks: prompt attachments on beforeSubmitPrompt, and the request's model on every event (#16896)",
+      "changes": {
+        "files": 17,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 211.71860895800032,
+        "profileBytes": 53389832192,
+        "incrementalBytes": 22578196480,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 209.9803889999995,
+        "profileBytes": 37914824704,
+        "incrementalBytes": 16558800896,
+        "units": 1325
+      }
+    },
+    {
+      "step": 16,
+      "commit": "3e08d54c8503414d8c9275d201be186b574276f1",
+      "committedAt": "2026-11-18T14:55:37-08:00",
+      "subject": "Fix restricted credentials for code.storage Factory definitions (#16914)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 115.22108470800053,
+        "profileBytes": 53951549440,
+        "incrementalBytes": 22326054912,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 96.93638683399931,
+        "profileBytes": 37658116096,
+        "incrementalBytes": 16312311808,
+        "units": 1325
+      }
+    },
+    {
+      "step": 17,
+      "commit": "22b2a572b35946dec62a054bcfd32248163f670e",
+      "committedAt": "2026-11-18T23:06:45Z",
+      "subject": "Agent hooks: fire subagentStart for each child of a run_agents call (#16897)",
+      "changes": {
+        "files": 33,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 207.4380150419995,
+        "profileBytes": 54803996672,
+        "incrementalBytes": 22567776256,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 247.01848320800065,
+        "profileBytes": 37900472320,
+        "incrementalBytes": 16549335040,
+        "units": 1325
+      }
+    },
+    {
+      "step": 18,
+      "commit": "a1ade81fc036ff870eef4143d604837328a92927",
+      "committedAt": "2026-11-18T23:39:08Z",
+      "subject": "Agent hooks: fire beforeSubmitPrompt for the first prompt of an Oz run (#16898)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 203.14779004199988,
+        "profileBytes": 55709642752,
+        "incrementalBytes": 22662647808,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 196.24193870900012,
+        "profileBytes": 37965381632,
+        "incrementalBytes": 16612106240,
+        "units": 1325
+      }
+    },
+    {
+      "step": 19,
+      "commit": "0356d03ba7b921b84b7fb6a06340c996c68d429a",
+      "committedAt": "2026-11-19T04:23:56Z",
+      "subject": "Agent hooks: fire turn.stop for cancelled and failed turns, and hold the run exit for it (#16903)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 132.84082383400016,
+        "profileBytes": 56480243712,
+        "incrementalBytes": 22524243968,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 145.2498776669996,
+        "profileBytes": 37914300416,
+        "incrementalBytes": 16550383616,
+        "units": 1325
+      }
+    },
+    {
+      "step": 20,
+      "commit": "2c01ad402d83e04a5ae1e2231639456fe423800f",
+      "committedAt": "2026-11-19T17:28:25Z",
+      "subject": "Agent hooks: keep the Oz final answer whole and wait for a failed turn's stop hooks (live-check fixes) (#16924)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 112.38474958299939,
+        "profileBytes": 56918646784,
+        "incrementalBytes": 22226169856,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 96.29474691700004,
+        "profileBytes": 37612118016,
+        "incrementalBytes": 16252403712,
+        "units": 1325
+      }
+    },
+    {
+      "step": 21,
+      "commit": "0827149c7537826e9c0b9be720ef5906454fedfa",
+      "committedAt": "2026-11-19T16:20:17-08:00",
+      "subject": "Validate a cloud execution's model against the run's team (#16934)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 125.57074975000043,
+        "profileBytes": 57422561280,
+        "incrementalBytes": 22210281472,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 131.25042937499936,
+        "profileBytes": 37492404224,
+        "incrementalBytes": 16132136960,
+        "units": 1325
+      }
+    },
+    {
+      "step": 22,
+      "commit": "cf9434a1851582582e2fcd39b8b55197d9f965c1",
+      "committedAt": "2026-11-19T17:00:43-08:00",
+      "subject": "[WindowsACP] Make PowerShell wait for the ACP bridge and checkout helper on Windows (#16753)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 91.08869949999918,
+        "profileBytes": 57851224064,
+        "incrementalBytes": 22152302592,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 114.13294741700031,
+        "profileBytes": 37518929920,
+        "incrementalBytes": 16157507584,
+        "units": 1325
+      }
+    },
+    {
+      "step": 23,
+      "commit": "842e6dea0d90ebb799f728c3c265008a62ee7dcd",
+      "committedAt": "2026-11-19T20:48:19-08:00",
+      "subject": "A standby reads skill files; the assigned run registers them (#16919)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 153.9749033329999,
+        "profileBytes": 58662658048,
+        "incrementalBytes": 22500200448,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 162.39118699999992,
+        "profileBytes": 37850849280,
+        "incrementalBytes": 16482447360,
+        "units": 1325
+      }
+    },
+    {
+      "step": 24,
+      "commit": "9fa48263dceb3dbd4d9942278da238cde5297020",
+      "committedAt": "2026-11-19T21:16:21-08:00",
+      "subject": "Log run ID when a prewarmed sandbox accepts an assignment (#16936)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 126.43235804199986,
+        "profileBytes": 59062312960,
+        "incrementalBytes": 22160080896,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 107.56293874999974,
+        "profileBytes": 37555212288,
+        "incrementalBytes": 16191393792,
+        "units": 1325
+      }
+    },
+    {
+      "step": 25,
+      "commit": "fdb20a15f82305fad7c0b1ff784b3299518903e7",
+      "committedAt": "2026-11-19T23:19:25-08:00",
+      "subject": "Gate cwd-scoped cloud skills on the feature flag alone and enable it for dogfood (#16938)",
+      "changes": {
+        "files": 15,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 133.67270183399972,
+        "profileBytes": 60035244032,
+        "incrementalBytes": 22658408448,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 147.1989094170006,
+        "profileBytes": 38026440704,
+        "incrementalBytes": 16661348352,
+        "units": 1325
+      }
+    },
+    {
+      "step": 26,
+      "commit": "bc0f4ffb2fcdb0c2c0db42a0454555c4c0041d42",
+      "committedAt": "2026-11-20T17:46:32Z",
+      "subject": "Propagated the correct error message for tui NeedsReauth error (#16943)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 94.29438454199955,
+        "profileBytes": 60597116928,
+        "incrementalBytes": 22392446976,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 92.26697641700041,
+        "profileBytes": 37724925952,
+        "incrementalBytes": 16361123840,
+        "units": 1325
+      }
+    },
+    {
+      "step": 27,
+      "commit": "280d5eaedbfb18dc47f871f043f2361449a76d0a",
+      "committedAt": "2026-11-20T13:23:00-08:00",
+      "subject": "fix: resolve skill references in worker skills folders (#16937)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 104.60004329199995,
+        "profileBytes": 61151772672,
+        "incrementalBytes": 22405955584,
+        "units": 1348
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 101.46584633299987,
+        "profileBytes": 37749796864,
+        "incrementalBytes": 16386363392,
+        "units": 1325
+      }
+    },
+    {
+      "step": 28,
+      "commit": "f2ca97abb213e9484ea1c8ee3aea23929f546507",
+      "committedAt": "2026-11-21T01:05:05Z",
+      "subject": "Bump zip to 9 (GHSA-m665-v7pm-7grj, GHSA-q7v9-x93c-xqv3, GHSA-8hxf-qr8p-62x4) (#16928)",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 241.5990892500002,
+        "profileBytes": 73652572160,
+        "incrementalBytes": 28057214976,
+        "units": 1485
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 253.58734916600025,
+        "profileBytes": 25156698112,
+        "incrementalBytes": 8482484224,
+        "units": 1409
+      }
+    },
+    {
+      "step": 29,
+      "commit": "7737527502a707c878763325989682c766b03518",
+      "committedAt": "2026-11-20T19:31:43-08:00",
+      "subject": "Send the GitHub MCP integration identity enum (#16846)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 234.15297245799937,
+        "profileBytes": 83953963008,
+        "incrementalBytes": 32452743168,
+        "units": 1507
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 250.19850979200007,
+        "profileBytes": 35453116416,
+        "incrementalBytes": 12877389824,
+        "units": 1431
+      }
+    },
+    {
+      "step": 30,
+      "commit": "f8223cef2d167a5858bf233df8a1fb6f74537fa5",
+      "committedAt": "2026-11-20T19:31:46-08:00",
+      "subject": "Bump Rust 1.94 and Candle 0.11.1 to drop zip 7.2.0 (#16946)",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 427.229807209,
+        "profileBytes": 99984556032,
+        "incrementalBytes": 38330089472,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 460.83196220800096,
+        "profileBytes": 21839032320,
+        "incrementalBytes": 5941575680,
+        "units": 1324
+      }
+    },
+    {
+      "step": 31,
+      "commit": "75f8808a1c94ee54840f517cfff54595589c32a5",
+      "committedAt": "2026-11-23T15:40:56Z",
+      "subject": "Keep the running app bundle intact when applying a macOS autoupdate (#16511)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 119.45920104099996,
+        "profileBytes": 102700474368,
+        "incrementalBytes": 41047121920,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 123.16123725000024,
+        "profileBytes": 24609562624,
+        "incrementalBytes": 8707821568,
+        "units": 1324
+      }
+    },
+    {
+      "step": 32,
+      "commit": "4cf398a136a0d45eff62a1e3affc45d2aaf188b4",
+      "committedAt": "2026-11-23T13:29:54-08:00",
+      "subject": "Limit failure session retention to setup errors (#16832)",
+      "changes": {
+        "files": 19,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 242.9229495839998,
+        "profileBytes": 104145240064,
+        "incrementalBytes": 42015154176,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 248.91456970800087,
+        "profileBytes": 25565945856,
+        "incrementalBytes": 9658372096,
+        "units": 1324
+      }
+    },
+    {
+      "step": 33,
+      "commit": "4540015ee515700ddb539d7dc634febaec10b1fc",
+      "committedAt": "2026-11-23T22:11:02Z",
+      "subject": "Point staging API error toast to IAP account settings (#16962)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 111.01811383300088,
+        "profileBytes": 104077848576,
+        "incrementalBytes": 41119547392,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 83.91496083300002,
+        "profileBytes": 24709898240,
+        "incrementalBytes": 8807780352,
+        "units": 1324
+      }
+    },
+    {
+      "step": 34,
+      "commit": "629b4a8fdc5e08c1f9d6f4ada60f0fab4208c249",
+      "committedAt": "2026-11-23T17:31:09-08:00",
+      "subject": "Deliver agent inbox batches through shared ACP followup turns (#16939)",
+      "changes": {
+        "files": 18,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 225.50219500000028,
+        "profileBytes": 106111713280,
+        "incrementalBytes": 43106680832,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 237.72116241700016,
+        "profileBytes": 26714038272,
+        "incrementalBytes": 10818641920,
+        "units": 1324
+      }
+    },
+    {
+      "step": 35,
+      "commit": "d0704206ac384260db65532f729c9bf1c11427b5",
+      "committedAt": "2026-11-23T18:18:22-08:00",
+      "subject": "fix(agent-sdk): retry failed environment clones once (#16563)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 142.3688103750013,
+        "profileBytes": 106950115328,
+        "incrementalBytes": 43061694464,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 105.70479141600057,
+        "profileBytes": 26601955328,
+        "incrementalBytes": 10704453632,
+        "units": 1324
+      }
+    },
+    {
+      "step": 36,
+      "commit": "928aef6d4ecb32b40e093e06b7e878c884fc84dc",
+      "committedAt": "2026-11-23T22:42:57-05:00",
+      "subject": "Send the Warp client's IAP headers on MCP connections to warp-server (#16965)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 162.63896900000051,
+        "profileBytes": 107885244416,
+        "incrementalBytes": 43084107776,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 163.43407937500066,
+        "profileBytes": 26621833216,
+        "incrementalBytes": 10723524608,
+        "units": 1324
+      }
+    },
+    {
+      "step": 37,
+      "commit": "e46cf5371684055e3acf857c05b1bf1e096034c8",
+      "committedAt": "2026-11-24T16:11:48Z",
+      "subject": "Revert \"Deliver agent inbox batches through shared ACP followup turns (#16939)\" (#16970)",
+      "changes": {
+        "files": 18,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 219.91940375000053,
+        "profileBytes": 109037527040,
+        "incrementalBytes": 43251011584,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 178.0287280420009,
+        "profileBytes": 26776956928,
+        "incrementalBytes": 10881003520,
+        "units": 1324
+      }
+    },
+    {
+      "step": 38,
+      "commit": "eac4fe13d04624cc37f7c849326650bef9e15255",
+      "committedAt": "2026-11-24T16:01:04-05:00",
+      "subject": "[ACP] Keep a run's declared outcome when a later turn fails (#16971)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 155.74722429200077,
+        "profileBytes": 109567045632,
+        "incrementalBytes": 42860187648,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 135.1378265829999,
+        "profileBytes": 26404675584,
+        "incrementalBytes": 10508173312,
+        "units": 1324
+      }
+    },
+    {
+      "step": 39,
+      "commit": "e8753599744644cafc1678b4c8a5bca6ea22b850",
+      "committedAt": "2026-11-24T13:57:15-08:00",
+      "subject": "fix(agent-sdk): exclude temp-dir files from handoff snapshot declarations (#16981)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 96.95325054199994,
+        "profileBytes": 110053830656,
+        "incrementalBytes": 42774757376,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 78.41551450000145,
+        "profileBytes": 26318860288,
+        "incrementalBytes": 10418008064,
+        "units": 1324
+      }
+    },
+    {
+      "step": 40,
+      "commit": "0125d294482f4b936569b1587f8e1d4be63ad4b2",
+      "committedAt": "2026-11-24T22:35:55Z",
+      "subject": "Show the sign-in banner when the server rejects an anonymous session (#16975)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 137.39412925000116,
+        "profileBytes": 111093075968,
+        "incrementalBytes": 43133231104,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 122.68266129199974,
+        "profileBytes": 26673192960,
+        "incrementalBytes": 10771128320,
+        "units": 1324
+      }
+    },
+    {
+      "step": 41,
+      "commit": "e1fe9eea309816aed98a844e136e8d3507f84eb1",
+      "committedAt": "2026-11-25T00:52:16Z",
+      "subject": "Reapply \"Deliver agent inbox batches through shared ACP followup turns (#16939)\" (#16984)",
+      "changes": {
+        "files": 18,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 224.92739766700006,
+        "profileBytes": 112267964416,
+        "incrementalBytes": 43243233280,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 177.14995749999954,
+        "profileBytes": 26793938944,
+        "incrementalBytes": 10890436608,
+        "units": 1324
+      }
+    },
+    {
+      "step": 42,
+      "commit": "e3525c726d885830a66474fd468ac8014dbf2ec8",
+      "committedAt": "2026-11-25T01:55:30Z",
+      "subject": "Revert full system upgrade in Arch package builder (#16986)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.956390499999747,
+        "profileBytes": 112243421184,
+        "incrementalBytes": 43218690048,
+        "units": 2831
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7837597079984844,
+        "profileBytes": 26793938944,
+        "incrementalBytes": 10890436608,
+        "units": 1324
+      }
+    },
+    {
+      "step": 43,
+      "commit": "81a00ab358694ec4bf0b4cdec78a4fdc9a6a6a8b",
+      "committedAt": "2026-11-25T13:14:06-05:00",
+      "subject": "Update multi-agent API to retain wait run IDs (#16987)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 223.07291291700116,
+        "profileBytes": 122629611520,
+        "incrementalBytes": 47672229888,
+        "units": 2853
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 192.0064554580003,
+        "profileBytes": 37143871488,
+        "incrementalBytes": 15306813440,
+        "units": 1346
+      }
+    },
+    {
+      "step": 44,
+      "commit": "37d68275925d2aa1d8e75161bd8c3a3752e38908",
+      "committedAt": "2026-11-25T19:15:38Z",
+      "subject": "Remove dogfood-only block completion telemetry (#16993)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 104.04552020799927,
+        "profileBytes": 125677666304,
+        "incrementalBytes": 50714832896,
+        "units": 2853
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 91.79373608299903,
+        "profileBytes": 40203304960,
+        "incrementalBytes": 18365730816,
+        "units": 1346
+      }
+    },
+    {
+      "step": 45,
+      "commit": "ddd4fce4146bebb72f0026edc0903c5218e78323",
+      "committedAt": "2026-11-25T21:02:43Z",
+      "subject": "Forward the computer use MCP server's upload environment to Codex over ACP (#16994)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 114.8503999159988,
+        "profileBytes": 126138097664,
+        "incrementalBytes": 50458075136,
+        "units": 2853
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 78.91118524999916,
+        "profileBytes": 39930605568,
+        "incrementalBytes": 18093408256,
+        "units": 1346
+      }
+    },
+    {
+      "step": 46,
+      "commit": "83143bb5dca1ba3a339eb9c09f78ddce963a907b",
+      "committedAt": "2026-11-25T21:10:47Z",
+      "subject": "Record failed MCP tool calls as errors in ACP conversations (#16995)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 102.90633041699975,
+        "profileBytes": 126620491776,
+        "incrementalBytes": 50439831552,
+        "units": 2853
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 73.24533150000126,
+        "profileBytes": 39921451008,
+        "incrementalBytes": 18083098624,
+        "units": 1346
+      }
+    },
+    {
+      "step": 47,
+      "commit": "421aa45738979dbccd67cbdae8bd3f1986dc87b7",
+      "committedAt": "2026-11-25T13:30:07-08:00",
+      "subject": "Fix GraphQL error aliases and validate native operations (#16997)",
+      "changes": {
+        "files": 10,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 227.49795304200055,
+        "profileBytes": 138180026368,
+        "incrementalBytes": 55891267584,
+        "units": 2910
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 199.76368374999984,
+        "profileBytes": 22098595840,
+        "incrementalBytes": 6111301632,
+        "units": 1328
+      }
+    },
+    {
+      "step": 48,
+      "commit": "e3cc805ec291b86b14110b6970ea96d349e6ca3d",
+      "committedAt": "2026-11-25T15:10:12-08:00",
+      "subject": "Preserve shared-session occurrence time in client task reports (#16998)",
+      "changes": {
+        "files": 17,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 142.006344250001,
+        "profileBytes": 141792632832,
+        "incrementalBytes": 59509583872,
+        "units": 2910
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 97.5389510420002,
+        "profileBytes": 25714249728,
+        "incrementalBytes": 9734705152,
+        "units": 1328
+      }
+    },
+    {
+      "step": 49,
+      "commit": "1c7fda1191bdfcd727c76b39a2c783a46d080d61",
+      "committedAt": "2026-11-26T08:47:10-05:00",
+      "subject": "Ensure git identity for agent runs without forge credentials (#16992)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 139.28344916599988,
+        "profileBytes": 142382186496,
+        "incrementalBytes": 59557703680,
+        "units": 2910
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 79.50853754200041,
+        "profileBytes": 25760428032,
+        "incrementalBytes": 9779957760,
+        "units": 1328
+      }
+    },
+    {
+      "step": 50,
+      "commit": "6b5d34ec803dd4957b6c32ade1edb373b72c9237",
+      "committedAt": "2026-11-27T18:59:33Z",
+      "subject": "Use minimal reliable Codex native-agent config (#17009)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 121.70601629200019,
+        "profileBytes": 142677303296,
+        "incrementalBytes": 59238248448,
+        "units": 2910
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 70.21035066599957,
+        "profileBytes": 25430761472,
+        "incrementalBytes": 9450143744,
+        "units": 1328
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

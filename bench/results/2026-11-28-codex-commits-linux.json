@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T12:02:14.964Z",
+  "question": "How big does debug/ get across codex's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "codex",
+    "repo": "https://github.com/openai/codex",
+    "dir": "codex-rs",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/work",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 64,
+      "memoryBytes": 130450386944,
+      "os": "linux 7.0.0-43-generic x64"
+    },
+    "project": {
+      "repo": "https://github.com/openai/codex",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "7ca4eada90ca552eb98a2639409364e3130cf1f1",
+      "committedAt": "2026-11-26T14:27:37Z",
+      "subject": "Simplify tool executor lifetimes (#64159)",
+      "changes": null,
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1732.9093502989997,
+        "profileBytes": 26954108928,
+        "incrementalBytes": 9059164160,
+        "units": 1612
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 398.761507732,
+        "profileBytes": 26954358784,
+        "incrementalBytes": 9059151872,
+        "units": 1612
+      }
+    },
+    {
+      "step": 2,
+      "commit": "61369c4e95c37ebd3a8cbe8437e3c060d132bc5d",
+      "committedAt": "2026-11-26T14:29:37Z",
+      "subject": "Verify manual approval provenance in Guardian transcripts (#64160)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 128.5998841530001,
+        "profileBytes": 30938705920,
+        "incrementalBytes": 13043634176,
+        "units": 1612
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 124.53820028299978,
+        "profileBytes": 30938992640,
+        "incrementalBytes": 13043654656,
+        "units": 1612
+      }
+    },
+    {
+      "step": 3,
+      "commit": "42c320991eb0b8c8042341eb7dcea4711d31bfa0",
+      "committedAt": "2026-11-26T15:09:58Z",
+      "subject": "Add compact filesystem context for workspace-write profiles (#64164)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 303.93284005900006,
+        "profileBytes": 32460148736,
+        "incrementalBytes": 14564618240,
+        "units": 1612
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 297.3836715100002,
+        "profileBytes": 32460447744,
+        "incrementalBytes": 14564630528,
+        "units": 1612
+      }
+    },
+    {
+      "step": 4,
+      "commit": "d0b140efb5d326ae481d77aaf40b925226a74cae",
+      "committedAt": "2026-11-26T15:22:56Z",
+      "subject": "Cap evidence stored on Guardian v3 shadow boards (#64166)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 238.50354531099973,
+        "profileBytes": 32731275264,
+        "incrementalBytes": 14835118080,
+        "units": 1612
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 262.1718454219997,
+        "profileBytes": 32731533312,
+        "incrementalBytes": 14835073024,
+        "units": 1612
+      }
+    },
+    {
+      "step": 5,
+      "commit": "dd6d2c3d66fbd04963cb62a16d80213846242b90",
+      "committedAt": "2026-11-26T16:06:46Z",
+      "subject": "Test and document MCP message board notification delivery (#64179)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.778663800999988,
+        "profileBytes": 32731275264,
+        "incrementalBytes": 14835118080,
+        "units": 1612
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.118858818999957,
+        "profileBytes": 32731533312,
+        "incrementalBytes": 14835073024,
+        "units": 1612
+      }
+    },
+    {
+      "step": 6,
+      "commit": "a705e0bb699b12996414a17e00b0bb2c625c0bbc",
+      "committedAt": "2026-11-26T16:57:11Z",
+      "subject": "Add metrics for Statsig updates and evaluations (#64184)",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 227.68727841799986,
+        "profileBytes": 45719412736,
+        "incrementalBytes": 18476019712,
+        "units": 1655
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 245.80185951199988,
+        "profileBytes": 28676149248,
+        "incrementalBytes": 10767179776,
+        "units": 1612
+      }
+    },
+    {
+      "step": 7,
+      "commit": "58961aa3a29d9ecf0fe73c4530c6d97c0cd4fd31",
+      "committedAt": "2026-11-26T17:16:53Z",
+      "subject": "Configure Guardian V3 shadow reviews from the root thread (#64187)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 228.3456415529996,
+        "profileBytes": 49200766976,
+        "incrementalBytes": 21957345280,
+        "units": 1655
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 312.23823833599965,
+        "profileBytes": 32448786432,
+        "incrementalBytes": 14552162304,
+        "units": 1612
+      }
+    },
+    {
+      "step": 8,
+      "commit": "1f9549e265e3ed7604710aae4d12eb82557a7a0c",
+      "committedAt": "2026-11-26T17:55:06Z",
+      "subject": "Support PRIMARY selection in Wayland sessions (#64192)",
+      "changes": {
+        "files": 18,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 308.16598924000004,
+        "profileBytes": 65637769216,
+        "incrementalBytes": 27813494784,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 383.38452950999977,
+        "profileBytes": 48885821440,
+        "incrementalBytes": 20408332288,
+        "units": 1704
+      }
+    },
+    {
+      "step": 9,
+      "commit": "f22991559734f2d7e0c1306a741fcfe9e08565f4",
+      "committedAt": "2026-11-26T18:05:21Z",
+      "subject": "Keep TUI tool calls grouped across hidden reasoning (#64193)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 50.30077059899922,
+        "profileBytes": 66684645376,
+        "incrementalBytes": 28860366848,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 59.08474539399985,
+        "profileBytes": 49932697600,
+        "incrementalBytes": 21455204352,
+        "units": 1704
+      }
+    },
+    {
+      "step": 10,
+      "commit": "bdc07646607cd9c30b65655525188e106ae9b343",
+      "committedAt": "2026-11-26T18:19:55Z",
+      "subject": "Preserve TUI row shading across redraws in Apple Terminal (#64195)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 60.60422205099929,
+        "profileBytes": 66751352832,
+        "incrementalBytes": 28927127552,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 61.01320373199973,
+        "profileBytes": 49999396864,
+        "incrementalBytes": 21521956864,
+        "units": 1704
+      }
+    },
+    {
+      "step": 11,
+      "commit": "d7ebabf7b7bbd2b4b1004ba2fdd908a7c67971d1",
+      "committedAt": "2026-11-26T18:47:00Z",
+      "subject": "Fix TUI prompt editing with partially loaded history (#64199)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 47.49419259400014,
+        "profileBytes": 66788241408,
+        "incrementalBytes": 28963553280,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 44.68964353299979,
+        "profileBytes": 50036256768,
+        "incrementalBytes": 21558358016,
+        "units": 1704
+      }
+    },
+    {
+      "step": 12,
+      "commit": "58cb1ccf8def3b8e93407352f3aa5b46d3e4a3d5",
+      "committedAt": "2026-11-26T19:16:52Z",
+      "subject": "Smooth transitions between TUI reasoning headings (#64202)",
+      "changes": {
+        "files": 16,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 69.70657853399962,
+        "profileBytes": 66819588096,
+        "incrementalBytes": 28994609152,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 97.66463326399959,
+        "profileBytes": 50067599360,
+        "incrementalBytes": 21589405696,
+        "units": 1704
+      }
+    },
+    {
+      "step": 13,
+      "commit": "a9d7206f8fc32593cd4703b13b0cdd3ada180cd2",
+      "committedAt": "2026-11-26T19:35:46Z",
+      "subject": "Batch terminal writes when inserting TUI history (#64204)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 92.47671859600023,
+        "profileBytes": 66783109120,
+        "incrementalBytes": 28957806592,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 52.50105157800019,
+        "profileBytes": 50031149056,
+        "incrementalBytes": 21552631808,
+        "units": 1704
+      }
+    },
+    {
+      "step": 14,
+      "commit": "475e13ab1ace6c63275ee66149c951befc685c96",
+      "committedAt": "2026-11-26T19:54:18Z",
+      "subject": "Save and cycle through side chats in TUI scrollback mode (#64207)",
+      "changes": {
+        "files": 47,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 321.4418339440003,
+        "profileBytes": 71503831040,
+        "incrementalBytes": 33677557760,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 274.7659690340003,
+        "profileBytes": 55013969920,
+        "incrementalBytes": 26534440960,
+        "units": 1704
+      }
+    },
+    {
+      "step": 15,
+      "commit": "c13a107f0e40e0164109b6de92926547fce6383e",
+      "committedAt": "2026-11-26T20:24:42Z",
+      "subject": "Open and highlight file line ranges in the TUI (#64211)",
+      "changes": {
+        "files": 20,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 99.43887653700077,
+        "profileBytes": 71488397312,
+        "incrementalBytes": 33661833216,
+        "units": 1747
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 97.14394846799969,
+        "profileBytes": 54998532096,
+        "incrementalBytes": 26518712320,
+        "units": 1704
+      }
+    },
+    {
+      "step": 16,
+      "commit": "df0654213864c75c8f8ab10451bbcd01b608af58",
+      "committedAt": "2026-11-26T20:37:00Z",
+      "subject": "Fix Unicode highlighting in fuzzy file search (#64214)",
+      "changes": {
+        "files": 13,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 383.93837255000045,
+        "profileBytes": 87332356096,
+        "incrementalBytes": 39294119936,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 335.5775196080003,
+        "profileBytes": 70842425344,
+        "incrementalBytes": 32150941696,
+        "units": 1775
+      }
+    },
+    {
+      "step": 17,
+      "commit": "4e19f0f20b487c9c38c3b4bc6cc5551730d62b26",
+      "committedAt": "2026-11-26T21:08:29Z",
+      "subject": "Focus the sidebar chooser when clicking empty space (#64219)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 78.3762332030004,
+        "profileBytes": 88415371264,
+        "incrementalBytes": 40377135104,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 51.29934607199952,
+        "profileBytes": 71925436416,
+        "incrementalBytes": 33233956864,
+        "units": 1775
+      }
+    },
+    {
+      "step": 18,
+      "commit": "c587ff1f0b2bfc083deb2224319c2a1e3fd55612",
+      "committedAt": "2026-11-26T21:46:36Z",
+      "subject": "Keep MCP startup from showing the TUI as working (#64221)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 38.60481062499993,
+        "profileBytes": 88268091392,
+        "incrementalBytes": 40229859328,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 42.457097078000196,
+        "profileBytes": 71778164736,
+        "incrementalBytes": 33086681088,
+        "units": 1775
+      }
+    },
+    {
+      "step": 19,
+      "commit": "588439645d154fe7da38f46a064f36ed8c663553",
+      "committedAt": "2026-11-26T22:43:36Z",
+      "subject": "Render matching file link labels once in the TUI (#64230)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 80.78380285000055,
+        "profileBytes": 88451190784,
+        "incrementalBytes": 40412721152,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 67.9683596719997,
+        "profileBytes": 71961260032,
+        "incrementalBytes": 33269542912,
+        "units": 1775
+      }
+    },
+    {
+      "step": 20,
+      "commit": "b9e830fb986ae478ce59c3c97408bdfa1bd5ddab",
+      "committedAt": "2026-11-26T22:54:05Z",
+      "subject": "Consolidate TUI tests and prune snapshots (#64232)",
+      "changes": {
+        "files": 26,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.93209385399986,
+        "profileBytes": 88239849472,
+        "incrementalBytes": 40201375744,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.06073278799933,
+        "profileBytes": 71749926912,
+        "incrementalBytes": 33058205696,
+        "units": 1775
+      }
+    },
+    {
+      "step": 21,
+      "commit": "ad0ab3d832ffe22e70321e7d219275aa25070b7f",
+      "committedAt": "2026-11-27T01:03:55Z",
+      "subject": "Fix `fd` search summaries in the terminal UI (#64235)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 119.79200489300024,
+        "profileBytes": 91030884352,
+        "incrementalBytes": 42992373760,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 137.96014908100014,
+        "profileBytes": 74536755200,
+        "incrementalBytes": 35844988928,
+        "units": 1775
+      }
+    },
+    {
+      "step": 22,
+      "commit": "bee5dc55ac118d9136171fed55ffd89af26f8d21",
+      "committedAt": "2026-11-27T01:14:33Z",
+      "subject": "Clear stale turn and review state when the TUI resumes (#64236)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 81.58679704200011,
+        "profileBytes": 91279708160,
+        "incrementalBytes": 43241000960,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 81.66340313400141,
+        "profileBytes": 74785574912,
+        "incrementalBytes": 36093620224,
+        "units": 1775
+      }
+    },
+    {
+      "step": 23,
+      "commit": "0ea76be91e8dca2dbd021ebf75b7b84cae46d393",
+      "committedAt": "2026-11-27T04:02:55Z",
+      "subject": "Restore hidden sidebars with the workspace shortcut (#64253)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 63.0424628359992,
+        "profileBytes": 91269558272,
+        "incrementalBytes": 43230838784,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 65.41963928500004,
+        "profileBytes": 74775429120,
+        "incrementalBytes": 36083462144,
+        "units": 1775
+      }
+    },
+    {
+      "step": 24,
+      "commit": "c7005a3d84c3f5ede86f7131c9621ebf1537259a",
+      "committedAt": "2026-11-27T04:03:51Z",
+      "subject": "Render local Markdown images inline in TUI replies (#64254)",
+      "changes": {
+        "files": 16,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 113.92860013500042,
+        "profileBytes": 91453648896,
+        "incrementalBytes": 43409391616,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 92.58865569799953,
+        "profileBytes": 74959523840,
+        "incrementalBytes": 36262019072,
+        "units": 1775
+      }
+    },
+    {
+      "step": 25,
+      "commit": "fe6dca34229d9db8f5be09f7dc4b99c2de9ee44e",
+      "committedAt": "2026-11-27T04:22:28Z",
+      "subject": "Keep the TUI status timer ticking with animations disabled (#64256)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 52.13852787999995,
+        "profileBytes": 91214352384,
+        "incrementalBytes": 43170082816,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 60.43706126800179,
+        "profileBytes": 74720227328,
+        "incrementalBytes": 36022710272,
+        "units": 1775
+      }
+    },
+    {
+      "step": 26,
+      "commit": "cd30214700a69a3f6acc75ef0eb113d8ab6aaa5a",
+      "committedAt": "2026-11-27T04:54:59Z",
+      "subject": "Open `/diff` in a TUI sidebar tab (#64258)",
+      "changes": {
+        "files": 17,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 96.26119826299883,
+        "profileBytes": 91458445312,
+        "incrementalBytes": 43412357120,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 105.06013768200017,
+        "profileBytes": 74964316160,
+        "incrementalBytes": 36264984576,
+        "units": 1775
+      }
+    },
+    {
+      "step": 27,
+      "commit": "afe555b9d3e95b4f58b247212565070f1555bc5d",
+      "committedAt": "2026-11-27T05:03:45Z",
+      "subject": "Resolve Command Center worktree groups in the background (#64259)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 129.80070010000094,
+        "profileBytes": 91506589696,
+        "incrementalBytes": 43460177920,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 144.79602537199855,
+        "profileBytes": 75012452352,
+        "incrementalBytes": 36312793088,
+        "units": 1775
+      }
+    },
+    {
+      "step": 28,
+      "commit": "181d051417b3d5a4af558a188897e4c90f8eb5a8",
+      "committedAt": "2026-11-27T11:13:25Z",
+      "subject": "Fix lifecycle hook dispatch for hosted subagents (#64310)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 112.55640682099946,
+        "profileBytes": 91159560192,
+        "incrementalBytes": 43113074688,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 131.36498064500094,
+        "profileBytes": 74665472000,
+        "incrementalBytes": 35965718528,
+        "units": 1775
+      }
+    },
+    {
+      "step": 29,
+      "commit": "57b493a648aa44547f5debf6e3344fcd2b2af529",
+      "committedAt": "2026-11-27T12:43:46Z",
+      "subject": "Compute the Responses WebSocket privacy flag before building the request (#64324)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 138.1961156670004,
+        "profileBytes": 91234549760,
+        "incrementalBytes": 43188056064,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 111.86408610500023,
+        "profileBytes": 74740445184,
+        "incrementalBytes": 36040720384,
+        "units": 1775
+      }
+    },
+    {
+      "step": 30,
+      "commit": "6bf1e3e68765e1c91e031f692e2b918dcd10365c",
+      "committedAt": "2026-11-27T15:31:18Z",
+      "subject": "Persist command completions when approval is declined or fails (#64341)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 319.0836568529997,
+        "profileBytes": 92108406784,
+        "incrementalBytes": 44061929472,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 258.63800890699963,
+        "profileBytes": 75614232576,
+        "incrementalBytes": 36914507776,
+        "units": 1775
+      }
+    },
+    {
+      "step": 31,
+      "commit": "1a1f005766a841ec5741a51833e2adde8e15ed65",
+      "committedAt": "2026-11-27T15:45:48Z",
+      "subject": "Gate hosted Guardian test helpers to non-Windows builds (#64345)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 99.99184878700041,
+        "profileBytes": 90976067584,
+        "incrementalBytes": 42929598464,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 141.62519600399955,
+        "profileBytes": 74481901568,
+        "incrementalBytes": 35782201344,
+        "units": 1775
+      }
+    },
+    {
+      "step": 32,
+      "commit": "c8cb4e36ed39e49e837ab918e8aeeba9388f72b8",
+      "committedAt": "2026-11-27T15:57:38Z",
+      "subject": "Drain unified exec launch failure events before session shutdown (#64346)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 157.86423771199958,
+        "profileBytes": 91932966912,
+        "incrementalBytes": 43886424064,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 159.82452868200093,
+        "profileBytes": 75438788608,
+        "incrementalBytes": 36739014656,
+        "units": 1775
+      }
+    },
+    {
+      "step": 33,
+      "commit": "30ffdd0619a74f8ad74b8a5393b82bbc1592627c",
+      "committedAt": "2026-11-27T16:25:10Z",
+      "subject": "Preserve command approval items through turn interruption (#64349)",
+      "changes": {
+        "files": 26,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 238.3849811179992,
+        "profileBytes": 92360232960,
+        "incrementalBytes": 44310474752,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 242.98145141700095,
+        "profileBytes": 75866046464,
+        "incrementalBytes": 37163044864,
+        "units": 1775
+      }
+    },
+    {
+      "step": 34,
+      "commit": "18c09f20ce44d9e2dfb3c77b49a5800231c5ad47",
+      "committedAt": "2026-11-27T17:04:35Z",
+      "subject": "Share tool approval logic across initial attempts and retries (#64355)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 101.87838576900027,
+        "profileBytes": 91906166784,
+        "incrementalBytes": 43856404480,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 147.1619168500006,
+        "profileBytes": 75411992576,
+        "incrementalBytes": 36708995072,
+        "units": 1775
+      }
+    },
+    {
+      "step": 35,
+      "commit": "187f00e805cbe5ec57fbd07625a2798f1affb6ac",
+      "committedAt": "2026-11-27T18:55:47Z",
+      "subject": "Finish approved remote one-shot commands after startup interruption (#64367)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 134.27196823699958,
+        "profileBytes": 91843964928,
+        "incrementalBytes": 43794046976,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 107.69443552399986,
+        "profileBytes": 75349848064,
+        "incrementalBytes": 36646690816,
+        "units": 1775
+      }
+    },
+    {
+      "step": 36,
+      "commit": "005a57e890a997faa0096b2729cddc3c8e4af537",
+      "committedAt": "2026-11-27T19:08:45Z",
+      "subject": "Interrupt running commands promptly when approval is canceled (#64368)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 160.52611970200016,
+        "profileBytes": 91699785728,
+        "incrementalBytes": 43648892928,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 116.06551350499876,
+        "profileBytes": 75205672960,
+        "incrementalBytes": 36501532672,
+        "units": 1775
+      }
+    },
+    {
+      "step": 37,
+      "commit": "045a11fe2c701df09dd31d55e8c3f05e79cc4a77",
+      "committedAt": "2026-11-27T19:09:58Z",
+      "subject": "Respect sandbox read restrictions in remote plugin approvals (#64369)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 159.30740962200053,
+        "profileBytes": 91691769856,
+        "incrementalBytes": 43640827904,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 141.31781556399912,
+        "profileBytes": 75197607936,
+        "incrementalBytes": 36493426688,
+        "units": 1775
+      }
+    },
+    {
+      "step": 38,
+      "commit": "e2e7dabd4587c7b0fbf934e6a93b6cec8245751d",
+      "committedAt": "2026-11-27T20:36:59Z",
+      "subject": "Clean up unused TUI image paste files on exit (#64382)",
+      "changes": {
+        "files": 13,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 107.78538122199848,
+        "profileBytes": 91915890688,
+        "incrementalBytes": 43864764416,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 104.3016664889995,
+        "profileBytes": 75421720576,
+        "incrementalBytes": 36717355008,
+        "units": 1775
+      }
+    },
+    {
+      "step": 39,
+      "commit": "372947d9369a6c608dde98742a9130a3198a66fe",
+      "committedAt": "2026-11-27T20:48:50Z",
+      "subject": "Report pending startup dialogs through terminal program status (#64384)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 94.87075779199972,
+        "profileBytes": 91750137856,
+        "incrementalBytes": 43698925568,
+        "units": 1818
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 122.58714932600036,
+        "profileBytes": 75255951360,
+        "incrementalBytes": 36551499776,
+        "units": 1775
+      }
+    },
+    {
+      "step": 40,
+      "commit": "5729aca45d5ca8115527cab833163543b2a72069",
+      "committedAt": "2026-11-27T22:29:24Z",
+      "subject": "Bind Linux sandbox paths before shell snapshot replay (#64388)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 285.3583249399997,
+        "profileBytes": 107123249152,
+        "incrementalBytes": 48784453632,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 305.18586924899927,
+        "profileBytes": 90629152768,
+        "incrementalBytes": 41637076992,
+        "units": 1845
+      }
+    },
+    {
+      "step": 41,
+      "commit": "7d8506410c78e38f60e013d80874012ec97a2603",
+      "committedAt": "2026-11-27T22:43:21Z",
+      "subject": "Remove dim styling from hook details in the TUI (#64391)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 50.75195577399992,
+        "profileBytes": 108118208512,
+        "incrementalBytes": 49779404800,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 58.661191154999656,
+        "profileBytes": 91624095744,
+        "incrementalBytes": 42632024064,
+        "units": 1845
+      }
+    },
+    {
+      "step": 42,
+      "commit": "8cd512c85fb58612bdd8fd240723cff4f4a6c9cb",
+      "committedAt": "2026-11-27T22:52:25Z",
+      "subject": "Track server-confirmed thread permissions in the TUI (#64393)",
+      "changes": {
+        "files": 23,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 104.20517301599868,
+        "profileBytes": 108413292544,
+        "incrementalBytes": 50074357760,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 101.56107373099961,
+        "profileBytes": 91919187968,
+        "incrementalBytes": 42926981120,
+        "units": 1845
+      }
+    },
+    {
+      "step": 43,
+      "commit": "d2be907d4db2a53acf54148037a7793940a3ed50",
+      "committedAt": "2026-11-27T23:37:54Z",
+      "subject": "Show confirmed thread permissions in TUI status (#64396)",
+      "changes": {
+        "files": 24,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 145.12792353699916,
+        "profileBytes": 108297777152,
+        "incrementalBytes": 49958703104,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 81.88171585899964,
+        "profileBytes": 91803676672,
+        "incrementalBytes": 42811326464,
+        "units": 1845
+      }
+    },
+    {
+      "step": 44,
+      "commit": "d96685f508b5fa1c2ce53373790b268d4d3846dd",
+      "committedAt": "2026-11-27T23:53:27Z",
+      "subject": "Seal synthetic mounts in read-restricted Linux sandboxes (#64398)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 228.19255100500024,
+        "profileBytes": 111043989504,
+        "incrementalBytes": 52704628736,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 153.6586947640013,
+        "profileBytes": 94549831680,
+        "incrementalBytes": 45557202944,
+        "units": 1845
+      }
+    },
+    {
+      "step": 45,
+      "commit": "246e5bae5a370ab2ef7e379c2074ccd9f72817dc",
+      "committedAt": "2026-11-28T00:05:22Z",
+      "subject": "Fix TUI Markdown line breaks before inline code (#64400)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 64.0860482340008,
+        "profileBytes": 110849470464,
+        "incrementalBytes": 52510105600,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 42.7540767930001,
+        "profileBytes": 94355304448,
+        "incrementalBytes": 45362675712,
+        "units": 1845
+      }
+    },
+    {
+      "step": 46,
+      "commit": "717dbefdb93874a1f0b877b9f39ba25a29cf6148",
+      "committedAt": "2026-11-28T02:07:41Z",
+      "subject": "Fit the Agent Command Center grouping header to the panel (#64411)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 82.2640077669993,
+        "profileBytes": 111022411776,
+        "incrementalBytes": 52682981376,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 78.40061218000017,
+        "profileBytes": 94528245760,
+        "incrementalBytes": 45535547392,
+        "units": 1845
+      }
+    },
+    {
+      "step": 47,
+      "commit": "df8dd9a56bf389b6067e5f9cb05d3595981647c3",
+      "committedAt": "2026-11-28T03:17:03Z",
+      "subject": "Preserve Linux sandbox restrictions across writable symlink aliases (#64415)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 167.9323461960014,
+        "profileBytes": 111505485824,
+        "incrementalBytes": 53163315200,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 154.21138641699963,
+        "profileBytes": 95011311616,
+        "incrementalBytes": 46015873024,
+        "units": 1845
+      }
+    },
+    {
+      "step": 48,
+      "commit": "8cae463a69aced7705440acaaa9c9cba2d36e056",
+      "committedAt": "2026-11-28T03:18:17Z",
+      "subject": "Honor declared filesystem permissions in Windows sandboxes (#64416)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 234.48774014800043,
+        "profileBytes": 110751305728,
+        "incrementalBytes": 52408463360,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 182.1396970899999,
+        "profileBytes": 94257184768,
+        "incrementalBytes": 45261086720,
+        "units": 1845
+      }
+    },
+    {
+      "step": 49,
+      "commit": "965ee845b1f11e32fd9e7e359bb8cfe13002234b",
+      "committedAt": "2026-11-28T05:03:13Z",
+      "subject": "Require a resolved filesystem policy before probing Bubblewrap (#64422)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 181.57288445599937,
+        "profileBytes": 111243448320,
+        "incrementalBytes": 52900401152,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 202.49810080100036,
+        "profileBytes": 94749200384,
+        "incrementalBytes": 45752963072,
+        "units": 1845
+      }
+    },
+    {
+      "step": 50,
+      "commit": "065e18b04021008e2e7d504db8dc50275f589f73",
+      "committedAt": "2026-11-28T06:13:28Z",
+      "subject": "Keep MCP guardian elicitation fixtures local in remote tests (#64425)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.320815618999302,
+        "profileBytes": 111243448320,
+        "incrementalBytes": 52900401152,
+        "units": 1888
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3970779490005225,
+        "profileBytes": 94749200384,
+        "incrementalBytes": 45752963072,
+        "units": 1845
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T14:14:05.493Z",
+  "question": "How big does debug/ get across oxc's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "oxc",
+    "repo": "https://github.com/oxc-project/oxc",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "9e947ab2da5e7ba6a053a93f65a95514194c228c",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/oxc-project/oxc",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "8c09ba56ba620512a055d9cbf6d85dbe99bbe820",
+      "committedAt": "2026-11-26T15:38:40Z",
+      "subject": "fix(linter/eslint/no-debugger): keep a statement body when removing `debugger` (#30373)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 86.2541235,
+        "profileBytes": 6202798080,
+        "incrementalBytes": 2175119360,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 75.90285958299998,
+        "profileBytes": 6199828480,
+        "incrementalBytes": 2171174912,
+        "units": 495
+      }
+    },
+    {
+      "step": 2,
+      "commit": "9eb6c4323ba504f8b730a4e2fbd9ef4597b6c1e1",
+      "committedAt": "2026-11-26T15:40:49Z",
+      "subject": "fix(linter/eslint/no-empty-static-block): suggest a comment instead of deleting the block (#30374)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.651127000000006,
+        "profileBytes": 6191140864,
+        "incrementalBytes": 2163200000,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.75916491699999,
+        "profileBytes": 6196154368,
+        "incrementalBytes": 2167193600,
+        "units": 495
+      }
+    },
+    {
+      "step": 3,
+      "commit": "2ef8daf6a7a9ad577e8cab5e91c00d35e2f42e44",
+      "committedAt": "2026-11-26T15:53:11Z",
+      "subject": "fix(linter/eslint/no-iterator): keep optional chaining in the suggestion (#30377)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.173840458999997,
+        "profileBytes": 6174138368,
+        "incrementalBytes": 2144133120,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.36973775,
+        "profileBytes": 6189527040,
+        "incrementalBytes": 2160570368,
+        "units": 495
+      }
+    },
+    {
+      "step": 4,
+      "commit": "ca9b3963024c644d548d7921ff309eb8ede68a40",
+      "committedAt": "2026-11-26T15:53:12Z",
+      "subject": "fix(linter/eslint/no-useless-rename): preserve comments and skip computed assignment keys (#30376)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.072508291999984,
+        "profileBytes": 6165037056,
+        "incrementalBytes": 2137088000,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.855380124999968,
+        "profileBytes": 6171521024,
+        "incrementalBytes": 2142564352,
+        "units": 495
+      }
+    },
+    {
+      "step": 5,
+      "commit": "a13ad9e2774c1652e4d9064ade6936e70ec8935d",
+      "committedAt": "2026-11-26T16:08:25Z",
+      "subject": "fix(linter/eslint/no-console): replace console calls in expression positions with `void 0` (#30378)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 27.98250524999999,
+        "profileBytes": 6182043648,
+        "incrementalBytes": 2154119168,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.82493270800001,
+        "profileBytes": 6166740992,
+        "incrementalBytes": 2137808896,
+        "units": 495
+      }
+    },
+    {
+      "step": 6,
+      "commit": "4c1276a6effbdc4a2084325f2474859a92146774",
+      "committedAt": "2026-11-26T17:34:40Z",
+      "subject": "fix(linter/typescript/no-unnecessary-parameter-property-assignment): fix false positives and unsafe suggestions (#30381)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.16406270800001,
+        "profileBytes": 6167023616,
+        "incrementalBytes": 2136330240,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.06296016700001,
+        "profileBytes": 6168219648,
+        "incrementalBytes": 2136518656,
+        "units": 495
+      }
+    },
+    {
+      "step": 7,
+      "commit": "a851d4a58ef1fc407363d5f2b9b0e3a10b37dfc6",
+      "committedAt": "2026-11-26T18:02:00Z",
+      "subject": "fix(linter/eslint/no-constant-binary-expression): check that constructors resolve to globals (#30387)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.590199167000012,
+        "profileBytes": 6165258240,
+        "incrementalBytes": 2134548480,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.051918292000018,
+        "profileBytes": 6165995520,
+        "incrementalBytes": 2134278144,
+        "units": 495
+      }
+    },
+    {
+      "step": 8,
+      "commit": "7971a984d3dcd536f66d02658b31718ed0174255",
+      "committedAt": "2026-11-26T19:25:55Z",
+      "subject": "fix(linter/eslint/no-useless-backreference): check all groups with duplicate names (#30384)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.287564124999975,
+        "profileBytes": 6168612864,
+        "incrementalBytes": 2137182208,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 47.54273070899997,
+        "profileBytes": 6170136576,
+        "incrementalBytes": 2137698304,
+        "units": 495
+      }
+    },
+    {
+      "step": 9,
+      "commit": "ee7d14d6c40d03b0f287bc66834bdf4ec95167ca",
+      "committedAt": "2026-11-26T19:26:18Z",
+      "subject": "fix(linter/eslint/no-invalid-regexp): validate cooked flags and patterns with unknown flags (#30385)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.613955791999935,
+        "profileBytes": 6167474176,
+        "incrementalBytes": 2135945216,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.50681379200006,
+        "profileBytes": 6169333760,
+        "incrementalBytes": 2136788992,
+        "units": 495
+      }
+    },
+    {
+      "step": 10,
+      "commit": "d5e852950f165c785600f82b32550396354c38e9",
+      "committedAt": "2026-11-27T02:51:54Z",
+      "subject": "fix(formatter): hug negated logical conditions in statement heads (#30391)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.20980454199994,
+        "profileBytes": 6167576576,
+        "incrementalBytes": 2135961600,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.33077679199993,
+        "profileBytes": 6171189248,
+        "incrementalBytes": 2138558464,
+        "units": 495
+      }
+    },
+    {
+      "step": 11,
+      "commit": "699572443901c1e31bbb7facc074cd75f3bc6169",
+      "committedAt": "2026-11-27T07:14:00Z",
+      "subject": "fix(formatter_css): make `/` spacing symmetric and space math-function operators (#30392)",
+      "changes": {
+        "files": 13,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.162251625000033,
+        "profileBytes": 6168915968,
+        "incrementalBytes": 2137178112,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.124057291999925,
+        "profileBytes": 6172143616,
+        "incrementalBytes": 2139381760,
+        "units": 495
+      }
+    },
+    {
+      "step": 12,
+      "commit": "a3cf5bba1970d77ca6bc3f0d6abc8ab555a62ce2",
+      "committedAt": "2026-11-27T07:14:01Z",
+      "subject": "refactor(formatter_css): share the operator fill between calc and Less operations (#30393)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.65203979099996,
+        "profileBytes": 6168965120,
+        "incrementalBytes": 2137350144,
+        "units": 495
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.225921624999959,
+        "profileBytes": 6173372416,
+        "incrementalBytes": 2140733440,
+        "units": 495
+      }
+    },
+    {
+      "step": 13,
+      "commit": "68fdb4c946ed922909a02a2cbe7280ba67f42f32",
+      "committedAt": "2026-11-27T07:14:02Z",
+      "subject": "fix(formatter_css): bump oxc-css-parser to 0.0.24 and keep SCSS at-rule names and the Less keyword `-` as written (#30395)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.946991791000007,
+        "profileBytes": 6433943552,
+        "incrementalBytes": 2210009088,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.713090374999913,
+        "profileBytes": 6172594176,
+        "incrementalBytes": 2139914240,
+        "units": 495
+      }
+    },
+    {
+      "step": 14,
+      "commit": "8797d0e7f29654cc96a3c9a3f29b08876eddf9f3",
+      "committedAt": "2026-11-27T10:22:11Z",
+      "subject": "fix(formatter_graphql): keep a comment in front of a list type outside its brackets (#30396)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.385637082999922,
+        "profileBytes": 6432800768,
+        "incrementalBytes": 2208866304,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.418579374999972,
+        "profileBytes": 6171451392,
+        "incrementalBytes": 2138771456,
+        "units": 495
+      }
+    },
+    {
+      "step": 15,
+      "commit": "5c3b9d484ddc28a377411893fbc61860527ad862",
+      "committedAt": "2026-11-27T10:54:48Z",
+      "subject": "fix(linter/typescript/triple-slash-reference): ignore references after directives and match upstream parsing (#30386)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.25240495800006,
+        "profileBytes": 6434983936,
+        "incrementalBytes": 2211115008,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.132312959000004,
+        "profileBytes": 6170247168,
+        "incrementalBytes": 2137640960,
+        "units": 495
+      }
+    },
+    {
+      "step": 16,
+      "commit": "f4ca56eed814de03915610ad07c6d236ed4ab35e",
+      "committedAt": "2026-11-27T11:01:54Z",
+      "subject": "fix(parser): reparse unambiguous top-level await like TypeScript (#30125)",
+      "changes": {
+        "files": 46,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 60.629524291999985,
+        "profileBytes": 6468100096,
+        "incrementalBytes": 2230284288,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 62.51177416699997,
+        "profileBytes": 6250545152,
+        "incrementalBytes": 2166149120,
+        "units": 495
+      }
+    },
+    {
+      "step": 17,
+      "commit": "791327e1dca766ceb57d507183134952296ea9e2",
+      "committedAt": "2026-11-27T12:35:49Z",
+      "subject": "perf(formatter_graphql): print verbatim names, values and strings as source slices (#28455)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.670766291999956,
+        "profileBytes": 6469197824,
+        "incrementalBytes": 2231128064,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.311883874999942,
+        "profileBytes": 6250135552,
+        "incrementalBytes": 2165485568,
+        "units": 495
+      }
+    },
+    {
+      "step": 18,
+      "commit": "e45ad77d00f146a69076b289dbee6864bc41d2a0",
+      "committedAt": "2026-11-27T14:00:24Z",
+      "subject": "fix(parser): parse unambiguous source as module when script parse fails (#30127)",
+      "changes": {
+        "files": 22,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.508583583,
+        "profileBytes": 6451290112,
+        "incrementalBytes": 2207948800,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.235552208999987,
+        "profileBytes": 6190428160,
+        "incrementalBytes": 2138267648,
+        "units": 495
+      }
+    },
+    {
+      "step": 19,
+      "commit": "ecc1e2fd50c14876a805a9cab57adedd7e50df6e",
+      "committedAt": "2026-11-27T14:07:31Z",
+      "subject": "fix(linter/typescript/no-unsafe-declaration-merging): ignore class expressions and report each declaration (#30383)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 41.475403917000044,
+        "profileBytes": 6448660480,
+        "incrementalBytes": 2205073408,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.6434326249999,
+        "profileBytes": 6188040192,
+        "incrementalBytes": 2135695360,
+        "units": 495
+      }
+    },
+    {
+      "step": 20,
+      "commit": "d2e1b61643310d767d2c49de29b332b8ed8bfd10",
+      "committedAt": "2026-11-27T14:15:47Z",
+      "subject": "fix(linter/eslint/no-dupe-keys): report at the duplicate key and catch missed duplicates (#30400)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.03061916600005,
+        "profileBytes": 6451523584,
+        "incrementalBytes": 2207698944,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 57.20073704200005,
+        "profileBytes": 6185259008,
+        "incrementalBytes": 2132676608,
+        "units": 495
+      }
+    },
+    {
+      "step": 21,
+      "commit": "ab117403db8f250cd31900e6798b9e189a042b5f",
+      "committedAt": "2026-11-27T14:18:17Z",
+      "subject": "fix(linter/eslint/valid-typeof): check parenthesized operands and non-string literals (#30401)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.39809233299992,
+        "profileBytes": 6446059520,
+        "incrementalBytes": 2202234880,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.817749042000155,
+        "profileBytes": 6182883328,
+        "incrementalBytes": 2130300928,
+        "units": 495
+      }
+    },
+    {
+      "step": 22,
+      "commit": "c3c7e6fe4a778f672316259a2b1b65d20a80bd79",
+      "committedAt": "2026-11-27T14:21:04Z",
+      "subject": "fix(linter/eslint/no-compare-neg-zero): handle parenthesized zero and unsafe `Object.is` suggestions (#30402)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.503895791999994,
+        "profileBytes": 6445862912,
+        "incrementalBytes": 2202038272,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.23567687499989,
+        "profileBytes": 6182825984,
+        "incrementalBytes": 2130243584,
+        "units": 495
+      }
+    },
+    {
+      "step": 23,
+      "commit": "e59501ecb6c339ebfb221201b0b19ac58416223c",
+      "committedAt": "2026-11-27T14:23:03Z",
+      "subject": "fix(linter/eslint/no-import-assign): keep checking after namespace deletes and handle parenthesized arguments (#30403)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.44904466699995,
+        "profileBytes": 6446313472,
+        "incrementalBytes": 2202488832,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.237000666999958,
+        "profileBytes": 6182416384,
+        "incrementalBytes": 2129833984,
+        "units": 495
+      }
+    },
+    {
+      "step": 24,
+      "commit": "887320b4374dcd65048d407a3ac76a7afef8cda6",
+      "committedAt": "2026-11-27T14:25:37Z",
+      "subject": "fix(linter/eslint/for-direction): check both counter operands and look through parentheses (#30404)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.165544999999927,
+        "profileBytes": 6447538176,
+        "incrementalBytes": 2203639808,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.789242250000125,
+        "profileBytes": 6182653952,
+        "incrementalBytes": 2129997824,
+        "units": 495
+      }
+    },
+    {
+      "step": 25,
+      "commit": "bcf28ae2ed1e2b94d12a03f4a61a0740bcd43e02",
+      "committedAt": "2026-11-27T14:30:03Z",
+      "subject": "fix(linter/eslint/no-empty-pattern): report empty destructuring assignment targets (#30405)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.44578320800001,
+        "profileBytes": 6446837760,
+        "incrementalBytes": 2202890240,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.76120004200004,
+        "profileBytes": 6181642240,
+        "incrementalBytes": 2128936960,
+        "units": 495
+      }
+    },
+    {
+      "step": 26,
+      "commit": "2fda3a88d06d482186f060731a3dfabf3262a864",
+      "committedAt": "2026-11-27T14:30:54Z",
+      "subject": "fix(linter/eslint/no-delete-var): report parenthesized variable deletes (#30406)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.138689999999944,
+        "profileBytes": 6445703168,
+        "incrementalBytes": 2201755648,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.91330725000007,
+        "profileBytes": 6182469632,
+        "incrementalBytes": 2129764352,
+        "units": 495
+      }
+    },
+    {
+      "step": 27,
+      "commit": "d7e5532e685efd388ec80f8b2da876a5df62a75b",
+      "committedAt": "2026-11-27T14:32:46Z",
+      "subject": "fix(linter/eslint/no-nonoctal-decimal-escape): report escapes after line continuations (#30407)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.667694374999964,
+        "profileBytes": 6451687424,
+        "incrementalBytes": 2201444352,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.953649250000016,
+        "profileBytes": 6181113856,
+        "incrementalBytes": 2128408576,
+        "units": 495
+      }
+    },
+    {
+      "step": 28,
+      "commit": "dd574b84a264d3af0ff2b1d3094cfce622181188",
+      "committedAt": "2026-11-27T14:34:26Z",
+      "subject": "fix(linter/eslint/no-useless-escape): report escapes after odd runs of backslashes (#30408)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.793078875000123,
+        "profileBytes": 6446981120,
+        "incrementalBytes": 2203025408,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.27197337500006,
+        "profileBytes": 6183817216,
+        "incrementalBytes": 2131103744,
+        "units": 495
+      }
+    },
+    {
+      "step": 29,
+      "commit": "098368c150ab5bd358cab2b8113a1ead08fd9c7c",
+      "committedAt": "2026-11-27T14:38:36Z",
+      "subject": "fix(linter/eslint/require-yield): report at the function head (#30409)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.313668000000064,
+        "profileBytes": 6446772224,
+        "incrementalBytes": 2202824704,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.403648167000153,
+        "profileBytes": 6182440960,
+        "incrementalBytes": 2129735680,
+        "units": 495
+      }
+    },
+    {
+      "step": 30,
+      "commit": "51fd5fdb219cd0ab263284f710de3dced7324e7a",
+      "committedAt": "2026-11-27T14:39:28Z",
+      "subject": "fix(linter/typescript/no-duplicate-enum-values): look through parenthesized initializers (#30410)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.94249208300002,
+        "profileBytes": 6446518272,
+        "incrementalBytes": 2202570752,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.111954708999953,
+        "profileBytes": 6182371328,
+        "incrementalBytes": 2129666048,
+        "units": 495
+      }
+    },
+    {
+      "step": 31,
+      "commit": "90446898aba07f0545f7278b2c5db0278ced44df",
+      "committedAt": "2026-11-27T14:53:30Z",
+      "subject": "fix(linter/eslint/no-plusplus): parenthesize suggestions where an assignment needs it (#30412)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.94647179199988,
+        "profileBytes": 6448226304,
+        "incrementalBytes": 2204286976,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 30.87732941700006,
+        "profileBytes": 6212198400,
+        "incrementalBytes": 2132107264,
+        "units": 495
+      }
+    },
+    {
+      "step": 32,
+      "commit": "3b91d6be3b26af69e33b602ec50c1569a3c55242",
+      "committedAt": "2026-11-27T15:00:16Z",
+      "subject": "fix(linter/typescript/consistent-indexed-object-style): don't autofix when comments or `-readonly` would be lost (#30414)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.976515417000044,
+        "profileBytes": 6449754112,
+        "incrementalBytes": 2205569024,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.323331957999848,
+        "profileBytes": 6183874560,
+        "incrementalBytes": 2130931712,
+        "units": 495
+      }
+    },
+    {
+      "step": 33,
+      "commit": "d5019ca1a7b5feac2b6388051c80c1ee0671676f",
+      "committedAt": "2026-11-27T15:13:06Z",
+      "subject": "fix(linter/eslint/no-unsafe-negation): keep comments in the negation suggestion (#30419)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.84298300000001,
+        "profileBytes": 6447079424,
+        "incrementalBytes": 2202902528,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 30.29590816700016,
+        "profileBytes": 6182961152,
+        "incrementalBytes": 2130018304,
+        "units": 495
+      }
+    },
+    {
+      "step": 34,
+      "commit": "7bd409d679376cbadcfceda431990dc48d90a6e2",
+      "committedAt": "2026-11-27T15:13:23Z",
+      "subject": "fix(linter/eslint/prefer-numeric-literals): keep comments and handle computed and parenthesized forms (#30418)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.387630916000113,
+        "profileBytes": 6448939008,
+        "incrementalBytes": 2204770304,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.6585872500001,
+        "profileBytes": 6184218624,
+        "incrementalBytes": 2131283968,
+        "units": 495
+      }
+    },
+    {
+      "step": 35,
+      "commit": "c94ac0b24ec476733a5d7e0bd7d3f088d6dbf104",
+      "committedAt": "2026-11-27T15:13:24Z",
+      "subject": "fix(linter/eslint/no-void): only suggest `undefined` for literal operands (#30417)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.72839804200013,
+        "profileBytes": 6446452736,
+        "incrementalBytes": 2202234880,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.716338082999922,
+        "profileBytes": 6182182912,
+        "incrementalBytes": 2129199104,
+        "units": 495
+      }
+    },
+    {
+      "step": 36,
+      "commit": "d34fcb3c7f2dfed9120babcf2baa33f59e862fda",
+      "committedAt": "2026-11-27T15:13:40Z",
+      "subject": "fix(linter/eslint/no-useless-computed-key): ignore abstract class members (#30416)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.199321500000078,
+        "profileBytes": 6446170112,
+        "incrementalBytes": 2201952256,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.30431262500002,
+        "profileBytes": 6183411712,
+        "incrementalBytes": 2130436096,
+        "units": 495
+      }
+    },
+    {
+      "step": 37,
+      "commit": "eef83a05ef3cd5dab6007099b7b6dcd938d95e3d",
+      "committedAt": "2026-11-27T15:14:17Z",
+      "subject": "fix(linter/typescript/no-extraneous-class): make class deletion a dangerous suggestion that keeps valid syntax (#30415)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.50035487499996,
+        "profileBytes": 6446837760,
+        "incrementalBytes": 2202619904,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.879745083000046,
+        "profileBytes": 6182625280,
+        "incrementalBytes": 2129649664,
+        "units": 495
+      }
+    },
+    {
+      "step": 38,
+      "commit": "1a7d2f8b0519e82429aa223142eb27314603df3a",
+      "committedAt": "2026-11-27T15:35:39Z",
+      "subject": "perf(formatter_core): measure and print single-leaf fill entries without walking them (#28454)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.687640167000005,
+        "profileBytes": 6449332224,
+        "incrementalBytes": 2204979200,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.75557820899994,
+        "profileBytes": 6184943616,
+        "incrementalBytes": 2131824640,
+        "units": 495
+      }
+    },
+    {
+      "step": 39,
+      "commit": "e6e00d6064fa1d4e4c3e6408dcbc68fd10b0ae75",
+      "committedAt": "2026-11-27T23:12:54Z",
+      "subject": "docs(allocator): clarify comments about parent allocators (#30360)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.624281834000023,
+        "profileBytes": 6463373312,
+        "incrementalBytes": 2219016192,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 33.78885945800017,
+        "profileBytes": 6196076544,
+        "incrementalBytes": 2142957568,
+        "units": 495
+      }
+    },
+    {
+      "step": 40,
+      "commit": "eb65edc83f513444c26f57af05b9658e91e539d3",
+      "committedAt": "2026-11-27T23:12:55Z",
+      "subject": "test(allocator): clarify parent allocator tests (#30364)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.884188542000018,
+        "profileBytes": 6463373312,
+        "incrementalBytes": 2219016192,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3648497500000523,
+        "profileBytes": 6196076544,
+        "incrementalBytes": 2142957568,
+        "units": 495
+      }
+    },
+    {
+      "step": 41,
+      "commit": "958c6bafdb83479d1162a95693223279af86d503",
+      "committedAt": "2026-11-27T23:12:56Z",
+      "subject": "test(allocator): tighten parent allocator tests (#30365)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.021757208999945,
+        "profileBytes": 6463373312,
+        "incrementalBytes": 2219016192,
+        "units": 500
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.928553041000152,
+        "profileBytes": 6196076544,
+        "incrementalBytes": 2142957568,
+        "units": 495
+      }
+    },
+    {
+      "step": 42,
+      "commit": "2d8f3ff5a099a3151d2734186edb284985a1ac57",
+      "committedAt": "2026-11-27T23:21:39Z",
+      "subject": "chore(deps): update dependency rust to v1.100.1 (#30427)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 125.7702947920002,
+        "profileBytes": 11012833280,
+        "incrementalBytes": 4365905920,
+        "units": 995
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 102.38010916600004,
+        "profileBytes": 6242963456,
+        "incrementalBytes": 2187878400,
+        "units": 495
+      }
+    },
+    {
+      "step": 43,
+      "commit": "c7d3f6b5d7363b1bfe37ec6c0047a9eb800d9085",
+      "committedAt": "2026-11-28T01:11:58Z",
+      "subject": "fix(napi/minify, napi/transform): do not produce codeframe for options errors (#30431)",
+      "changes": {
+        "files": 8,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.938129083999899,
+        "profileBytes": 11022024704,
+        "incrementalBytes": 4346634240,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.436908874999732,
+        "profileBytes": 6277603328,
+        "incrementalBytes": 2194059264,
+        "units": 496
+      }
+    },
+    {
+      "step": 44,
+      "commit": "70a4b5906363f271ceef222af5d483f5043ebb34",
+      "committedAt": "2026-11-28T01:11:59Z",
+      "subject": "refactor(napi/transform): deduplicate code (#30432)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.1154054590002636,
+        "profileBytes": 11021881344,
+        "incrementalBytes": 4346540032,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.8111660000002012,
+        "profileBytes": 6276616192,
+        "incrementalBytes": 2193121280,
+        "units": 496
+      }
+    },
+    {
+      "step": 45,
+      "commit": "7fb7fe1bf6cb7651e5c8751971834ab291ddd9ba",
+      "committedAt": "2026-11-28T01:12:00Z",
+      "subject": "refactor(napi): re-order code (#30433)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.9526511249998584,
+        "profileBytes": 11018276864,
+        "incrementalBytes": 4340846592,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.233113415999804,
+        "profileBytes": 6274932736,
+        "incrementalBytes": 2191405056,
+        "units": 496
+      }
+    },
+    {
+      "step": 46,
+      "commit": "d3e39c50322fbb6c94d8a3103417ea235271c4f7",
+      "committedAt": "2026-11-28T01:12:01Z",
+      "subject": "perf(napi): drop all data on worker thread (#30434)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.3629739159997554,
+        "profileBytes": 11015491584,
+        "incrementalBytes": 4340043776,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.418299750000238,
+        "profileBytes": 6275923968,
+        "incrementalBytes": 2192322560,
+        "units": 496
+      }
+    },
+    {
+      "step": 47,
+      "commit": "ee464196bf36fdbcf58834a200d4ad9a8195eeca",
+      "committedAt": "2026-11-28T01:12:02Z",
+      "subject": "refactor(napi/parser): rename `ResolveTask` to `ParseTask` (#30435)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.1839794999998996,
+        "profileBytes": 11015274496,
+        "incrementalBytes": 4339826688,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.952232166999951,
+        "profileBytes": 6270615552,
+        "incrementalBytes": 2187014144,
+        "units": 496
+      }
+    },
+    {
+      "step": 48,
+      "commit": "86d0354247e2f4ca0fc4fb5c7381821f18e34410",
+      "committedAt": "2026-11-28T01:43:20Z",
+      "subject": "refactor(napi): clarify types in async tasks (#30436)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.157843208000064,
+        "profileBytes": 11015147520,
+        "incrementalBytes": 4339716096,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.268766875000205,
+        "profileBytes": 6268489728,
+        "incrementalBytes": 2183868416,
+        "units": 496
+      }
+    },
+    {
+      "step": 49,
+      "commit": "e18e0b30336080b678464aa8753a9856f575be74",
+      "committedAt": "2026-11-28T01:43:21Z",
+      "subject": "docs(napi): improve JSDoc comments for all NAPI entry point functions (#30437)",
+      "changes": {
+        "files": 25,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9655139999999665,
+        "profileBytes": 11015217152,
+        "incrementalBytes": 4339769344,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.1617184170000256,
+        "profileBytes": 6264975360,
+        "incrementalBytes": 2181373952,
+        "units": 496
+      }
+    },
+    {
+      "step": 50,
+      "commit": "bac203189f79d1d593e4eebaca18cdaa40a58add",
+      "committedAt": "2026-11-28T13:03:33Z",
+      "subject": "fix(simd): make `opaque` a no-op under Miri (#30447)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.229420208999887,
+        "profileBytes": 11014615040,
+        "incrementalBytes": 4339167232,
+        "units": 996
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.7118460409999825,
+        "profileBytes": 6262157312,
+        "incrementalBytes": 2178555904,
+        "units": 496
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

@@ -1,7 +1,8 @@
 /**
  * The benchmarks the page shows: a build directory as a project's commits are built one after
  * another, with plain Cargo and with cargo gc, on each operating system. Read from bench/results,
- * as bench/target-growth.ts wrote them with `--commits all`. Add a run to PLATFORMS to publish it.
+ * as bench/target-growth.ts wrote them with `--commits all`. Add a run to PLATFORMS to publish it:
+ * bench/README lists every run, and the page and the README show each system's best `SHOWN`.
  */
 import nushell from '../../../bench/results/2026-11-27-nushell-commits.json' with { type: 'json' };
 import starship from '../../../bench/results/2026-11-28-starship-commits.json' with { type: 'json' };
@@ -12,6 +13,15 @@ import ripgrep from '../../../bench/results/2026-11-28-ripgrep-commits.json' wit
 import fd from '../../../bench/results/2026-11-28-fd-commits.json' with { type: 'json' };
 import tauri from '../../../bench/results/2026-11-28-tauri-commits.json' with { type: 'json' };
 import uv from '../../../bench/results/2026-11-28-uv-commits.json' with { type: 'json' };
+import rustdesk from '../../../bench/results/2026-11-28-rustdesk-commits.json' with { type: 'json' };
+import vaultwarden from '../../../bench/results/2026-11-28-vaultwarden-commits.json' with { type: 'json' };
+import zed from '../../../bench/results/2026-11-28-zed-commits.json' with { type: 'json' };
+import alacritty from '../../../bench/results/2026-11-28-alacritty-commits.json' with { type: 'json' };
+import oxc from '../../../bench/results/2026-11-28-oxc-commits.json' with { type: 'json' };
+import bevy from '../../../bench/results/2026-11-28-bevy-commits.json' with { type: 'json' };
+import meilisearch from '../../../bench/results/2026-11-28-meilisearch-commits.json' with { type: 'json' };
+import dioxus from '../../../bench/results/2026-11-28-dioxus-commits.json' with { type: 'json' };
+import warp from '../../../bench/results/2026-11-28-warp-commits.json' with { type: 'json' };
 import nushellLinux from '../../../bench/results/2026-11-28-nushell-commits-linux.json' with { type: 'json' };
 import starshipLinux from '../../../bench/results/2026-11-28-starship-commits-linux.json' with { type: 'json' };
 import deltaLinux from '../../../bench/results/2026-11-28-delta-commits-linux.json' with { type: 'json' };
@@ -19,6 +29,9 @@ import justLinux from '../../../bench/results/2026-11-28-just-commits-linux.json
 import batLinux from '../../../bench/results/2026-11-28-bat-commits-linux.json' with { type: 'json' };
 import ripgrepLinux from '../../../bench/results/2026-11-28-ripgrep-commits-linux.json' with { type: 'json' };
 import fdLinux from '../../../bench/results/2026-11-28-fd-commits-linux.json' with { type: 'json' };
+import rustdeskLinux from '../../../bench/results/2026-11-28-rustdesk-commits-linux.json' with { type: 'json' };
+import oxcLinux from '../../../bench/results/2026-11-28-oxc-commits-linux.json' with { type: 'json' };
+import codexLinux from '../../../bench/results/2026-11-28-codex-commits-linux.json' with { type: 'json' };
 import deltaWindows from '../../../bench/results/2026-11-28-delta-commits-windows.json' with { type: 'json' };
 import batWindows from '../../../bench/results/2026-11-28-bat-commits-windows.json' with { type: 'json' };
 import justWindows from '../../../bench/results/2026-11-28-just-commits-windows.json' with { type: 'json' };
@@ -28,6 +41,9 @@ import starshipWindows from '../../../bench/results/2026-11-28-starship-commits-
 
 /** How many consecutive commits every published run is shown after. */
 export const COMMITS = 50;
+
+/** How many runs of each system the page and the README show: those with the largest savings. */
+export const SHOWN = 10;
 
 export type Platform = 'mac' | 'linux' | 'windows';
 
@@ -54,6 +70,15 @@ export const PLATFORMS: {
       { path: 'bench/results/2026-11-28-fd-commits.json', json: fd },
       { path: 'bench/results/2026-11-28-tauri-commits.json', json: tauri },
       { path: 'bench/results/2026-11-28-uv-commits.json', json: uv },
+      { path: 'bench/results/2026-11-28-rustdesk-commits.json', json: rustdesk },
+      { path: 'bench/results/2026-11-28-vaultwarden-commits.json', json: vaultwarden },
+      { path: 'bench/results/2026-11-28-zed-commits.json', json: zed },
+      { path: 'bench/results/2026-11-28-alacritty-commits.json', json: alacritty },
+      { path: 'bench/results/2026-11-28-oxc-commits.json', json: oxc },
+      { path: 'bench/results/2026-11-28-bevy-commits.json', json: bevy },
+      { path: 'bench/results/2026-11-28-meilisearch-commits.json', json: meilisearch },
+      { path: 'bench/results/2026-11-28-dioxus-commits.json', json: dioxus },
+      { path: 'bench/results/2026-11-28-warp-commits.json', json: warp },
     ],
   },
   {
@@ -68,6 +93,9 @@ export const PLATFORMS: {
       { path: 'bench/results/2026-11-28-bat-commits-linux.json', json: batLinux },
       { path: 'bench/results/2026-11-28-ripgrep-commits-linux.json', json: ripgrepLinux },
       { path: 'bench/results/2026-11-28-fd-commits-linux.json', json: fdLinux },
+      { path: 'bench/results/2026-11-28-rustdesk-commits-linux.json', json: rustdeskLinux },
+      { path: 'bench/results/2026-11-28-oxc-commits-linux.json', json: oxcLinux },
+      { path: 'bench/results/2026-11-28-codex-commits-linux.json', json: codexLinux },
     ],
   },
   {
@@ -176,22 +204,27 @@ export function parseGrowth(json: unknown, source: string, commits: number = COM
 export interface PlatformRuns {
   id: Platform;
   label: string;
-  /** Where the runs ran, as a reader would say it: `an Apple M4 Pro with 12 CPUs`, and others'. */
+  /** Where every run ran, as a reader would say it: `an Apple M4 Pro with 12 CPUs`, and others'. */
   machine: string;
+  /** What the page and the README show: the `SHOWN` largest savings, by plain Cargo's size. */
   runs: Growth[];
+  /** Every published run, by plain Cargo's size, as bench/README lists them. */
+  all: Growth[];
   setup: ReturnType<typeof sharedSetup>;
 }
 
 /** A system's runs, or an error if one of them ran on another system. */
 export function platformRuns(platform: (typeof PLATFORMS)[number]): PlatformRuns {
-  const runs = platform.sources
+  const all = platform.sources
     .map(({ path, json }) => parseGrowth(json, path))
     .sort((a, b) => finalSizes(b).plainBytes - finalSizes(a).plainBytes);
-  for (const run of runs) {
+  for (const run of all) {
     if (run.os.split(' ')[0] !== platform.os) throw new Error(`${run.source} ran on ${run.os}, not ${platform.label}`);
   }
-  const machine = machinesOf(runs, platform.virtual ?? false);
-  return { id: platform.id, label: platform.label, machine, runs, setup: sharedSetup(runs) };
+  const best = new Set([...all].sort((a, b) => saving(b) - saving(a)).slice(0, SHOWN));
+  const runs = all.filter((run) => best.has(run));
+  const machine = machinesOf(all, platform.virtual ?? false);
+  return { id: platform.id, label: platform.label, machine, runs, all, setup: sharedSetup(all) };
 }
 
 /**
@@ -215,13 +248,17 @@ export function machinesOf(runs: Growth[], virtual: boolean): string {
 
 export const platforms = PLATFORMS.map(platformRuns);
 
-/** What every published run shares, so one caption describes them all; an error if they differ. */
-export function sharedSetup(runs: Growth[]): { steps: number; command: string; profile: string; keep: number } {
+/**
+ * What every published run shares, so one caption describes them all; an error if they differ.
+ * The Cargo command may differ: a project that needs another one, as dioxus needs `--workspace`,
+ * says why in bench/README, and each run records its own.
+ */
+export function sharedSetup(runs: Growth[]): { steps: number; profile: string; keep: number } {
   const [first, ...rest] = runs;
   if (!first) throw new Error('no benchmark runs to show');
-  const setup = { steps: first.points.length, command: first.command, profile: first.profile, keep: first.keep };
+  const setup = { steps: first.points.length, profile: first.profile, keep: first.keep };
   for (const run of rest) {
-    const other = { steps: run.points.length, command: run.command, profile: run.profile, keep: run.keep };
+    const other = { steps: run.points.length, profile: run.profile, keep: run.keep };
     if (JSON.stringify(other) !== JSON.stringify(setup))
       throw new Error(`${run.source} was run differently from ${first.source}`);
   }
@@ -250,6 +287,12 @@ export function saving(run: Growth): number {
   return plainBytes === 0 ? 0 : (plainBytes - gcBytes) / plainBytes;
 }
 
+/** The saving as the tables show it, in percent with one decimal: `82.2%`, never `-0.0%`. */
+export function percentLess(run: Growth): string {
+  const percent = saving(run) * 100;
+  return `${Math.abs(percent) < 0.05 ? '0.0' : percent.toFixed(1)}%`;
+}
+
 export function gib(bytes: number): string {
   return `${(bytes / 2 ** 30).toFixed(1)} GiB`;
 }
@@ -264,10 +307,10 @@ export function readmeTables(systems: PlatformRuns[]): string {
   return systems.map(({ label, runs }) => `**${label}**\n\n${resultsTable(runs, null)}`).join('\n\n');
 }
 
-/** bench/README's results: the README's tables, with the machines and each run's data. */
+/** bench/README's results: every run, with the machines and each run's data. */
 export function benchTables(systems: PlatformRuns[]): string {
   return systems
-    .map(({ label, machine, runs }) => `**${label}**, on ${machine}:\n\n${resultsTable(runs, 'bench/')}`)
+    .map(({ label, machine, all }) => `**${label}**, on ${machine}:\n\n${resultsTable(all, 'bench/')}`)
     .join('\n\n');
 }
 
@@ -275,7 +318,7 @@ export function benchTables(systems: PlatformRuns[]): string {
 function resultsTable(runs: Growth[], dataFrom: string | null): string {
   const rows = runs.map((run) => {
     const { cleanBytes, plainBytes, gcBytes } = finalSizes(run);
-    const sizes = `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${(saving(run) * 100).toFixed(1)}% |`;
+    const sizes = `| [${run.project}](${run.repo}) | ${gib(cleanBytes)} | ${gib(plainBytes)} | ${gib(gcBytes)} | ${percentLess(run)} |`;
     return dataFrom === null ? sizes : `${sizes} [data](${relative(dataFrom, run.source)}) |`;
   });
   const head = `| Project | First build | \`cargo build\` | \`cargo gc build\` | Less |`;
