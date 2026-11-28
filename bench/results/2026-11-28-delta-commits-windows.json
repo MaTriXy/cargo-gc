@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T11:39:24.682Z",
+  "question": "How big does debug/ get across delta's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "delta",
+    "repo": "https://github.com/dandavison/delta",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target\\release\\cargo-gc.exe",
+    "work": "C:\\cargo-gc-bench\\work",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 16,
+      "memoryBytes": 34288877568,
+      "os": "win32 10.0.26300 x64"
+    },
+    "project": {
+      "repo": "https://github.com/dandavison/delta",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "c4e9a8df27c4a47d7a6f2bc48ae20567ea6c7132",
+      "committedAt": "2026-11-09T11:01:12-05:00",
+      "subject": "Side by side hunk (#2304)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 91.7600467,
+        "profileBytes": 1033485312,
+        "incrementalBytes": 89812992,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 71.93363660000001,
+        "profileBytes": 1033493504,
+        "incrementalBytes": 89812992,
+        "units": 246
+      }
+    },
+    {
+      "step": 2,
+      "commit": "c6043957f68af55699f85f827aac795d73319440",
+      "committedAt": "2026-11-10T08:52:01-05:00",
+      "subject": "Correct tmux hyperlink support documentation (#2324)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.5415204000000085,
+        "profileBytes": 1032186880,
+        "incrementalBytes": 88506368,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.483431600000011,
+        "profileBytes": 1032178688,
+        "incrementalBytes": 88506368,
+        "units": 246
+      }
+    },
+    {
+      "step": 3,
+      "commit": "876a1624fed217d32c35007cdfbe1bf7a7ecb6c8",
+      "committedAt": "2026-11-11T09:21:17-05:00",
+      "subject": "Let --side-by-side keep the line-number formats from the user's features (#2321)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.386499400000001,
+        "profileBytes": 1032535040,
+        "incrementalBytes": 88862720,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.048919800000004,
+        "profileBytes": 1032543232,
+        "incrementalBytes": 88862720,
+        "units": 246
+      }
+    },
+    {
+      "step": 4,
+      "commit": "59cf06329f1586a37092e4e002a920ece2cbf0cd",
+      "committedAt": "2026-11-11T17:58:09-05:00",
+      "subject": "Keep the user's settings when using builtin features (#2326)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.059339399999997,
+        "profileBytes": 1036188672,
+        "incrementalBytes": 91877376,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.518241399999999,
+        "profileBytes": 1036221440,
+        "incrementalBytes": 91877376,
+        "units": 246
+      }
+    },
+    {
+      "step": 5,
+      "commit": "e9ac747ded31c72e263809be4625e2272de0a0f0",
+      "committedAt": "2026-11-12T09:34:00-05:00",
+      "subject": "Update colibri theme and add colibri-colorblind (#2329)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.621888100000011,
+        "profileBytes": 1036188672,
+        "incrementalBytes": 91877376,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7222525000000023,
+        "profileBytes": 1036221440,
+        "incrementalBytes": 91877376,
+        "units": 246
+      }
+    },
+    {
+      "step": 6,
+      "commit": "675ccf8d2318b854a9ce8b4f0c4507e7c667e967",
+      "committedAt": "2026-11-12T12:44:46-05:00",
+      "subject": "Switch feature fixes (#2330)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.263822800000023,
+        "profileBytes": 1038269440,
+        "incrementalBytes": 93483008,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.325001999999978,
+        "profileBytes": 1038285824,
+        "incrementalBytes": 93483008,
+        "units": 246
+      }
+    },
+    {
+      "step": 7,
+      "commit": "07c8aa6ea3d28427129e22a497047dbf100ea585",
+      "committedAt": "2026-11-12T15:59:48-05:00",
+      "subject": "Bug fix: make a style feature in a features list work (#2331)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.905612699999998,
+        "profileBytes": 1037171712,
+        "incrementalBytes": 92377088,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.181859699999972,
+        "profileBytes": 1037155328,
+        "incrementalBytes": 92377088,
+        "units": 246
+      }
+    },
+    {
+      "step": 8,
+      "commit": "8a7dad78f916cbada23081cfff3579616bf8830d",
+      "committedAt": "2026-11-13T11:44:39-05:00",
+      "subject": "Paint line numbers in the style of their line (#2332)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.43229130000004,
+        "profileBytes": 1038064640,
+        "incrementalBytes": 93253632,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.492210699999996,
+        "profileBytes": 1038081024,
+        "incrementalBytes": 93253632,
+        "units": 246
+      }
+    },
+    {
+      "step": 9,
+      "commit": "02ff175b7bf70a08d4a1b3c56612b9093852b794",
+      "committedAt": "2026-11-13T13:44:29-05:00",
+      "subject": "Fix broken CI badge in README by pointing it at the ci.yml workflow",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6937443000000203,
+        "profileBytes": 1038064640,
+        "incrementalBytes": 93253632,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7249537999999593,
+        "profileBytes": 1038081024,
+        "incrementalBytes": 93253632,
+        "units": 246
+      }
+    },
+    {
+      "step": 10,
+      "commit": "92b7e5493f00dbbe57c9eff50f0a1999bba05901",
+      "committedAt": "2026-11-15T10:11:59-05:00",
+      "subject": "Fix clippy needless_borrow warnings in process tests",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.187999300000025,
+        "profileBytes": 1037216768,
+        "incrementalBytes": 92381184,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.217078100000043,
+        "profileBytes": 1037216768,
+        "incrementalBytes": 92381184,
+        "units": 246
+      }
+    },
+    {
+      "step": 11,
+      "commit": "487512e52184deabde017024827f0070c61266ff",
+      "committedAt": "2026-11-15T15:57:36Z",
+      "subject": "Emit the h record when the hunk header row is skipped (#2334)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.808221900000004,
+        "profileBytes": 1037462528,
+        "incrementalBytes": 92692480,
+        "units": 246
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.991479300000006,
+        "profileBytes": 1037503488,
+        "incrementalBytes": 92692480,
+        "units": 246
+      }
+    },
+    {
+      "step": 12,
+      "commit": "54578752f462b75bccc941c361060e9e75f5b783",
+      "committedAt": "2026-11-15T16:14:02Z",
+      "subject": "Add a TUI based on a fork of gitu  (#2323)",
+      "changes": {
+        "files": 41,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 87.97461859999999,
+        "profileBytes": 2200212480,
+        "incrementalBytes": 189767680,
+        "units": 395
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 76.50182279999997,
+        "profileBytes": 1662908416,
+        "incrementalBytes": 97075200,
+        "units": 351
+      }
+    },
+    {
+      "step": 13,
+      "commit": "73bfd00af7419d58381625633ca75c31ae6040ba",
+      "committedAt": "2026-11-17T07:53:13-05:00",
+      "subject": "delta-gitu v0.1.19 (#2339)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.235458400000002,
+        "profileBytes": 2561654784,
+        "incrementalBytes": 286777344,
+        "units": 397
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.89046490000002,
+        "profileBytes": 1665906688,
+        "incrementalBytes": 97005568,
+        "units": 351
+      }
+    },
+    {
+      "step": 14,
+      "commit": "0319c027462e919ff8a92b07af4620fc0fc120fe",
+      "committedAt": "2026-11-17T16:14:04-05:00",
+      "subject": "Fix the dead macOS download link in the installation docs (#2342)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8993361000000732,
+        "profileBytes": 2561654784,
+        "incrementalBytes": 286777344,
+        "units": 397
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9583906000000425,
+        "profileBytes": 1665906688,
+        "incrementalBytes": 97005568,
+        "units": 351
+      }
+    },
+    {
+      "step": 15,
+      "commit": "514d1c6139b9a72f18f53ac8ff5de6ced0f0ff76",
+      "committedAt": "2026-11-17T16:25:46-05:00",
+      "subject": "Fix tests failing when run in a terminal (#2343)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.490082600000082,
+        "profileBytes": 2560204800,
+        "incrementalBytes": 285319168,
+        "units": 397
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.991154699999956,
+        "profileBytes": 1664415744,
+        "incrementalBytes": 95547392,
+        "units": 351
+      }
+    },
+    {
+      "step": 16,
+      "commit": "291a2628db86d0756dec8eabba21f528dcb26848",
+      "committedAt": "2026-11-18T09:13:09-05:00",
+      "subject": "delta-gitu v0.1.20",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.96035360000003,
+        "profileBytes": 2921765888,
+        "incrementalBytes": 382377984,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.689079200000037,
+        "profileBytes": 1666037760,
+        "incrementalBytes": 97058816,
+        "units": 351
+      }
+    },
+    {
+      "step": 17,
+      "commit": "a36e6c7707c31c2749218f8fe1eb396b0396e518",
+      "committedAt": "2026-11-18T20:29:10-05:00",
+      "subject": "Draft GitHub release notes during make release, and allow drafting them without releasing",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9997737999999663,
+        "profileBytes": 2921765888,
+        "incrementalBytes": 382377984,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9817999000001,
+        "profileBytes": 1666037760,
+        "incrementalBytes": 97058816,
+        "units": 351
+      }
+    },
+    {
+      "step": 18,
+      "commit": "05350a3a9b0a297c3249b5cf24cd56ba313b5da0",
+      "committedAt": "2026-11-18T20:49:48-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.70820439999993,
+        "profileBytes": 3187746816,
+        "incrementalBytes": 479531008,
+        "units": 400
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.953831800000044,
+        "profileBytes": 1666091008,
+        "incrementalBytes": 97153024,
+        "units": 351
+      }
+    },
+    {
+      "step": 19,
+      "commit": "eecadacd9fb2fe9d5dd9c5ea79b2afe359e0038a",
+      "committedAt": "2026-11-18T21:07:55-05:00",
+      "subject": "Fix i686 unit tests failing on the ubuntu-26.04 GitHub runner",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9644746000000741,
+        "profileBytes": 3187746816,
+        "incrementalBytes": 479531008,
+        "units": 400
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.03392359999998,
+        "profileBytes": 1666091008,
+        "incrementalBytes": 97153024,
+        "units": 351
+      }
+    },
+    {
+      "step": 20,
+      "commit": "12b3ee11f607f2e38fb2d54e5cf071cbeba672aa",
+      "committedAt": "2026-11-18T21:12:46-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.940639499999932,
+        "profileBytes": 3453699072,
+        "incrementalBytes": 576638976,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.695868200000026,
+        "profileBytes": 1666054144,
+        "incrementalBytes": 97107968,
+        "units": 351
+      }
+    },
+    {
+      "step": 21,
+      "commit": "6e3fbd55be8a0ea7b7b8aa243107d0eaa0198f5f",
+      "committedAt": "2026-11-18T21:16:22-05:00",
+      "subject": "Show TUI setup in the README (#2335)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9216002000001027,
+        "profileBytes": 3453699072,
+        "incrementalBytes": 576638976,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.009314699999988,
+        "profileBytes": 1666054144,
+        "incrementalBytes": 97107968,
+        "units": 351
+      }
+    },
+    {
+      "step": 22,
+      "commit": "406380bc23374bab992e34f8e7ec0c43c8737b31",
+      "committedAt": "2026-11-18T21:25:21-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.763982799999998,
+        "profileBytes": 3453699072,
+        "incrementalBytes": 576638976,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9251026999999303,
+        "profileBytes": 1666054144,
+        "incrementalBytes": 97107968,
+        "units": 351
+      }
+    },
+    {
+      "step": 23,
+      "commit": "329740d3aa10e72952018a623de685e283b5cd61",
+      "committedAt": "2026-11-18T22:14:29-05:00",
+      "subject": "Link to videos from manual",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7673779000000795,
+        "profileBytes": 3453699072,
+        "incrementalBytes": 576638976,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8811413000000176,
+        "profileBytes": 1666054144,
+        "incrementalBytes": 97107968,
+        "units": 351
+      }
+    },
+    {
+      "step": 24,
+      "commit": "d538fc8546242abbe897575c077b0f19dcacd2e6",
+      "committedAt": "2026-11-19T16:20:14Z",
+      "subject": "Indicate submodule dirty state (#2349)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.23725749999995,
+        "profileBytes": 3452871680,
+        "incrementalBytes": 576065536,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.57776430000004,
+        "profileBytes": 1665357824,
+        "incrementalBytes": 96534528,
+        "units": 351
+      }
+    },
+    {
+      "step": 25,
+      "commit": "588c9e4aea9eaaed343c1c796fbaa3913c30d1e0",
+      "committedAt": "2026-11-19T13:25:36-05:00",
+      "subject": "delta-gitu v0.1.21",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.448368900000002,
+        "profileBytes": 3814031360,
+        "incrementalBytes": 673206272,
+        "units": 403
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 28.8653003,
+        "profileBytes": 1665603584,
+        "incrementalBytes": 97140736,
+        "units": 351
+      }
+    },
+    {
+      "step": 26,
+      "commit": "c3962afd01ec627fdadff6422a46e88c72b9f3b4",
+      "committedAt": "2026-11-19T13:27:11-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.534816700000084,
+        "profileBytes": 4080024576,
+        "incrementalBytes": 770326528,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.795143500000005,
+        "profileBytes": 1665689600,
+        "incrementalBytes": 97120256,
+        "units": 351
+      }
+    },
+    {
+      "step": 27,
+      "commit": "790872c651e6f6d308fe0c8ae3b6952cc423cf6a",
+      "committedAt": "2026-11-19T13:30:58-05:00",
+      "subject": "Run release checks before each release step, and stop leaving -E backup files on macOS",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8898242999999784,
+        "profileBytes": 4080024576,
+        "incrementalBytes": 770326528,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0261771999999183,
+        "profileBytes": 1665689600,
+        "incrementalBytes": 97120256,
+        "units": 351
+      }
+    },
+    {
+      "step": 28,
+      "commit": "3ca6b2002fe80a9e620687d73dbc9bdbfedc5b8f",
+      "committedAt": "2026-11-19T13:34:29-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8914453000000212,
+        "profileBytes": 4080024576,
+        "incrementalBytes": 770326528,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9137802000000375,
+        "profileBytes": 1665689600,
+        "incrementalBytes": 97120256,
+        "units": 351
+      }
+    },
+    {
+      "step": 29,
+      "commit": "5d078718a427066b3b791672c84cd92a3e43b1f3",
+      "committedAt": "2026-11-20T12:00:37-05:00",
+      "subject": "fix: separate \"(binary file)\" suffix from filename in hyperlinks (#2075)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.700779800000018,
+        "profileBytes": 4078849024,
+        "incrementalBytes": 769110016,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.168880899999989,
+        "profileBytes": 1664432128,
+        "incrementalBytes": 95903744,
+        "units": 351
+      }
+    },
+    {
+      "step": 30,
+      "commit": "b60531ae4d031f99c443ba634f42d1cc45edc986",
+      "committedAt": "2026-11-21T05:12:18Z",
+      "subject": "difftastic TUI integration (#2353)",
+      "changes": {
+        "files": 45,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 30.054808899999944,
+        "profileBytes": 4454045696,
+        "incrementalBytes": 866217984,
+        "units": 406
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 28.571123900000007,
+        "profileBytes": 1547223040,
+        "incrementalBytes": 97107968,
+        "units": 318
+      }
+    },
+    {
+      "step": 31,
+      "commit": "cc8907a99c024ff2160d64373e9c713ec2f1c326",
+      "committedAt": "2026-11-21T23:54:36-05:00",
+      "subject": "delta-gitu v0.1.25",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.008283399999954,
+        "profileBytes": 4866551808,
+        "incrementalBytes": 962793472,
+        "units": 418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 39.5093600000001,
+        "profileBytes": 1584466944,
+        "incrementalBytes": 96575488,
+        "units": 328
+      }
+    },
+    {
+      "step": 32,
+      "commit": "19a81fa66f1556f2ea530ff67a1831588a60b59a",
+      "committedAt": "2026-11-22T00:07:36-05:00",
+      "subject": "Add failing tests for telling gitu the values git config gives options it draws with",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.458638299999992,
+        "profileBytes": 4865133568,
+        "incrementalBytes": 961339392,
+        "units": 418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.451749599999982,
+        "profileBytes": 1583097856,
+        "incrementalBytes": 95121408,
+        "units": 328
+      }
+    },
+    {
+      "step": 33,
+      "commit": "f35cd3c360f35ec6c7fbd25c7ac8e62db34fc22c",
+      "committedAt": "2026-11-22T00:07:36-05:00",
+      "subject": "Let delta --tui users set gitu's comment options in delta's config, including in features",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.544476800000062,
+        "profileBytes": 4866179072,
+        "incrementalBytes": 962351104,
+        "units": 418
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.63627789999987,
+        "profileBytes": 1584151552,
+        "incrementalBytes": 96133120,
+        "units": 328
+      }
+    },
+    {
+      "step": 34,
+      "commit": "6e282668769a533ae1bc3e8721955f37469b988e",
+      "committedAt": "2026-11-22T00:18:50-05:00",
+      "subject": "delta-gitu v0.1.26",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.41341079999995,
+        "profileBytes": 5251959808,
+        "incrementalBytes": 1058947072,
+        "units": 420
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 39.03326359999995,
+        "profileBytes": 1586076672,
+        "incrementalBytes": 96595968,
+        "units": 328
+      }
+    },
+    {
+      "step": 35,
+      "commit": "4bf0022d55d2d9bb0ec58c9b80db981fa9065a9e",
+      "committedAt": "2026-11-22T10:01:36-05:00",
+      "subject": "Emphasize that the TUI is experimental",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.365530000000028,
+        "profileBytes": 5250952192,
+        "incrementalBytes": 1057800192,
+        "units": 420
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.098520899999887,
+        "profileBytes": 1585036288,
+        "incrementalBytes": 95449088,
+        "units": 328
+      }
+    },
+    {
+      "step": 36,
+      "commit": "64af9cc25ab8c9ab183ada984fc8706024cd9d39",
+      "committedAt": "2026-11-22T15:09:03-05:00",
+      "subject": "Print instructions for AI agents on using delta with delta --agent-instructions",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.089641599999974,
+        "profileBytes": 5252586496,
+        "incrementalBytes": 1059344384,
+        "units": 420
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.639912299999967,
+        "profileBytes": 1586678784,
+        "incrementalBytes": 96993280,
+        "units": 328
+      }
+    },
+    {
+      "step": 37,
+      "commit": "f71cd3bbcc35169c03b2f068378355e27235e246",
+      "committedAt": "2026-11-22T22:40:48-05:00",
+      "subject": "tui config (#2360)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 46.951717600000094,
+        "profileBytes": 5644326912,
+        "incrementalBytes": 1157210112,
+        "units": 422
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.70818619999988,
+        "profileBytes": 1592019968,
+        "incrementalBytes": 97865728,
+        "units": 328
+      }
+    },
+    {
+      "step": 38,
+      "commit": "6fb34c9c51ec82888a9da7024c6fdec7511271e6",
+      "committedAt": "2026-11-22T22:53:39-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.538984300000127,
+        "profileBytes": 5920068608,
+        "incrementalBytes": 1255108608,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.26399419999984,
+        "profileBytes": 1592110080,
+        "incrementalBytes": 97898496,
+        "units": 328
+      }
+    },
+    {
+      "step": 39,
+      "commit": "9e2381b7b26350ef777f8a0105c082de523542bc",
+      "committedAt": "2026-11-22T23:07:18-05:00",
+      "subject": "Fix typo in README (#2359)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2006138999999967,
+        "profileBytes": 5920068608,
+        "incrementalBytes": 1255108608,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.488468799999915,
+        "profileBytes": 1592110080,
+        "incrementalBytes": 97898496,
+        "units": 328
+      }
+    },
+    {
+      "step": 40,
+      "commit": "17a08ca1c593e5cb821f6da6d19627ba20670684",
+      "committedAt": "2026-11-22T23:12:26-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.533625999999931,
+        "profileBytes": 5920068608,
+        "incrementalBytes": 1255108608,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5791500000001397,
+        "profileBytes": 1592110080,
+        "incrementalBytes": 97898496,
+        "units": 328
+      }
+    },
+    {
+      "step": 41,
+      "commit": "f7167d83093f52627565d8e7498e2c3a876e3779",
+      "committedAt": "2026-11-24T18:30:46-05:00",
+      "subject": "Add a failing test for delta tui running the TUI, as delta --tui does",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.92952460000012,
+        "profileBytes": 5918446592,
+        "incrementalBytes": 1253609472,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.458441499999957,
+        "profileBytes": 1590545408,
+        "incrementalBytes": 96399360,
+        "units": 328
+      }
+    },
+    {
+      "step": 42,
+      "commit": "ea01db8f939080f6012bdf3871fbca32416de8f9",
+      "committedAt": "2026-11-24T18:31:03-05:00",
+      "subject": "Run the TUI with delta tui, as well as delta --tui",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.491622699999947,
+        "profileBytes": 5918520320,
+        "incrementalBytes": 1253683200,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.03900400000019,
+        "profileBytes": 1590520832,
+        "incrementalBytes": 96473088,
+        "units": 328
+      }
+    },
+    {
+      "step": 43,
+      "commit": "251205c471c5563b3bdc9aa427fc92744b6de170",
+      "committedAt": "2026-11-24T18:45:33-05:00",
+      "subject": "Add failing tests for delta's help, and the TUI's, saying delta tui rather than delta --tui",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.989723600000143,
+        "profileBytes": 5918426112,
+        "incrementalBytes": 1253621760,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.727465599999995,
+        "profileBytes": 1590549504,
+        "incrementalBytes": 96411648,
+        "units": 328
+      }
+    },
+    {
+      "step": 44,
+      "commit": "ad9986cf9ddd504d17df3df54e073284f9fdb100",
+      "committedAt": "2026-11-24T19:26:54-05:00",
+      "subject": "delta tui",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.61269390000007,
+        "profileBytes": 5918966784,
+        "incrementalBytes": 1254109184,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.777882999999914,
+        "profileBytes": 1591049216,
+        "incrementalBytes": 96899072,
+        "units": 328
+      }
+    },
+    {
+      "step": 45,
+      "commit": "561d321b16b2f30ab45511f2d6574600d68c9ad0",
+      "committedAt": "2026-11-25T07:39:54-05:00",
+      "subject": "Link the OSC 1717 diff-line-metadata spec from the code that emits it",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.043266700000036,
+        "profileBytes": 5918618624,
+        "incrementalBytes": 1253687296,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.377046600000002,
+        "profileBytes": 1590660096,
+        "incrementalBytes": 96477184,
+        "units": 328
+      }
+    },
+    {
+      "step": 46,
+      "commit": "696fae0c9625c866c53ccab2ab81542f0af77f12",
+      "committedAt": "2026-11-25T17:33:49-05:00",
+      "subject": "Allow TUI to display merge conflicts (#2364)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.31345160000003,
+        "profileBytes": 5920109568,
+        "incrementalBytes": 1255239680,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.052359300000127,
+        "profileBytes": 1592347648,
+        "incrementalBytes": 98029568,
+        "units": 328
+      }
+    },
+    {
+      "step": 47,
+      "commit": "a923bce4bab1bce8990440e1735793ad0c8fa00a",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Change the help test to expect --agent-instructions not to be listed, as it is for an experimental feature",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.448023400000064,
+        "profileBytes": 5919327232,
+        "incrementalBytes": 1254293504,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.507759000000078,
+        "profileBytes": 1591426048,
+        "incrementalBytes": 97083392,
+        "units": 328
+      }
+    },
+    {
+      "step": 48,
+      "commit": "8cbdc118d739d434e3fffed5b3640d048e073a9a",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Don't list --agent-instructions in the help, as it is for an experimental feature",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.278785700000125,
+        "profileBytes": 5919699968,
+        "incrementalBytes": 1254625280,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.600302099999972,
+        "profileBytes": 1591725056,
+        "incrementalBytes": 97415168,
+        "units": 328
+      }
+    },
+    {
+      "step": 49,
+      "commit": "0dfb7b46b9643926c7ae45804f9e3e3e590cfa8c",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Declare --agent-instructions in alphabetical order with delta's other options",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.421090499999934,
+        "profileBytes": 5920486400,
+        "incrementalBytes": 1255534592,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.834274900000075,
+        "profileBytes": 1592593408,
+        "incrementalBytes": 98324480,
+        "units": 328
+      }
+    },
+    {
+      "step": 50,
+      "commit": "040a2cf21678bb82d1bb36321d6d88e01226307e",
+      "committedAt": "2026-11-27T15:53:18-05:00",
+      "subject": "Publish to pypi (#2369)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.8479488999999594,
+        "profileBytes": 5920486400,
+        "incrementalBytes": 1255534592,
+        "units": 423
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.5122847999997904,
+        "profileBytes": 1592593408,
+        "incrementalBytes": 98324480,
+        "units": 328
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

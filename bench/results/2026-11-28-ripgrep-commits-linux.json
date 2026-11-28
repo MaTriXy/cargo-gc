@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T11:56:28.404Z",
+  "question": "How big does debug/ get across ripgrep's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "ripgrep",
+    "repo": "https://github.com/BurntSushi/ripgrep",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/var/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 64,
+      "memoryBytes": 130450386944,
+      "os": "linux 7.0.0-43-generic x64"
+    },
+    "project": {
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "41d3959a80570725e8c7ac887099721718ee4bc4",
+      "committedAt": "2026-11-20T20:29:33-05:00",
+      "subject": "fix(globset): exclude path separator from character classes (#2745)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.428993466,
+        "profileBytes": 381542400,
+        "incrementalBytes": 128995328,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.462718124,
+        "profileBytes": 381546496,
+        "incrementalBytes": 128995328,
+        "units": 54
+      }
+    },
+    {
+      "step": 2,
+      "commit": "97059eacb64e6cd09a11ed362f7d54e7b2a7cd29",
+      "committedAt": "2026-11-20T20:30:24-05:00",
+      "subject": "chore: use split_at() in parse_human_readable_size() (#3545)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0676728230000008,
+        "profileBytes": 380387328,
+        "incrementalBytes": 127827968,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0890785250000008,
+        "profileBytes": 380399616,
+        "incrementalBytes": 127827968,
+        "units": 54
+      }
+    },
+    {
+      "step": 3,
+      "commit": "e2b508de363c9f16fff2a6bb50e8692287cba015",
+      "committedAt": "2026-11-20T20:42:33-05:00",
+      "subject": "perf: honor custom line terminators in the regex engine (#2832)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4302878390000004,
+        "profileBytes": 380203008,
+        "incrementalBytes": 127647744,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4827213830000001,
+        "profileBytes": 380227584,
+        "incrementalBytes": 127651840,
+        "units": 54
+      }
+    },
+    {
+      "step": 4,
+      "commit": "9da8cc711efd9deb8eee3718509ed7acd1a132bb",
+      "committedAt": "2026-11-20T20:56:36-05:00",
+      "subject": "docs(ignore): document git divergence in matched_path_or_any_parents (#3538)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3263049580000006,
+        "profileBytes": 379551744,
+        "incrementalBytes": 126984192,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2793275439999998,
+        "profileBytes": 379559936,
+        "incrementalBytes": 126984192,
+        "units": 54
+      }
+    },
+    {
+      "step": 5,
+      "commit": "fe7856312065079a3fbd996add8e139dd2de370a",
+      "committedAt": "2026-11-20T21:11:06-05:00",
+      "subject": "chore: update dependencies",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.786485775000004,
+        "profileBytes": 722255872,
+        "incrementalBytes": 252956672,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.651483528999997,
+        "profileBytes": 406130688,
+        "incrementalBytes": 128958464,
+        "units": 63
+      }
+    },
+    {
+      "step": 6,
+      "commit": "4e588dd8b27693797984a71ee62aea1a9013c23b",
+      "committedAt": "2026-11-20T21:11:39-05:00",
+      "subject": "chore: add ninja type (#3537)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2477411409999986,
+        "profileBytes": 720543744,
+        "incrementalBytes": 251240448,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2685188070000004,
+        "profileBytes": 404373504,
+        "incrementalBytes": 127242240,
+        "units": 63
+      }
+    },
+    {
+      "step": 7,
+      "commit": "42a4be1cb373deb0683b638ac0de120c2963af14",
+      "committedAt": "2026-11-21T11:30:38-05:00",
+      "subject": "fix(ignore): detect symlink loops above the search root (#3534)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.1576305319999958,
+        "profileBytes": 721584128,
+        "incrementalBytes": 252272640,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.2129396000000052,
+        "profileBytes": 405413888,
+        "incrementalBytes": 128274432,
+        "units": 63
+      }
+    },
+    {
+      "step": 8,
+      "commit": "ac063229eb02e50448cc53ed5410ddb4e6002b07",
+      "committedAt": "2026-11-21T11:43:00-05:00",
+      "subject": "build: delay-load userenv.dll on Windows MSVC (#3620)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8773871769999969,
+        "profileBytes": 721117184,
+        "incrementalBytes": 251805696,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.866500417999996,
+        "profileBytes": 404942848,
+        "incrementalBytes": 127803392,
+        "units": 63
+      }
+    },
+    {
+      "step": 9,
+      "commit": "138deed3a84cb1e2a4fe015cc3963a00633574b1",
+      "committedAt": "2026-11-21T11:48:44-05:00",
+      "subject": "fix: don't compare against stdout when it's a pipe on Windows (#3617)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2673342020000056,
+        "profileBytes": 720629760,
+        "incrementalBytes": 251305984,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3369506130000008,
+        "profileBytes": 404455424,
+        "incrementalBytes": 127303680,
+        "units": 63
+      }
+    },
+    {
+      "step": 10,
+      "commit": "61f43ca6f29e64afc31792e94d855c6800db12dd",
+      "committedAt": "2026-11-21T13:43:40-05:00",
+      "subject": "fix: sanitize paths by removing control codes in output (#2958)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.310053727999999,
+        "profileBytes": 721838080,
+        "incrementalBytes": 252383232,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.1727298519999967,
+        "profileBytes": 405671936,
+        "incrementalBytes": 128385024,
+        "units": 63
+      }
+    },
+    {
+      "step": 11,
+      "commit": "a3ae2f42a5f6cdc45e850d7d8aa75b3d1c294fea",
+      "committedAt": "2026-11-21T14:39:47-05:00",
+      "subject": "feat: add new `-G/--glob-not` flag for negating `-g/--glob` (#3522)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6083846550000016,
+        "profileBytes": 721797120,
+        "incrementalBytes": 252325888,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6063322909999989,
+        "profileBytes": 405630976,
+        "incrementalBytes": 128327680,
+        "units": 63
+      }
+    },
+    {
+      "step": 12,
+      "commit": "b466c0b8e53b2f59ca80e611f62f7d5a91a8be5d",
+      "committedAt": "2026-11-21T14:41:35-05:00",
+      "subject": "fix: treat lone `!` gitignore line as a no-op (#3527)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.0529228149999983,
+        "profileBytes": 721371136,
+        "incrementalBytes": 251899904,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2970205649999988,
+        "profileBytes": 405204992,
+        "incrementalBytes": 127901696,
+        "units": 63
+      }
+    },
+    {
+      "step": 13,
+      "commit": "02baf1e5bf47526aa9b12a2ee241fdce152ca183",
+      "committedAt": "2026-11-21T14:44:01-05:00",
+      "subject": "fix: separate Scheme from Lisp file types (#3484)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2824645910000108,
+        "profileBytes": 721375232,
+        "incrementalBytes": 251904000,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2481954499999992,
+        "profileBytes": 405209088,
+        "incrementalBytes": 127905792,
+        "units": 63
+      }
+    },
+    {
+      "step": 14,
+      "commit": "203b24c62906aa0db9418719b3b12e89694efd93",
+      "committedAt": "2026-11-21T14:51:26-05:00",
+      "subject": "docs: emit .TP for each flag entry to generate linkable anchors (#3243)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9233214600000065,
+        "profileBytes": 721408000,
+        "incrementalBytes": 251936768,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9116985310000019,
+        "profileBytes": 405241856,
+        "incrementalBytes": 127938560,
+        "units": 63
+      }
+    },
+    {
+      "step": 15,
+      "commit": "96fbf60f427d206681e013dbadb0cff962460b1d",
+      "committedAt": "2026-11-21T14:54:35-05:00",
+      "subject": "chore: erase reader type R behind &mut dyn io::Read in search_reader (#3518)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.7531782539999985,
+        "profileBytes": 719949824,
+        "incrementalBytes": 251015168,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.781785308000006,
+        "profileBytes": 403779584,
+        "incrementalBytes": 127012864,
+        "units": 63
+      }
+    },
+    {
+      "step": 16,
+      "commit": "76b7708a797f84a9c8c781854358dadd08ad536b",
+      "committedAt": "2026-11-21T15:13:17-05:00",
+      "subject": "fix: detect compressed files by magic number, not just extension (#3342)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.482371595999997,
+        "profileBytes": 721477632,
+        "incrementalBytes": 252104704,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.500139913000006,
+        "profileBytes": 405315584,
+        "incrementalBytes": 128106496,
+        "units": 63
+      }
+    },
+    {
+      "step": 17,
+      "commit": "190b87ea6c473e844664cb47f5781efc2e396e19",
+      "committedAt": "2026-11-21T15:22:55-05:00",
+      "subject": "chore: add more PowerShell file types and aliases (#3512)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.248237227999998,
+        "profileBytes": 720535552,
+        "incrementalBytes": 251158528,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2375439679999982,
+        "profileBytes": 404369408,
+        "incrementalBytes": 127160320,
+        "units": 63
+      }
+    },
+    {
+      "step": 18,
+      "commit": "8bc7a7a6b56038a9d58b15febdf3d8ac6b6f15da",
+      "committedAt": "2026-11-21T15:28:17-05:00",
+      "subject": "fix: parse trailing spaces correctly in gitignore patterns (#3477)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3845221239999956,
+        "profileBytes": 720617472,
+        "incrementalBytes": 251293696,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3780409450000006,
+        "profileBytes": 404447232,
+        "incrementalBytes": 127291392,
+        "units": 63
+      }
+    },
+    {
+      "step": 19,
+      "commit": "248ec5d50573f25117ae3a65a74658f1870a6920",
+      "committedAt": "2026-11-21T15:39:22-05:00",
+      "subject": "feat: add nushell completions via `--generate complete-nushell` (#3425) (#3622)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6068839619999926,
+        "profileBytes": 721870848,
+        "incrementalBytes": 252432384,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.6292226910000027,
+        "profileBytes": 405708800,
+        "incrementalBytes": 128438272,
+        "units": 63
+      }
+    },
+    {
+      "step": 20,
+      "commit": "8447171eac5e0ee52078918d0e367a2686bb0a74",
+      "committedAt": "2026-11-21T15:43:18-05:00",
+      "subject": "docs: clarify that the `-r/--replace` flag is not recursive search (#3500)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0243665480000055,
+        "profileBytes": 721334272,
+        "incrementalBytes": 251895808,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9688420219999971,
+        "profileBytes": 405164032,
+        "incrementalBytes": 127893504,
+        "units": 63
+      }
+    },
+    {
+      "step": 21,
+      "commit": "4961cab7c2b31106e03b1925c1600d3f16582bf8",
+      "committedAt": "2026-11-21T16:08:34-05:00",
+      "subject": "chore: add tests for `DecompressionMatcher` in `grep-cli` (#3493)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0717361750000127,
+        "profileBytes": 721195008,
+        "incrementalBytes": 251752448,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.093276681000003,
+        "profileBytes": 405028864,
+        "incrementalBytes": 127754240,
+        "units": 63
+      }
+    },
+    {
+      "step": 22,
+      "commit": "ec5b085980a704c78b66e2bee88bd943c51db6c7",
+      "committedAt": "2026-11-21T16:13:04-05:00",
+      "subject": "docs: remove `$` prompt symbols from README code blocks (#3323)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8648648919999978,
+        "profileBytes": 721182720,
+        "incrementalBytes": 251740160,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8659617390000057,
+        "profileBytes": 405012480,
+        "incrementalBytes": 127737856,
+        "units": 63
+      }
+    },
+    {
+      "step": 23,
+      "commit": "6a4844c6fcbf4b628946ff99bb1fe389967f1da4",
+      "committedAt": "2026-11-21T16:24:53-05:00",
+      "subject": "docs: update guide examples for a more recent release (#3448)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8672925609999947,
+        "profileBytes": 721182720,
+        "incrementalBytes": 251740160,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.928547642999998,
+        "profileBytes": 405016576,
+        "incrementalBytes": 127737856,
+        "units": 63
+      }
+    },
+    {
+      "step": 24,
+      "commit": "1572a40f3b678bcd4c021f1b8d67e6e2162e643e",
+      "committedAt": "2026-11-21T16:37:30-05:00",
+      "subject": "chore: fix typo (#3402)",
+      "changes": {
+        "files": 0,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.08639721899999131,
+        "profileBytes": 721182720,
+        "incrementalBytes": 251740160,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.09811313099999097,
+        "profileBytes": 405016576,
+        "incrementalBytes": 127737856,
+        "units": 63
+      }
+    },
+    {
+      "step": 25,
+      "commit": "9b90d7c75615d819b08c182ec05a50384b4d2848",
+      "committedAt": "2026-11-21T16:38:40-05:00",
+      "subject": "chore: fix grammar in FAQ (#3388)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.9229988719999965,
+        "profileBytes": 721178624,
+        "incrementalBytes": 251736064,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.967076269000012,
+        "profileBytes": 405016576,
+        "incrementalBytes": 127737856,
+        "units": 63
+      }
+    },
+    {
+      "step": 26,
+      "commit": "f6e762317bc2482149f482edfa4175633e169293",
+      "committedAt": "2026-11-21T16:44:27-05:00",
+      "subject": "chore: remove stale io_error link (#3383)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1924312619999982,
+        "profileBytes": 721018880,
+        "incrementalBytes": 251568128,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2120150549999962,
+        "profileBytes": 404852736,
+        "incrementalBytes": 127574016,
+        "units": 63
+      }
+    },
+    {
+      "step": 27,
+      "commit": "704b4f15e75d521215711dde9ba22eb98dda632e",
+      "committedAt": "2026-11-21T16:58:32-05:00",
+      "subject": "chore: remove unused entry from excluded paths (#3381)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7835232200000027,
+        "profileBytes": 721002496,
+        "incrementalBytes": 251551744,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.8621061239999981,
+        "profileBytes": 404828160,
+        "incrementalBytes": 127549440,
+        "units": 63
+      }
+    },
+    {
+      "step": 28,
+      "commit": "4fc2543538913ca5f912e0c3a4c48267f6296f92",
+      "committedAt": "2026-11-21T17:16:12-05:00",
+      "subject": "chore: fix typo (#3365)",
+      "changes": {
+        "files": 0,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.09438031399999454,
+        "profileBytes": 721002496,
+        "incrementalBytes": 251551744,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.09564630900000338,
+        "profileBytes": 404828160,
+        "incrementalBytes": 127549440,
+        "units": 63
+      }
+    },
+    {
+      "step": 29,
+      "commit": "a75574dea43e7d8a9ae8058d186081825dc7d8c9",
+      "committedAt": "2026-11-21T17:16:58-05:00",
+      "subject": "chore: match additional lockfiles for lock type (#3362)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1552643790000001,
+        "profileBytes": 721047552,
+        "incrementalBytes": 251596800,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2294837400000105,
+        "profileBytes": 404877312,
+        "incrementalBytes": 127598592,
+        "units": 63
+      }
+    },
+    {
+      "step": 30,
+      "commit": "3860ead1e5b8ea614ef417b28f8e0ab869ab91f4",
+      "committedAt": "2026-11-21T17:19:17-05:00",
+      "subject": "fix: `--json` should emit multiple matches in multiline mode (#1983)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.228092626999991,
+        "profileBytes": 721358848,
+        "incrementalBytes": 251875328,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.226672756,
+        "profileBytes": 405188608,
+        "incrementalBytes": 127877120,
+        "units": 63
+      }
+    },
+    {
+      "step": 31,
+      "commit": "4065a9e951fd820ef64818d77eb95de7163cbdf0",
+      "committedAt": "2026-11-21T18:20:30-05:00",
+      "subject": "fix: separate flags from paths in decompression commands (#3222)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0421828210000095,
+        "profileBytes": 721260544,
+        "incrementalBytes": 251772928,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0094090089999954,
+        "profileBytes": 405094400,
+        "incrementalBytes": 127778816,
+        "units": 63
+      }
+    },
+    {
+      "step": 32,
+      "commit": "96cc4fb8018301a75d2bae8dc14859cb12c67873",
+      "committedAt": "2026-11-21T20:08:10-05:00",
+      "subject": "feat: add Zed hyperlink alias (#3255)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2029752699999954,
+        "profileBytes": 721260544,
+        "incrementalBytes": 251768832,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0879211009999998,
+        "profileBytes": 405090304,
+        "incrementalBytes": 127770624,
+        "units": 63
+      }
+    },
+    {
+      "step": 33,
+      "commit": "13e024427a291fc90c1d7310d00b5f6218fe3aef",
+      "committedAt": "2026-11-21T20:12:33-05:00",
+      "subject": "chore: add support for C3 programming language (#3253)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1655902270000078,
+        "profileBytes": 721268736,
+        "incrementalBytes": 251768832,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2740559760000032,
+        "profileBytes": 405094400,
+        "incrementalBytes": 127766528,
+        "units": 63
+      }
+    },
+    {
+      "step": 34,
+      "commit": "109c400704e514fdc5cd951011b7354f3ef528a1",
+      "committedAt": "2026-11-21T20:15:41-05:00",
+      "subject": "feat: add POSIX character class support in bracket expressions (#2962)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9074840720000066,
+        "profileBytes": 721760256,
+        "incrementalBytes": 252215296,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.8903436740000035,
+        "profileBytes": 405590016,
+        "incrementalBytes": 128217088,
+        "units": 63
+      }
+    },
+    {
+      "step": 35,
+      "commit": "b7ff405419b89bdac46ddaa1a5237287e4356266",
+      "committedAt": "2026-11-21T20:35:44-05:00",
+      "subject": "chore: add Toit language support (#3265)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2061257650000043,
+        "profileBytes": 721321984,
+        "incrementalBytes": 251777024,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2006463340000046,
+        "profileBytes": 405151744,
+        "incrementalBytes": 127778816,
+        "units": 63
+      }
+    },
+    {
+      "step": 36,
+      "commit": "d225390134dcf45fbf8d928983aca7b4bd04eda5",
+      "committedAt": "2026-11-21T20:36:47-05:00",
+      "subject": "chore: replace the link of 1995-watson.pdf due to previous one is lost (#3219)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8189411320000072,
+        "profileBytes": 721309696,
+        "incrementalBytes": 251764736,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7796343760000017,
+        "profileBytes": 405135360,
+        "incrementalBytes": 127762432,
+        "units": 63
+      }
+    },
+    {
+      "step": 37,
+      "commit": "855d9d30b551261d82912556897d0df1fe33936e",
+      "committedAt": "2026-11-21T20:40:18-05:00",
+      "subject": "chore: address clippy::clone_on_copy and clippy::search_is_some lints (#3238)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.46547566299999,
+        "profileBytes": 721428480,
+        "incrementalBytes": 251895808,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.611660434999998,
+        "profileBytes": 405262336,
+        "incrementalBytes": 127897600,
+        "units": 63
+      }
+    },
+    {
+      "step": 38,
+      "commit": "5302ffaeb2d8b582603f5c88bf352d4c631cf684",
+      "committedAt": "2026-11-21T21:10:52-05:00",
+      "subject": "feat: add `--max-bytes` flag to limit bytes per file (#3035)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.6846151390000013,
+        "profileBytes": 722042880,
+        "incrementalBytes": 252448768,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.641542128000001,
+        "profileBytes": 405876736,
+        "incrementalBytes": 128450560,
+        "units": 63
+      }
+    },
+    {
+      "step": 39,
+      "commit": "f831189dc54701fe93dd8764de2c28723e744293",
+      "committedAt": "2026-11-21T22:19:21-05:00",
+      "subject": "feat: add --in/--in0 flags for reading file paths (#273)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.099791606999992,
+        "profileBytes": 723210240,
+        "incrementalBytes": 253435904,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.1929229330000233,
+        "profileBytes": 407048192,
+        "incrementalBytes": 129441792,
+        "units": 63
+      }
+    },
+    {
+      "step": 40,
+      "commit": "6664fc5ac4b604b34b2617e82184e4a9a1cf0267",
+      "committedAt": "2026-11-21T22:28:35-05:00",
+      "subject": "chore: add git-cliff configuration (#3624)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2235712289999938,
+        "profileBytes": 722657280,
+        "incrementalBytes": 252882944,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.9722739500000025,
+        "profileBytes": 406491136,
+        "incrementalBytes": 128884736,
+        "units": 63
+      }
+    },
+    {
+      "step": 41,
+      "commit": "d095d52d8850cf0ee2afd5ad8fcf23c0e139518c",
+      "committedAt": "2026-11-21T22:30:35-05:00",
+      "subject": "chore: remove `push.tags` trigger for crate publishing",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.10874405399998067,
+        "profileBytes": 722657280,
+        "incrementalBytes": 252882944,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.10341220599997905,
+        "profileBytes": 406491136,
+        "incrementalBytes": 128884736,
+        "units": 63
+      }
+    },
+    {
+      "step": 42,
+      "commit": "8493ee39ef5de51e8ecaddd1c1f26532b25111c4",
+      "committedAt": "2026-11-22T09:09:33-05:00",
+      "subject": "chore: make it possible to run the release workflow manually",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.09492619699999341,
+        "profileBytes": 722657280,
+        "incrementalBytes": 252882944,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.24002713000000223,
+        "profileBytes": 406491136,
+        "incrementalBytes": 128884736,
+        "units": 63
+      }
+    },
+    {
+      "step": 43,
+      "commit": "574b20493bcf6f20c1aea43d4b3b9952fc3ee17f",
+      "committedAt": "2026-11-22T09:53:26-05:00",
+      "subject": "chore: fix release (#3625)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.09474480299997959,
+        "profileBytes": 722657280,
+        "incrementalBytes": 252882944,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.10586978400000953,
+        "profileBytes": 406491136,
+        "incrementalBytes": 128884736,
+        "units": 63
+      }
+    },
+    {
+      "step": 44,
+      "commit": "9c49a258944543082630246983b373525bb9f851",
+      "committedAt": "2026-11-22T12:08:21-05:00",
+      "subject": "fix: fall back past MAX_LOOK_AHEAD in multi-line match discovery (#3503)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3357927889999992,
+        "profileBytes": 723025920,
+        "incrementalBytes": 253169664,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2972871869999798,
+        "profileBytes": 406859776,
+        "incrementalBytes": 129171456,
+        "units": 63
+      }
+    },
+    {
+      "step": 45,
+      "commit": "0856f3971e9f0bd987282dfec64494e9e03e860d",
+      "committedAt": "2026-11-22T12:14:05-05:00",
+      "subject": "chore: pin `cargo-deb` installation",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.10125072199999705,
+        "profileBytes": 723025920,
+        "incrementalBytes": 253169664,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.1011049650000059,
+        "profileBytes": 406859776,
+        "incrementalBytes": 129171456,
+        "units": 63
+      }
+    },
+    {
+      "step": 46,
+      "commit": "b674410666d5aa3fd66c9d4683791ae811fe4fae",
+      "committedAt": "2026-11-22T13:39:17-05:00",
+      "subject": "feat: support RIPGREP_THREADS environment variable (#3317)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3574815459999954,
+        "profileBytes": 723841024,
+        "incrementalBytes": 253894656,
+        "units": 96
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3439393909999926,
+        "profileBytes": 407674880,
+        "incrementalBytes": 129896448,
+        "units": 63
+      }
+    },
+    {
+      "step": 47,
+      "commit": "c4fc789beded6b4ad1232e5b0a66c99ee06dd282",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore: update dependencies",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.394874829000008,
+        "profileBytes": 882712576,
+        "incrementalBytes": 340791296,
+        "units": 99
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.316859771999996,
+        "profileBytes": 408899584,
+        "incrementalBytes": 130981888,
+        "units": 63
+      }
+    },
+    {
+      "step": 48,
+      "commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore(release): 16.0.0",
+      "changes": {
+        "files": 13,
+        "lockfile": true,
+        "manifests": 10
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.38374656,
+        "profileBytes": 1104982016,
+        "incrementalBytes": 472018944,
+        "units": 110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.522288048999995,
+        "profileBytes": 410181632,
+        "incrementalBytes": 132280320,
+        "units": 63
+      }
+    },
+    {
+      "step": 49,
+      "commit": "4a51093f78bfbef86d89275f4916fd6b6039fe9e",
+      "committedAt": "2026-11-22T18:03:56-05:00",
+      "subject": "chore: update homebrew tap",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.09168554199999199,
+        "profileBytes": 1104982016,
+        "incrementalBytes": 472018944,
+        "units": 110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.10121283999999287,
+        "profileBytes": 410181632,
+        "incrementalBytes": 132280320,
+        "units": 63
+      }
+    },
+    {
+      "step": 50,
+      "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "committedAt": "2026-11-24T09:57:01-05:00",
+      "subject": "fix: clear trailing backgrounds after colored matches (#3630)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.2806299210000143,
+        "profileBytes": 1103863808,
+        "incrementalBytes": 470896640,
+        "units": 110
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.3312347449999944,
+        "profileBytes": 409067520,
+        "incrementalBytes": 131153920,
+        "units": 63
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

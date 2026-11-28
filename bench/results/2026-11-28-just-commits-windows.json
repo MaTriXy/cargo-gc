@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T10:50:34.782Z",
+  "question": "How big does debug/ get across just's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "just",
+    "repo": "https://github.com/casey/just",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target\\release\\cargo-gc.exe",
+    "work": "C:\\cargo-gc-bench\\work",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "d9f130e66b2d16ea160c8d3a1879d4eb504c0ac3",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 16,
+      "memoryBytes": 34288877568,
+      "os": "win32 10.0.26300 x64"
+    },
+    "project": {
+      "repo": "https://github.com/casey/just",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "af06bc49df4d4df4924db97cb984675a94e6d895",
+      "committedAt": "2026-07-23T21:22:18Z",
+      "subject": "Accept multiple `,`-separated values in `--justfile-name` (#3676)",
+      "changes": null,
+      "plain": {
+        "exitCode": 0,
+        "seconds": 69.45831410000001,
+        "profileBytes": 836510720,
+        "incrementalBytes": 229756928,
+        "units": 131
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 52.15712549999999,
+        "profileBytes": 836514816,
+        "incrementalBytes": 229756928,
+        "units": 131
+      }
+    },
+    {
+      "step": 2,
+      "commit": "f9c974b2230c19de5ae0e61b362785001c4f13cf",
+      "committedAt": "2026-07-25T23:00:01Z",
+      "subject": "Note that `no-cd` only affects recipe working directory (#3679)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.306794399999984,
+        "profileBytes": 831415296,
+        "incrementalBytes": 224665600,
+        "units": 131
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.462011200000008,
+        "profileBytes": 831357952,
+        "incrementalBytes": 224665600,
+        "units": 131
+      }
+    },
+    {
+      "step": 3,
+      "commit": "8b4f505a5f80b0e4aea8ce487b0a15aa2349f0ab",
+      "committedAt": "2026-07-26T03:59:55Z",
+      "subject": "Add `[timestamp]` recipe attribute (#3680)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.769496399999973,
+        "profileBytes": 836645888,
+        "incrementalBytes": 229974016,
+        "units": 131
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.17296219999998,
+        "profileBytes": 836662272,
+        "incrementalBytes": 229969920,
+        "units": 131
+      }
+    },
+    {
+      "step": 4,
+      "commit": "13bf03f642f4cec7799c19f1f8f039e1cb3b095d",
+      "committedAt": "2026-07-26T04:23:13Z",
+      "subject": "Add format argument to `[timestamp]` attribute (#3681)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.810057100000005,
+        "profileBytes": 835896320,
+        "incrementalBytes": 229498880,
+        "units": 131
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.728214200000018,
+        "profileBytes": 835904512,
+        "incrementalBytes": 229498880,
+        "units": 131
+      }
+    },
+    {
+      "step": 5,
+      "commit": "22e129005259cde82006024011dbf359f3803024",
+      "committedAt": "2026-08-03T20:18:38Z",
+      "subject": "Surround interoplation expressions with spaces when formatting (#3685)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.72491340000002,
+        "profileBytes": 830895104,
+        "incrementalBytes": 224514048,
+        "units": 131
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.211730700000015,
+        "profileBytes": 830907392,
+        "incrementalBytes": 224514048,
+        "units": 131
+      }
+    },
+    {
+      "step": 6,
+      "commit": "7f4ef81bd6a93faa2b28430912c8e9ab0e3dd29a",
+      "committedAt": "2026-08-03T20:28:37Z",
+      "subject": "Release 1.58.0 (#3686)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.302687000000006,
+        "profileBytes": 1483840512,
+        "incrementalBytes": 452235264,
+        "units": 169
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.172129399999974,
+        "profileBytes": 837912576,
+        "incrementalBytes": 228044800,
+        "units": 131
+      }
+    },
+    {
+      "step": 7,
+      "commit": "4f41f609278edb6f1024e3dd7a9912946e1e7bc3",
+      "committedAt": "2026-08-07T02:10:17Z",
+      "subject": "Escape list heading default newline in man page (#3692)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.61148809999996,
+        "profileBytes": 2021691392,
+        "incrementalBytes": 681451520,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.312866099999983,
+        "profileBytes": 1375742976,
+        "incrementalBytes": 457256960,
+        "units": 137
+      }
+    },
+    {
+      "step": 8,
+      "commit": "2e9478567d84fe2ca390626375a141dfd011a675",
+      "committedAt": "2026-08-12T23:20:57Z",
+      "subject": "Add `[cache(environment)]` to add and remove variables from cache key (#3696)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.070498800000003,
+        "profileBytes": 2023038976,
+        "incrementalBytes": 682098688,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.928763299999993,
+        "profileBytes": 1377098752,
+        "incrementalBytes": 457908224,
+        "units": 137
+      }
+    },
+    {
+      "step": 9,
+      "commit": "7c9dbbc3b5f48139f68e25da6c1047cb176ad839",
+      "committedAt": "2026-08-12T23:47:49Z",
+      "subject": "Document `[cache(environment)]` (#3697)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.834669300000009,
+        "profileBytes": 2018050048,
+        "incrementalBytes": 677101568,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.679724300000002,
+        "profileBytes": 1372126208,
+        "incrementalBytes": 452911104,
+        "units": 137
+      }
+    },
+    {
+      "step": 10,
+      "commit": "b20386abdbae867a49cdff6c3c0f2b547faa9b23",
+      "committedAt": "2026-08-20T23:01:27Z",
+      "subject": "Remove unused `JUST_LOG` export (#3701)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.668670599999954,
+        "profileBytes": 2017996800,
+        "incrementalBytes": 677101568,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.6788633999999725,
+        "profileBytes": 1372109824,
+        "incrementalBytes": 452911104,
+        "units": 137
+      }
+    },
+    {
+      "step": 11,
+      "commit": "60551e15f27ad3ac961859ec8ec7f6a83ae823e4",
+      "committedAt": "2026-09-01T19:40:24Z",
+      "subject": "Remove function name from function error messages (#3705)",
+      "changes": {
+        "files": 13,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.063201000000001,
+        "profileBytes": 2016776192,
+        "incrementalBytes": 676749312,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.267218000000051,
+        "profileBytes": 1370835968,
+        "incrementalBytes": 452558848,
+        "units": 137
+      }
+    },
+    {
+      "step": 12,
+      "commit": "5969e396f4e5c98b64a5df929e3ee67629295d6e",
+      "committedAt": "2026-09-01T20:47:55Z",
+      "subject": "Optimize CI (#3706)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.664123000000021,
+        "profileBytes": 2016264192,
+        "incrementalBytes": 676220928,
+        "units": 175
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.79713830000005,
+        "profileBytes": 1370299392,
+        "incrementalBytes": 452030464,
+        "units": 137
+      }
+    },
+    {
+      "step": 13,
+      "commit": "ffd2d96479e2d6cdef27e4d9c9203b2576b815ff",
+      "committedAt": "2026-09-21T16:50:24-07:00",
+      "subject": "Require unicode paths (#3708)",
+      "changes": {
+        "files": 48,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 30.98649589999998,
+        "profileBytes": 2538542080,
+        "incrementalBytes": 905052160,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.727111700000066,
+        "profileBytes": 1892585472,
+        "incrementalBytes": 680857600,
+        "units": 148
+      }
+    },
+    {
+      "step": 14,
+      "commit": "e07d020cd6b887dc1a191e8e8637215af1e9aed7",
+      "committedAt": "2026-09-21T23:55:10Z",
+      "subject": "Update tabled dependency (#3709)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.810874900000053,
+        "profileBytes": 2533458944,
+        "incrementalBytes": 899944448,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.1344443999999205,
+        "profileBytes": 1887543296,
+        "incrementalBytes": 675749888,
+        "units": 148
+      }
+    },
+    {
+      "step": 15,
+      "commit": "eb2b6eda435e8c01a448631f348ed2649f25afc0",
+      "committedAt": "2026-09-22T00:02:33Z",
+      "subject": "Unwrap in `justfile_directory()` (#3710)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.491506599999965,
+        "profileBytes": 2533594112,
+        "incrementalBytes": 900063232,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.514817100000102,
+        "profileBytes": 1887641600,
+        "incrementalBytes": 675868672,
+        "units": 148
+      }
+    },
+    {
+      "step": 16,
+      "commit": "6119e6aff518b6550d9030955f905b01051b5772",
+      "committedAt": "2026-09-22T00:10:33Z",
+      "subject": "Use snafu context selectors (#3711)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.476176899999963,
+        "profileBytes": 2538140672,
+        "incrementalBytes": 903544832,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.260779300000053,
+        "profileBytes": 1892159488,
+        "incrementalBytes": 679354368,
+        "units": 148
+      }
+    },
+    {
+      "step": 17,
+      "commit": "1d3ddccda956cdcce24c104c14dddcb1a9f46cf3",
+      "committedAt": "2026-09-24T09:55:46-07:00",
+      "subject": "Add GitHub Actions workflow lockfile (#3714)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.069055200000061,
+        "profileBytes": 2535724032,
+        "incrementalBytes": 901128192,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.78901139999996,
+        "profileBytes": 1889742848,
+        "incrementalBytes": 676937728,
+        "units": 148
+      }
+    },
+    {
+      "step": 18,
+      "commit": "3095fc171a1369505e0c6a2fd30616e5ff46c139",
+      "committedAt": "2026-09-25T14:21:11-07:00",
+      "subject": "Use consistent spacing in `--usage` output (#3715)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.174366900000022,
+        "profileBytes": 2535736320,
+        "incrementalBytes": 901148672,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.3709769999999555,
+        "profileBytes": 1889746944,
+        "incrementalBytes": 676958208,
+        "units": 148
+      }
+    },
+    {
+      "step": 19,
+      "commit": "da658b8203ef95e3c5e1384c831226f828dc234b",
+      "committedAt": "2026-09-25T17:01:43-07:00",
+      "subject": "Complete arguments for `--clean` and `--list` (#3716)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.315229500000015,
+        "profileBytes": 2544382976,
+        "incrementalBytes": 907558912,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.45141300000006,
+        "profileBytes": 1898430464,
+        "incrementalBytes": 683364352,
+        "units": 148
+      }
+    },
+    {
+      "step": 20,
+      "commit": "9076dd93057df1286a1bab8d4f2d050d9f8ed850",
+      "committedAt": "2026-09-25T17:17:23-07:00",
+      "subject": "Yield module and recipe paths in tree order (#3717)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.435921600000002,
+        "profileBytes": 2543076352,
+        "incrementalBytes": 905682944,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.01292359999998,
+        "profileBytes": 1897111552,
+        "incrementalBytes": 681492480,
+        "units": 148
+      }
+    },
+    {
+      "step": 21,
+      "commit": "5d5742cbcc50f19c99c356bc7e085acaa5f4665d",
+      "committedAt": "2026-09-25T18:28:03-07:00",
+      "subject": "Allow `--usage` with module path to show usage for all recipes in module (#3718)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.7473983,
+        "profileBytes": 2542920704,
+        "incrementalBytes": 905474048,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.924428399999975,
+        "profileBytes": 1896960000,
+        "incrementalBytes": 681283584,
+        "units": 148
+      }
+    },
+    {
+      "step": 22,
+      "commit": "7aed5c9c04d6c6516e525b7801b8b9e0ce24500a",
+      "committedAt": "2026-09-26T15:42:14-07:00",
+      "subject": "Allow `--working-directory` without `--justfile` (#3720)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.092568700000061,
+        "profileBytes": 2545107968,
+        "incrementalBytes": 906891264,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.679128999999957,
+        "profileBytes": 1899126784,
+        "incrementalBytes": 682700800,
+        "units": 148
+      }
+    },
+    {
+      "step": 23,
+      "commit": "4cca0e099b7b88d0106ee99303f3c6229f273853",
+      "committedAt": "2026-09-27T14:26:27-07:00",
+      "subject": "Add `lang=zh` to Chinese manual link (#3724)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5854638999999734,
+        "profileBytes": 2545107968,
+        "incrementalBytes": 906891264,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.5474762999999803,
+        "profileBytes": 1899126784,
+        "incrementalBytes": 682700800,
+        "units": 148
+      }
+    },
+    {
+      "step": 24,
+      "commit": "a23e79c4e1dcf74b75cd7b2df185dd3490c2e8f2",
+      "committedAt": "2026-09-29T14:47:04-07:00",
+      "subject": "Display Chinese text using sans-serif font family (#3727)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5379743000000017,
+        "profileBytes": 2545107968,
+        "incrementalBytes": 906891264,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.5730442999999504,
+        "profileBytes": 1899126784,
+        "incrementalBytes": 682700800,
+        "units": 148
+      }
+    },
+    {
+      "step": 25,
+      "commit": "7c4b110760b23958419d522f7d55a3de0734ee0a",
+      "committedAt": "2026-10-01T12:43:53-07:00",
+      "subject": "Use snake case lint names in `Cargo.toml` (#3732)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.824431100000044,
+        "profileBytes": 2543211520,
+        "incrementalBytes": 904896512,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.198629299999913,
+        "profileBytes": 1897230336,
+        "incrementalBytes": 680706048,
+        "units": 148
+      }
+    },
+    {
+      "step": 26,
+      "commit": "d9001921678e90523b6a5e8eeb5c748c43866dd9",
+      "committedAt": "2026-10-01T13:36:49-07:00",
+      "subject": "Ignore broken pipe errors when printing to standard output (#3733)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.003931499999949,
+        "profileBytes": 2543375360,
+        "incrementalBytes": 906199040,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.1976348,
+        "profileBytes": 1897390080,
+        "incrementalBytes": 682008576,
+        "units": 148
+      }
+    },
+    {
+      "step": 27,
+      "commit": "602ee328c9b21361121b498674334012175d4d81",
+      "committedAt": "2026-10-01T20:32:38-07:00",
+      "subject": "Allow `fixme` and `xxx` in `bin/forbid` (#3734)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.931983699999982,
+        "profileBytes": 2540872704,
+        "incrementalBytes": 903725056,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.801893599999952,
+        "profileBytes": 1894916096,
+        "incrementalBytes": 679534592,
+        "units": 148
+      }
+    },
+    {
+      "step": 28,
+      "commit": "a1951a5ff7626f2dca436cd13cfd99cea7a84ca7",
+      "committedAt": "2026-10-08T21:12:47Z",
+      "subject": "Handle minified JSON in install script (#3737)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.0613628,
+        "profileBytes": 2545857536,
+        "incrementalBytes": 908664832,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.676850399999996,
+        "profileBytes": 1899884544,
+        "incrementalBytes": 684474368,
+        "units": 148
+      }
+    },
+    {
+      "step": 29,
+      "commit": "a6bc306dea12a00980fbf834560d786c690806e0",
+      "committedAt": "2026-10-14T01:40:00Z",
+      "subject": "Pass justfile to default chooser via environment variable (#3742)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.53626410000003,
+        "profileBytes": 2540839936,
+        "incrementalBytes": 903647232,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.426559800000047,
+        "profileBytes": 1894866944,
+        "incrementalBytes": 679456768,
+        "units": 148
+      }
+    },
+    {
+      "step": 30,
+      "commit": "5464787e6c8916bb4577e6d4652420f111cd4c75",
+      "committedAt": "2026-10-14T16:16:17-07:00",
+      "subject": "Only emit byte order mark for Powershell on Windows (#3745)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.091649399999995,
+        "profileBytes": 2540758016,
+        "incrementalBytes": 903573504,
+        "units": 186
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.8097741000000385,
+        "profileBytes": 1894789120,
+        "incrementalBytes": 679383040,
+        "units": 148
+      }
+    },
+    {
+      "step": 31,
+      "commit": "2638e9c0941edb1f409da7426fa7842887656973",
+      "committedAt": "2026-10-14T23:37:49-07:00",
+      "subject": "Release 1.59.0 (#3746)",
+      "changes": {
+        "files": 7,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.237345100000034,
+        "profileBytes": 3270935552,
+        "incrementalBytes": 1136128000,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 42.4943637000001,
+        "profileBytes": 874032128,
+        "incrementalBytes": 233201664,
+        "units": 134
+      }
+    },
+    {
+      "step": 32,
+      "commit": "e540090ff6ad3443debdf198a4897363f7e381c3",
+      "committedAt": "2026-10-16T16:14:27-07:00",
+      "subject": "Add `mise` integration section to readme (#3751)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.978325499999919,
+        "profileBytes": 3265725440,
+        "incrementalBytes": 1130987520,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.881641500000027,
+        "profileBytes": 868891648,
+        "incrementalBytes": 228061184,
+        "units": 134
+      }
+    },
+    {
+      "step": 33,
+      "commit": "4117a977ff92d142f0f71ad5a4d862d5c6c1a3de",
+      "committedAt": "2026-10-17T14:58:23-07:00",
+      "subject": "Add global fallback justfile (#3752)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.521502499999944,
+        "profileBytes": 3268236288,
+        "incrementalBytes": 1133424640,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.423480400000116,
+        "profileBytes": 871336960,
+        "incrementalBytes": 230498304,
+        "units": 134
+      }
+    },
+    {
+      "step": 34,
+      "commit": "d9130451483f6f282184f726b28ff4d768f02308",
+      "committedAt": "2026-10-17T15:07:28-07:00",
+      "subject": "Remove `JUST_` environment variables from the test environment (#3753)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.598283099999884,
+        "profileBytes": 3265913856,
+        "incrementalBytes": 1131110400,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.56690839999984,
+        "profileBytes": 869047296,
+        "incrementalBytes": 228184064,
+        "units": 134
+      }
+    },
+    {
+      "step": 35,
+      "commit": "a46bd900a28aad71c2578a09a70ea94c715e47e9",
+      "committedAt": "2026-10-17T16:30:07-07:00",
+      "subject": "Print recipe usage when `--help` or `-h` is passed to a recipe with options (#3755)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.901328199999872,
+        "profileBytes": 3269129216,
+        "incrementalBytes": 1133912064,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.71018340000021,
+        "profileBytes": 872254464,
+        "incrementalBytes": 230985728,
+        "units": 134
+      }
+    },
+    {
+      "step": 36,
+      "commit": "4eab98c039d2ca3ca3c321426950055248cb568e",
+      "committedAt": "2026-10-17T16:35:25-07:00",
+      "subject": "Note that recipe `-h` / `--help` options are unreleased (#3756)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.933972899999935,
+        "profileBytes": 3266835456,
+        "incrementalBytes": 1131618304,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.724063300000038,
+        "profileBytes": 869936128,
+        "incrementalBytes": 228691968,
+        "units": 134
+      }
+    },
+    {
+      "step": 37,
+      "commit": "d6fee036379c531369dc37f67f8d4640f6bf1e2d",
+      "committedAt": "2026-10-18T17:17:15-07:00",
+      "subject": "Print module usage with `just module --help` (#3757)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.126687700000126,
+        "profileBytes": 3267101696,
+        "incrementalBytes": 1131864064,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.222410999999846,
+        "profileBytes": 870157312,
+        "incrementalBytes": 228937728,
+        "units": 134
+      }
+    },
+    {
+      "step": 38,
+      "commit": "c7317c85c21ebd83ea4bb8de26f8afec44c7e597",
+      "committedAt": "2026-10-27T16:06:23-07:00",
+      "subject": "Add example using `eager` keyword to readme (#3761)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.80795700000017,
+        "profileBytes": 3266917376,
+        "incrementalBytes": 1131679744,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.665862200000091,
+        "profileBytes": 869997568,
+        "incrementalBytes": 228753408,
+        "units": 134
+      }
+    },
+    {
+      "step": 39,
+      "commit": "a7f66ae51877287addb383690a5c58e90d82ddf9",
+      "committedAt": "2026-11-01T15:11:30-08:00",
+      "subject": "Add `set dry-run` (#3754)",
+      "changes": {
+        "files": 23,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.453342500000026,
+        "profileBytes": 3273860096,
+        "incrementalBytes": 1137852416,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.172828299999935,
+        "profileBytes": 876973056,
+        "incrementalBytes": 234930176,
+        "units": 134
+      }
+    },
+    {
+      "step": 40,
+      "commit": "25cfed9c145653f7cda2e177ce6717d7298c50b7",
+      "committedAt": "2026-11-01T18:23:40-08:00",
+      "subject": "Invalidate cache when outputs are modified (#3763)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.937592700000152,
+        "profileBytes": 3287036928,
+        "incrementalBytes": 1143758848,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.338497699999948,
+        "profileBytes": 890133504,
+        "incrementalBytes": 240836608,
+        "units": 134
+      }
+    },
+    {
+      "step": 41,
+      "commit": "da59fed7d5db8c01055f32817ace383b6daf5379",
+      "committedAt": "2026-11-02T02:41:33Z",
+      "subject": "Add more `filesystem` functions (#3764)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.237702300000004,
+        "profileBytes": 3285672960,
+        "incrementalBytes": 1140912128,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.845676100000041,
+        "profileBytes": 888777728,
+        "incrementalBytes": 237989888,
+        "units": 134
+      }
+    },
+    {
+      "step": 42,
+      "commit": "a4d9c9afe797406dab271ff1f6041183d2d8dc14",
+      "committedAt": "2026-11-01T18:54:33-08:00",
+      "subject": "Serialize BLAKE3 hashes as hexadecimal (#3765)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.14083260000008,
+        "profileBytes": 3290858496,
+        "incrementalBytes": 1145839616,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.2502331999999,
+        "profileBytes": 893959168,
+        "incrementalBytes": 242917376,
+        "units": 134
+      }
+    },
+    {
+      "step": 43,
+      "commit": "2bbf063fd856f3efab5ec4c081dccd4301f4940f",
+      "committedAt": "2026-11-01T19:02:26-08:00",
+      "subject": "Store output paths on cache lock (#3766)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.045187300000107,
+        "profileBytes": 3288216576,
+        "incrementalBytes": 1142882304,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.461387899999972,
+        "profileBytes": 891288576,
+        "incrementalBytes": 239960064,
+        "units": 134
+      }
+    },
+    {
+      "step": 44,
+      "commit": "57979da6e3d64a127624bcef7e8bd117d3621e97",
+      "committedAt": "2026-11-01T19:14:15-08:00",
+      "subject": "Move caching into `Recipe::cache_status()` (#3767)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.998503299999982,
+        "profileBytes": 3288220672,
+        "incrementalBytes": 1142865920,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.260066899999977,
+        "profileBytes": 891333632,
+        "incrementalBytes": 239943680,
+        "units": 134
+      }
+    },
+    {
+      "step": 45,
+      "commit": "7b7b51bec9359a5b4a76321018db65d07978fecc",
+      "committedAt": "2026-11-01T21:24:07-08:00",
+      "subject": "Various refactors (#3768)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.920474000000162,
+        "profileBytes": 3287172096,
+        "incrementalBytes": 1142386688,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.891594900000142,
+        "profileBytes": 890289152,
+        "incrementalBytes": 239460352,
+        "units": 134
+      }
+    },
+    {
+      "step": 46,
+      "commit": "dc13f8b277f9e18bc75df0a20397c3c2c3e6e7e7",
+      "committedAt": "2026-11-10T17:10:17-08:00",
+      "subject": "Preserve trailing comments on recipes (#3775)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.60074549999996,
+        "profileBytes": 3290895360,
+        "incrementalBytes": 1146019840,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.54700760000013,
+        "profileBytes": 893996032,
+        "incrementalBytes": 243093504,
+        "units": 134
+      }
+    },
+    {
+      "step": 47,
+      "commit": "2f9dfaec10fb6125931e830a748a544f158dc206",
+      "committedAt": "2026-11-10T17:39:23-08:00",
+      "subject": "Preserve trailing comments on attributes (#3776)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.341103299999844,
+        "profileBytes": 3294372864,
+        "incrementalBytes": 1147637760,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.13262329999986,
+        "profileBytes": 897485824,
+        "incrementalBytes": 244715520,
+        "units": 134
+      }
+    },
+    {
+      "step": 48,
+      "commit": "168c8e288dc8a591ca851b4ef070cada64f43c35",
+      "committedAt": "2026-11-12T16:03:50-08:00",
+      "subject": "Use `just.systems` as homepage in Cargo.toml (#3777)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.065871199999936,
+        "profileBytes": 3289195520,
+        "incrementalBytes": 1142489088,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.415790800000075,
+        "profileBytes": 892320768,
+        "incrementalBytes": 239566848,
+        "units": 134
+      }
+    },
+    {
+      "step": 49,
+      "commit": "c716a272efbfb9796e86fd33a088a70fb2bab951",
+      "committedAt": "2026-11-13T22:32:08-08:00",
+      "subject": "Ignore comments inside delimiters (#3778)",
+      "changes": {
+        "files": 14,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.781772700000088,
+        "profileBytes": 3290878976,
+        "incrementalBytes": 1144639488,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.494188199999975,
+        "profileBytes": 893975552,
+        "incrementalBytes": 241713152,
+        "units": 134
+      }
+    },
+    {
+      "step": 50,
+      "commit": "62784c2a6e169b8ca5f32bd69d5cfeb1d6b5e1fe",
+      "committedAt": "2026-11-14T19:07:26-08:00",
+      "subject": "Remove unused `target_rustflags` variables from release workflow (#3779)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.659802499999991,
+        "profileBytes": 3288253440,
+        "incrementalBytes": 1142026240,
+        "units": 251
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.79093339999998,
+        "profileBytes": 891317248,
+        "incrementalBytes": 239099904,
+        "units": 134
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

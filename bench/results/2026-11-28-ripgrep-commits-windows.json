@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T10:38:34.647Z",
+  "question": "How big does debug/ get across ripgrep's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "ripgrep",
+    "repo": "https://github.com/BurntSushi/ripgrep",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target\\release\\cargo-gc.exe",
+    "work": "C:\\cargo-gc-bench\\work",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "d9f130e66b2d16ea160c8d3a1879d4eb504c0ac3",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 16,
+      "memoryBytes": 34288877568,
+      "os": "win32 10.0.26300 x64"
+    },
+    "project": {
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "41d3959a80570725e8c7ac887099721718ee4bc4",
+      "committedAt": "2026-11-20T20:29:33-05:00",
+      "subject": "fix(globset): exclude path separator from character classes (#2745)",
+      "changes": null,
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.837707800000004,
+        "profileBytes": 421960704,
+        "incrementalBytes": 143611904,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.996542799999997,
+        "profileBytes": 421956608,
+        "incrementalBytes": 143611904,
+        "units": 54
+      }
+    },
+    {
+      "step": 2,
+      "commit": "97059eacb64e6cd09a11ed362f7d54e7b2a7cd29",
+      "committedAt": "2026-11-20T20:30:24-05:00",
+      "subject": "chore: use split_at() in parse_human_readable_size() (#3545)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.004773000000001,
+        "profileBytes": 420736000,
+        "incrementalBytes": 142456832,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.028806299999997,
+        "profileBytes": 420768768,
+        "incrementalBytes": 142456832,
+        "units": 54
+      }
+    },
+    {
+      "step": 3,
+      "commit": "e2b508de363c9f16fff2a6bb50e8692287cba015",
+      "committedAt": "2026-11-20T20:42:33-05:00",
+      "subject": "perf: honor custom line terminators in the regex engine (#2832)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.7097005000000065,
+        "profileBytes": 420637696,
+        "incrementalBytes": 142317568,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.6122024999999995,
+        "profileBytes": 420662272,
+        "incrementalBytes": 142317568,
+        "units": 54
+      }
+    },
+    {
+      "step": 4,
+      "commit": "9da8cc711efd9deb8eee3718509ed7acd1a132bb",
+      "committedAt": "2026-11-20T20:56:36-05:00",
+      "subject": "docs(ignore): document git divergence in matched_path_or_any_parents (#3538)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.533120800000004,
+        "profileBytes": 419994624,
+        "incrementalBytes": 141654016,
+        "units": 54
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.5498318,
+        "profileBytes": 419998720,
+        "incrementalBytes": 141654016,
+        "units": 54
+      }
+    },
+    {
+      "step": 5,
+      "commit": "fe7856312065079a3fbd996add8e139dd2de370a",
+      "committedAt": "2026-11-20T21:11:06-05:00",
+      "subject": "chore: update dependencies",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.81558720000001,
+        "profileBytes": 785557504,
+        "incrementalBytes": 282483712,
+        "units": 93
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.977689599999984,
+        "profileBytes": 444359680,
+        "incrementalBytes": 143685632,
+        "units": 63
+      }
+    },
+    {
+      "step": 6,
+      "commit": "4e588dd8b27693797984a71ee62aea1a9013c23b",
+      "committedAt": "2026-11-20T21:11:39-05:00",
+      "subject": "chore: add ninja type (#3537)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.585209399999992,
+        "profileBytes": 783775744,
+        "incrementalBytes": 280775680,
+        "units": 93
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.614027000000002,
+        "profileBytes": 442696704,
+        "incrementalBytes": 141977600,
+        "units": 63
+      }
+    },
+    {
+      "step": 7,
+      "commit": "42a4be1cb373deb0683b638ac0de120c2963af14",
+      "committedAt": "2026-11-21T11:30:38-05:00",
+      "subject": "fix(ignore): detect symlink loops above the search root (#3534)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.968938599999994,
+        "profileBytes": 784824320,
+        "incrementalBytes": 281803776,
+        "units": 93
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.018424499999994,
+        "profileBytes": 443679744,
+        "incrementalBytes": 143005696,
+        "units": 63
+      }
+    },
+    {
+      "step": 8,
+      "commit": "ac063229eb02e50448cc53ed5410ddb4e6002b07",
+      "committedAt": "2026-11-21T11:43:00-05:00",
+      "subject": "build: delay-load userenv.dll on Windows MSVC (#3620)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.2670509,
+        "profileBytes": 1089927168,
+        "incrementalBytes": 282876928,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.352757299999997,
+        "profileBytes": 748729344,
+        "incrementalBytes": 144078848,
+        "units": 126
+      }
+    },
+    {
+      "step": 9,
+      "commit": "138deed3a84cb1e2a4fe015cc3963a00633574b1",
+      "committedAt": "2026-11-21T11:48:44-05:00",
+      "subject": "fix: don't compare against stdout when it's a pipe on Windows (#3617)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.537432300000015,
+        "profileBytes": 1088370688,
+        "incrementalBytes": 281242624,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.244158800000034,
+        "profileBytes": 747127808,
+        "incrementalBytes": 142444544,
+        "units": 126
+      }
+    },
+    {
+      "step": 10,
+      "commit": "61f43ca6f29e64afc31792e94d855c6800db12dd",
+      "committedAt": "2026-11-21T13:43:40-05:00",
+      "subject": "fix: sanitize paths by removing control codes in output (#2958)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 8.06634910000005,
+        "profileBytes": 1089943552,
+        "incrementalBytes": 282655744,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.563704400000046,
+        "profileBytes": 748741632,
+        "incrementalBytes": 143857664,
+        "units": 126
+      }
+    },
+    {
+      "step": 11,
+      "commit": "a3ae2f42a5f6cdc45e850d7d8aa75b3d1c294fea",
+      "committedAt": "2026-11-21T14:39:47-05:00",
+      "subject": "feat: add new `-G/--glob-not` flag for negating `-g/--glob` (#3522)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.635466000000015,
+        "profileBytes": 1089505280,
+        "incrementalBytes": 282262528,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.65101860000001,
+        "profileBytes": 748307456,
+        "incrementalBytes": 143464448,
+        "units": 126
+      }
+    },
+    {
+      "step": 12,
+      "commit": "b466c0b8e53b2f59ca80e611f62f7d5a91a8be5d",
+      "committedAt": "2026-11-21T14:41:35-05:00",
+      "subject": "fix: treat lone `!` gitignore line as a no-op (#3527)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.692343600000022,
+        "profileBytes": 1088989184,
+        "incrementalBytes": 281709568,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.397639299999981,
+        "profileBytes": 747766784,
+        "incrementalBytes": 142911488,
+        "units": 126
+      }
+    },
+    {
+      "step": 13,
+      "commit": "02baf1e5bf47526aa9b12a2ee241fdce152ca183",
+      "committedAt": "2026-11-21T14:44:01-05:00",
+      "subject": "fix: separate Scheme from Lisp file types (#3484)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.499874500000034,
+        "profileBytes": 1089013760,
+        "incrementalBytes": 281717760,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.377214900000021,
+        "profileBytes": 747795456,
+        "incrementalBytes": 142919680,
+        "units": 126
+      }
+    },
+    {
+      "step": 14,
+      "commit": "203b24c62906aa0db9418719b3b12e89694efd93",
+      "committedAt": "2026-11-21T14:51:26-05:00",
+      "subject": "docs: emit .TP for each flag entry to generate linkable anchors (#3243)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.2583322000000043,
+        "profileBytes": 1089038336,
+        "incrementalBytes": 281742336,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.535748000000021,
+        "profileBytes": 747795456,
+        "incrementalBytes": 142944256,
+        "units": 126
+      }
+    },
+    {
+      "step": 15,
+      "commit": "96fbf60f427d206681e013dbadb0cff962460b1d",
+      "committedAt": "2026-11-21T14:54:35-05:00",
+      "subject": "chore: erase reader type R behind &mut dyn io::Read in search_reader (#3518)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.258032400000025,
+        "profileBytes": 1087522816,
+        "incrementalBytes": 280800256,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.208151000000012,
+        "profileBytes": 746304512,
+        "incrementalBytes": 142002176,
+        "units": 126
+      }
+    },
+    {
+      "step": 16,
+      "commit": "76b7708a797f84a9c8c781854358dadd08ad536b",
+      "committedAt": "2026-11-21T15:13:17-05:00",
+      "subject": "fix: detect compressed files by magic number, not just extension (#3342)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.328439799999993,
+        "profileBytes": 1089234944,
+        "incrementalBytes": 281902080,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.241257299999997,
+        "profileBytes": 748028928,
+        "incrementalBytes": 143104000,
+        "units": 126
+      }
+    },
+    {
+      "step": 17,
+      "commit": "190b87ea6c473e844664cb47f5781efc2e396e19",
+      "committedAt": "2026-11-21T15:22:55-05:00",
+      "subject": "chore: add more PowerShell file types and aliases (#3512)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.393161399999983,
+        "profileBytes": 1088366592,
+        "incrementalBytes": 280964096,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.507344199999992,
+        "profileBytes": 747095040,
+        "incrementalBytes": 142166016,
+        "units": 126
+      }
+    },
+    {
+      "step": 18,
+      "commit": "8bc7a7a6b56038a9d58b15febdf3d8ac6b6f15da",
+      "committedAt": "2026-11-21T15:28:17-05:00",
+      "subject": "fix: parse trailing spaces correctly in gitignore patterns (#3477)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.725690799999982,
+        "profileBytes": 1088419840,
+        "incrementalBytes": 281107456,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.106685899999982,
+        "profileBytes": 747197440,
+        "incrementalBytes": 142305280,
+        "units": 126
+      }
+    },
+    {
+      "step": 19,
+      "commit": "248ec5d50573f25117ae3a65a74658f1870a6920",
+      "committedAt": "2026-11-21T15:39:22-05:00",
+      "subject": "feat: add nushell completions via `--generate complete-nushell` (#3425) (#3622)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.460995300000009,
+        "profileBytes": 1089574912,
+        "incrementalBytes": 282213376,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.0278868000000365,
+        "profileBytes": 748323840,
+        "incrementalBytes": 143407104,
+        "units": 126
+      }
+    },
+    {
+      "step": 20,
+      "commit": "8447171eac5e0ee52078918d0e367a2686bb0a74",
+      "committedAt": "2026-11-21T15:43:18-05:00",
+      "subject": "docs: clarify that the `-r/--replace` flag is not recursive search (#3500)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.3965002000000095,
+        "profileBytes": 1089046528,
+        "incrementalBytes": 281660416,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5580555999999635,
+        "profileBytes": 747795456,
+        "incrementalBytes": 142854144,
+        "units": 126
+      }
+    },
+    {
+      "step": 21,
+      "commit": "4961cab7c2b31106e03b1925c1600d3f16582bf8",
+      "committedAt": "2026-11-21T16:08:34-05:00",
+      "subject": "chore: add tests for `DecompressionMatcher` in `grep-cli` (#3493)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.964810300000012,
+        "profileBytes": 1088931840,
+        "incrementalBytes": 281529344,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.0987289999999925,
+        "profileBytes": 747680768,
+        "incrementalBytes": 142723072,
+        "units": 126
+      }
+    },
+    {
+      "step": 22,
+      "commit": "ec5b085980a704c78b66e2bee88bd943c51db6c7",
+      "committedAt": "2026-11-21T16:13:04-05:00",
+      "subject": "docs: remove `$` prompt symbols from README code blocks (#3323)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.24455449999996925,
+        "profileBytes": 1088931840,
+        "incrementalBytes": 281529344,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3302711999999592,
+        "profileBytes": 747680768,
+        "incrementalBytes": 142723072,
+        "units": 126
+      }
+    },
+    {
+      "step": 23,
+      "commit": "6a4844c6fcbf4b628946ff99bb1fe389967f1da4",
+      "committedAt": "2026-11-21T16:24:53-05:00",
+      "subject": "docs: update guide examples for a more recent release (#3448)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2836886999999988,
+        "profileBytes": 1088931840,
+        "incrementalBytes": 281529344,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3036152000000002,
+        "profileBytes": 747680768,
+        "incrementalBytes": 142723072,
+        "units": 126
+      }
+    },
+    {
+      "step": 24,
+      "commit": "1572a40f3b678bcd4c021f1b8d67e6e2162e643e",
+      "committedAt": "2026-11-21T16:37:30-05:00",
+      "subject": "chore: fix typo (#3402)",
+      "changes": {
+        "files": 0,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2406978999999701,
+        "profileBytes": 1088931840,
+        "incrementalBytes": 281529344,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.32765530000004217,
+        "profileBytes": 747680768,
+        "incrementalBytes": 142723072,
+        "units": 126
+      }
+    },
+    {
+      "step": 25,
+      "commit": "9b90d7c75615d819b08c182ec05a50384b4d2848",
+      "committedAt": "2026-11-21T16:38:40-05:00",
+      "subject": "chore: fix grammar in FAQ (#3388)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.21049410000001081,
+        "profileBytes": 1088931840,
+        "incrementalBytes": 281529344,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2705705999999773,
+        "profileBytes": 747680768,
+        "incrementalBytes": 142723072,
+        "units": 126
+      }
+    },
+    {
+      "step": 26,
+      "commit": "f6e762317bc2482149f482edfa4175633e169293",
+      "committedAt": "2026-11-21T16:44:27-05:00",
+      "subject": "chore: remove stale io_error link (#3383)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.773611000000034,
+        "profileBytes": 1088739328,
+        "incrementalBytes": 281349120,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.898056299999997,
+        "profileBytes": 747500544,
+        "incrementalBytes": 142542848,
+        "units": 126
+      }
+    },
+    {
+      "step": 27,
+      "commit": "704b4f15e75d521215711dde9ba22eb98dda632e",
+      "committedAt": "2026-11-21T16:58:32-05:00",
+      "subject": "chore: remove unused entry from excluded paths (#3381)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.26837920000002485,
+        "profileBytes": 1088739328,
+        "incrementalBytes": 281349120,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3410000999999465,
+        "profileBytes": 747500544,
+        "incrementalBytes": 142542848,
+        "units": 126
+      }
+    },
+    {
+      "step": 28,
+      "commit": "4fc2543538913ca5f912e0c3a4c48267f6296f92",
+      "committedAt": "2026-11-21T17:16:12-05:00",
+      "subject": "chore: fix typo (#3365)",
+      "changes": {
+        "files": 0,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.25389809999999124,
+        "profileBytes": 1088739328,
+        "incrementalBytes": 281349120,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2896075999999885,
+        "profileBytes": 747500544,
+        "incrementalBytes": 142542848,
+        "units": 126
+      }
+    },
+    {
+      "step": 29,
+      "commit": "a75574dea43e7d8a9ae8058d186081825dc7d8c9",
+      "committedAt": "2026-11-21T17:16:58-05:00",
+      "subject": "chore: match additional lockfiles for lock type (#3362)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.581156600000046,
+        "profileBytes": 1088780288,
+        "incrementalBytes": 281369600,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.551200799999991,
+        "profileBytes": 747537408,
+        "incrementalBytes": 142563328,
+        "units": 126
+      }
+    },
+    {
+      "step": 30,
+      "commit": "3860ead1e5b8ea614ef417b28f8e0ab869ab91f4",
+      "committedAt": "2026-11-21T17:19:17-05:00",
+      "subject": "fix: `--json` should emit multiple matches in multiline mode (#1983)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.671226800000004,
+        "profileBytes": 1089095680,
+        "incrementalBytes": 281656320,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.25093200000003,
+        "profileBytes": 747848704,
+        "incrementalBytes": 142850048,
+        "units": 126
+      }
+    },
+    {
+      "step": 31,
+      "commit": "4065a9e951fd820ef64818d77eb95de7163cbdf0",
+      "committedAt": "2026-11-21T18:20:30-05:00",
+      "subject": "fix: separate flags from paths in decompression commands (#3222)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.049889599999995,
+        "profileBytes": 1089001472,
+        "incrementalBytes": 281549824,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.405834299999988,
+        "profileBytes": 747803648,
+        "incrementalBytes": 142743552,
+        "units": 126
+      }
+    },
+    {
+      "step": 32,
+      "commit": "96cc4fb8018301a75d2bae8dc14859cb12c67873",
+      "committedAt": "2026-11-21T20:08:10-05:00",
+      "subject": "feat: add Zed hyperlink alias (#3255)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.11853879999998,
+        "profileBytes": 1089009664,
+        "incrementalBytes": 281537536,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.300232799999998,
+        "profileBytes": 747811840,
+        "incrementalBytes": 142731264,
+        "units": 126
+      }
+    },
+    {
+      "step": 33,
+      "commit": "13e024427a291fc90c1d7310d00b5f6218fe3aef",
+      "committedAt": "2026-11-21T20:12:33-05:00",
+      "subject": "chore: add support for C3 programming language (#3253)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.480169300000009,
+        "profileBytes": 1088997376,
+        "incrementalBytes": 281537536,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.532529299999995,
+        "profileBytes": 747770880,
+        "incrementalBytes": 142731264,
+        "units": 126
+      }
+    },
+    {
+      "step": 34,
+      "commit": "109c400704e514fdc5cd951011b7354f3ef528a1",
+      "committedAt": "2026-11-21T20:15:41-05:00",
+      "subject": "feat: add POSIX character class support in bracket expressions (#2962)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.6437559999999936,
+        "profileBytes": 1089419264,
+        "incrementalBytes": 281955328,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.485581799999985,
+        "profileBytes": 748172288,
+        "incrementalBytes": 143149056,
+        "units": 126
+      }
+    },
+    {
+      "step": 35,
+      "commit": "b7ff405419b89bdac46ddaa1a5237287e4356266",
+      "committedAt": "2026-11-21T20:35:44-05:00",
+      "subject": "chore: add Toit language support (#3265)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.495588300000003,
+        "profileBytes": 1089005568,
+        "incrementalBytes": 281521152,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.453826199999952,
+        "profileBytes": 747787264,
+        "incrementalBytes": 142714880,
+        "units": 126
+      }
+    },
+    {
+      "step": 36,
+      "commit": "d225390134dcf45fbf8d928983aca7b4bd04eda5",
+      "committedAt": "2026-11-21T20:36:47-05:00",
+      "subject": "chore: replace the link of 1995-watson.pdf due to previous one is lost (#3219)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.23047729999996955,
+        "profileBytes": 1089005568,
+        "incrementalBytes": 281521152,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.28874060000001917,
+        "profileBytes": 747787264,
+        "incrementalBytes": 142714880,
+        "units": 126
+      }
+    },
+    {
+      "step": 37,
+      "commit": "855d9d30b551261d82912556897d0df1fe33936e",
+      "committedAt": "2026-11-21T20:40:18-05:00",
+      "subject": "chore: address clippy::clone_on_copy and clippy::search_is_some lints (#3238)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.030031699999992,
+        "profileBytes": 1089091584,
+        "incrementalBytes": 281607168,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.181928700000047,
+        "profileBytes": 747799552,
+        "incrementalBytes": 142800896,
+        "units": 126
+      }
+    },
+    {
+      "step": 38,
+      "commit": "5302ffaeb2d8b582603f5c88bf352d4c631cf684",
+      "committedAt": "2026-11-21T21:10:52-05:00",
+      "subject": "feat: add `--max-bytes` flag to limit bytes per file (#3035)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.717566200000001,
+        "profileBytes": 1089693696,
+        "incrementalBytes": 282192896,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.73077489999996,
+        "profileBytes": 748475392,
+        "incrementalBytes": 143390720,
+        "units": 126
+      }
+    },
+    {
+      "step": 39,
+      "commit": "f831189dc54701fe93dd8764de2c28723e744293",
+      "committedAt": "2026-11-21T22:19:21-05:00",
+      "subject": "feat: add --in/--in0 flags for reading file paths (#273)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.496309600000037,
+        "profileBytes": 1090922496,
+        "incrementalBytes": 283229184,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.528832399999955,
+        "profileBytes": 749679616,
+        "incrementalBytes": 144427008,
+        "units": 126
+      }
+    },
+    {
+      "step": 40,
+      "commit": "6664fc5ac4b604b34b2617e82184e4a9a1cf0267",
+      "committedAt": "2026-11-21T22:28:35-05:00",
+      "subject": "chore: add git-cliff configuration (#3624)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.22068420000001787,
+        "profileBytes": 1090922496,
+        "incrementalBytes": 283229184,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2801898999999976,
+        "profileBytes": 749679616,
+        "incrementalBytes": 144427008,
+        "units": 126
+      }
+    },
+    {
+      "step": 41,
+      "commit": "d095d52d8850cf0ee2afd5ad8fcf23c0e139518c",
+      "committedAt": "2026-11-21T22:30:35-05:00",
+      "subject": "chore: remove `push.tags` trigger for crate publishing",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.23199739999999291,
+        "profileBytes": 1090922496,
+        "incrementalBytes": 283229184,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2658136999999406,
+        "profileBytes": 749679616,
+        "incrementalBytes": 144427008,
+        "units": 126
+      }
+    },
+    {
+      "step": 42,
+      "commit": "8493ee39ef5de51e8ecaddd1c1f26532b25111c4",
+      "committedAt": "2026-11-22T09:09:33-05:00",
+      "subject": "chore: make it possible to run the release workflow manually",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.23667639999999665,
+        "profileBytes": 1090922496,
+        "incrementalBytes": 283229184,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.28454820000007747,
+        "profileBytes": 749679616,
+        "incrementalBytes": 144427008,
+        "units": 126
+      }
+    },
+    {
+      "step": 43,
+      "commit": "574b20493bcf6f20c1aea43d4b3b9952fc3ee17f",
+      "committedAt": "2026-11-22T09:53:26-05:00",
+      "subject": "chore: fix release (#3625)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.22854839999997056,
+        "profileBytes": 1090922496,
+        "incrementalBytes": 283229184,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.27957010000001176,
+        "profileBytes": 749679616,
+        "incrementalBytes": 144427008,
+        "units": 126
+      }
+    },
+    {
+      "step": 44,
+      "commit": "9c49a258944543082630246983b373525bb9f851",
+      "committedAt": "2026-11-22T12:08:21-05:00",
+      "subject": "fix: fall back past MAX_LOOK_AHEAD in multi-line match discovery (#3503)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.188065100000007,
+        "profileBytes": 1090758656,
+        "incrementalBytes": 282946560,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.373193300000042,
+        "profileBytes": 749528064,
+        "incrementalBytes": 144144384,
+        "units": 126
+      }
+    },
+    {
+      "step": 45,
+      "commit": "0856f3971e9f0bd987282dfec64494e9e03e860d",
+      "committedAt": "2026-11-22T12:14:05-05:00",
+      "subject": "chore: pin `cargo-deb` installation",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2627886000000872,
+        "profileBytes": 1090758656,
+        "incrementalBytes": 282946560,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.3088479000000516,
+        "profileBytes": 749528064,
+        "incrementalBytes": 144144384,
+        "units": 126
+      }
+    },
+    {
+      "step": 46,
+      "commit": "b674410666d5aa3fd66c9d4683791ae811fe4fae",
+      "committedAt": "2026-11-22T13:39:17-05:00",
+      "subject": "feat: support RIPGREP_THREADS environment variable (#3317)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.815025299999979,
+        "profileBytes": 1091639296,
+        "incrementalBytes": 283716608,
+        "units": 156
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.383146100000013,
+        "profileBytes": 750408704,
+        "incrementalBytes": 144914432,
+        "units": 126
+      }
+    },
+    {
+      "step": 47,
+      "commit": "c4fc789beded6b4ad1232e5b0a66c99ee06dd282",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore: update dependencies",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 35.272655199999924,
+        "profileBytes": 1270810624,
+        "incrementalBytes": 381504512,
+        "units": 159
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.38796510000003,
+        "profileBytes": 670229504,
+        "incrementalBytes": 145975296,
+        "units": 123
+      }
+    },
+    {
+      "step": 48,
+      "commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+      "committedAt": "2026-11-22T17:51:44-05:00",
+      "subject": "chore(release): 16.0.0",
+      "changes": {
+        "files": 13,
+        "lockfile": true,
+        "manifests": 10
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.15300119999994,
+        "profileBytes": 1522438144,
+        "incrementalBytes": 527721472,
+        "units": 170
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.507353200000013,
+        "profileBytes": 644313088,
+        "incrementalBytes": 147175424,
+        "units": 114
+      }
+    },
+    {
+      "step": 49,
+      "commit": "4a51093f78bfbef86d89275f4916fd6b6039fe9e",
+      "committedAt": "2026-11-22T18:03:56-05:00",
+      "subject": "chore: update homebrew tap",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2994674999999115,
+        "profileBytes": 1522438144,
+        "incrementalBytes": 527721472,
+        "units": 170
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2850436000000918,
+        "profileBytes": 644313088,
+        "incrementalBytes": 147175424,
+        "units": 114
+      }
+    },
+    {
+      "step": 50,
+      "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "committedAt": "2026-11-24T09:57:01-05:00",
+      "subject": "fix: clear trailing backgrounds after colored matches (#3630)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.7203066000000105,
+        "profileBytes": 1521324032,
+        "incrementalBytes": 526603264,
+        "units": 170
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.35007640000002,
+        "profileBytes": 643284992,
+        "incrementalBytes": 146057216,
+        "units": 114
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

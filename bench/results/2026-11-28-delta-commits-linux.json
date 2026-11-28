@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T11:30:37.288Z",
+  "question": "How big does debug/ get across delta's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "delta",
+    "repo": "https://github.com/dandavison/delta",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/var/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "d9f130e66b2d16ea160c8d3a1879d4eb504c0ac3",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "",
+      "cpu": "AMD Ryzen Threadripper 2990WX 32-Core Processor",
+      "cores": 64,
+      "memoryBytes": 130450386944,
+      "os": "linux 7.0.0-43-generic x64"
+    },
+    "project": {
+      "repo": "https://github.com/dandavison/delta",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "c4e9a8df27c4a47d7a6f2bc48ae20567ea6c7132",
+      "committedAt": "2026-11-09T11:01:12-05:00",
+      "subject": "Side by side hunk (#2304)",
+      "changes": null,
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.544873185999997,
+        "profileBytes": 888446976,
+        "incrementalBytes": 73658368,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.98718099,
+        "profileBytes": 888479744,
+        "incrementalBytes": 73658368,
+        "units": 220
+      }
+    },
+    {
+      "step": 2,
+      "commit": "c6043957f68af55699f85f827aac795d73319440",
+      "committedAt": "2026-11-10T08:52:01-05:00",
+      "subject": "Correct tmux hyperlink support documentation (#2324)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.2460294900000006,
+        "profileBytes": 887123968,
+        "incrementalBytes": 72331264,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.240333021999999,
+        "profileBytes": 887156736,
+        "incrementalBytes": 72335360,
+        "units": 220
+      }
+    },
+    {
+      "step": 3,
+      "commit": "876a1624fed217d32c35007cdfbe1bf7a7ecb6c8",
+      "committedAt": "2026-11-11T09:21:17-05:00",
+      "subject": "Let --side-by-side keep the line-number formats from the user's features (#2321)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.0096249210000026,
+        "profileBytes": 887488512,
+        "incrementalBytes": 72691712,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.0314077470000047,
+        "profileBytes": 887517184,
+        "incrementalBytes": 72695808,
+        "units": 220
+      }
+    },
+    {
+      "step": 4,
+      "commit": "59cf06329f1586a37092e4e002a920ece2cbf0cd",
+      "committedAt": "2026-11-11T17:58:09-05:00",
+      "subject": "Keep the user's settings when using builtin features (#2326)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.2226063429999994,
+        "profileBytes": 890773504,
+        "incrementalBytes": 75423744,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.2364258610000034,
+        "profileBytes": 890802176,
+        "incrementalBytes": 75423744,
+        "units": 220
+      }
+    },
+    {
+      "step": 5,
+      "commit": "e9ac747ded31c72e263809be4625e2272de0a0f0",
+      "committedAt": "2026-11-12T09:34:00-05:00",
+      "subject": "Update colibri theme and add colibri-colorblind (#2329)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.17202986800000508,
+        "profileBytes": 890773504,
+        "incrementalBytes": 75423744,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.19648391999999876,
+        "profileBytes": 890802176,
+        "incrementalBytes": 75423744,
+        "units": 220
+      }
+    },
+    {
+      "step": 6,
+      "commit": "675ccf8d2318b854a9ce8b4f0c4507e7c667e967",
+      "committedAt": "2026-11-12T12:44:46-05:00",
+      "subject": "Switch feature fixes (#2330)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.117181067000005,
+        "profileBytes": 892596224,
+        "incrementalBytes": 76779520,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.9964581370000016,
+        "profileBytes": 892624896,
+        "incrementalBytes": 76779520,
+        "units": 220
+      }
+    },
+    {
+      "step": 7,
+      "commit": "07c8aa6ea3d28427129e22a497047dbf100ea585",
+      "committedAt": "2026-11-12T15:59:48-05:00",
+      "subject": "Bug fix: make a style feature in a features list work (#2331)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9204647450000047,
+        "profileBytes": 891498496,
+        "incrementalBytes": 75677696,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9613139769999979,
+        "profileBytes": 891518976,
+        "incrementalBytes": 75673600,
+        "units": 220
+      }
+    },
+    {
+      "step": 8,
+      "commit": "8a7dad78f916cbada23081cfff3579616bf8830d",
+      "committedAt": "2026-11-13T11:44:39-05:00",
+      "subject": "Paint line numbers in the style of their line (#2332)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.139755716,
+        "profileBytes": 892391424,
+        "incrementalBytes": 76562432,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.8714787309999954,
+        "profileBytes": 892420096,
+        "incrementalBytes": 76562432,
+        "units": 220
+      }
+    },
+    {
+      "step": 9,
+      "commit": "02ff175b7bf70a08d4a1b3c56612b9093852b794",
+      "committedAt": "2026-11-13T13:44:29-05:00",
+      "subject": "Fix broken CI badge in README by pointing it at the ci.yml workflow",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.1855842319999938,
+        "profileBytes": 892391424,
+        "incrementalBytes": 76562432,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.18871428000000015,
+        "profileBytes": 892420096,
+        "incrementalBytes": 76562432,
+        "units": 220
+      }
+    },
+    {
+      "step": 10,
+      "commit": "92b7e5493f00dbbe57c9eff50f0a1999bba05901",
+      "committedAt": "2026-11-15T10:11:59-05:00",
+      "subject": "Fix clippy needless_borrow warnings in process tests",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4507407930000045,
+        "profileBytes": 891514880,
+        "incrementalBytes": 75685888,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.4136574659999896,
+        "profileBytes": 891539456,
+        "incrementalBytes": 75681792,
+        "units": 220
+      }
+    },
+    {
+      "step": 11,
+      "commit": "487512e52184deabde017024827f0070c61266ff",
+      "committedAt": "2026-11-15T15:57:36Z",
+      "subject": "Emit the h record when the hunk header row is skipped (#2334)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.7563486779999948,
+        "profileBytes": 891817984,
+        "incrementalBytes": 75988992,
+        "units": 220
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7696814909999958,
+        "profileBytes": 891846656,
+        "incrementalBytes": 75988992,
+        "units": 220
+      }
+    },
+    {
+      "step": 12,
+      "commit": "54578752f462b75bccc941c361060e9e75f5b783",
+      "committedAt": "2026-11-15T16:14:02Z",
+      "subject": "Add a TUI based on a fork of gitu  (#2323)",
+      "changes": {
+        "files": 41,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.505581703000004,
+        "profileBytes": 1947279360,
+        "incrementalBytes": 155344896,
+        "units": 376
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.565544274000015,
+        "profileBytes": 1479008256,
+        "incrementalBytes": 79355904,
+        "units": 326
+      }
+    },
+    {
+      "step": 13,
+      "commit": "73bfd00af7419d58381625633ca75c31ae6040ba",
+      "committedAt": "2026-11-17T07:53:13-05:00",
+      "subject": "delta-gitu v0.1.19 (#2339)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.986942697999998,
+        "profileBytes": 2285244416,
+        "incrementalBytes": 234692608,
+        "units": 378
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.283402907999989,
+        "profileBytes": 1481261056,
+        "incrementalBytes": 79351808,
+        "units": 326
+      }
+    },
+    {
+      "step": 14,
+      "commit": "0319c027462e919ff8a92b07af4620fc0fc120fe",
+      "committedAt": "2026-11-17T16:14:04-05:00",
+      "subject": "Fix the dead macOS download link in the installation docs (#2342)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.23665610600000947,
+        "profileBytes": 2285244416,
+        "incrementalBytes": 234692608,
+        "units": 378
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.25492719300001043,
+        "profileBytes": 1481261056,
+        "incrementalBytes": 79351808,
+        "units": 326
+      }
+    },
+    {
+      "step": 15,
+      "commit": "514d1c6139b9a72f18f53ac8ff5de6ced0f0ff76",
+      "committedAt": "2026-11-17T16:25:46-05:00",
+      "subject": "Fix tests failing when run in a terminal (#2343)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.8654538259999827,
+        "profileBytes": 2283778048,
+        "incrementalBytes": 233222144,
+        "units": 378
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9564306839999916,
+        "profileBytes": 1479790592,
+        "incrementalBytes": 77881344,
+        "units": 326
+      }
+    },
+    {
+      "step": 16,
+      "commit": "291a2628db86d0756dec8eabba21f528dcb26848",
+      "committedAt": "2026-11-18T09:13:09-05:00",
+      "subject": "delta-gitu v0.1.20",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.32211417300001,
+        "profileBytes": 2621931520,
+        "incrementalBytes": 312598528,
+        "units": 380
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.367529454000003,
+        "profileBytes": 1481445376,
+        "incrementalBytes": 79380480,
+        "units": 326
+      }
+    },
+    {
+      "step": 17,
+      "commit": "a36e6c7707c31c2749218f8fe1eb396b0396e518",
+      "committedAt": "2026-11-18T20:29:10-05:00",
+      "subject": "Draft GitHub release notes during make release, and allow drafting them without releasing",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.43872454100000324,
+        "profileBytes": 2621931520,
+        "incrementalBytes": 312598528,
+        "units": 380
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.26384635400000844,
+        "profileBytes": 1481445376,
+        "incrementalBytes": 79380480,
+        "units": 326
+      }
+    },
+    {
+      "step": 18,
+      "commit": "05350a3a9b0a297c3249b5cf24cd56ba313b5da0",
+      "committedAt": "2026-11-18T20:49:48-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.233339001000015,
+        "profileBytes": 2889400320,
+        "incrementalBytes": 391991296,
+        "units": 381
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.4051893020000135,
+        "profileBytes": 1481457664,
+        "incrementalBytes": 79392768,
+        "units": 326
+      }
+    },
+    {
+      "step": 19,
+      "commit": "eecadacd9fb2fe9d5dd9c5ea79b2afe359e0038a",
+      "committedAt": "2026-11-18T21:07:55-05:00",
+      "subject": "Fix i686 unit tests failing on the ubuntu-26.04 GitHub runner",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.22258009500001208,
+        "profileBytes": 2889404416,
+        "incrementalBytes": 391991296,
+        "units": 381
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.248062625999999,
+        "profileBytes": 1481457664,
+        "incrementalBytes": 79392768,
+        "units": 326
+      }
+    },
+    {
+      "step": 20,
+      "commit": "12b3ee11f607f2e38fb2d54e5cf071cbeba672aa",
+      "committedAt": "2026-11-18T21:12:46-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.161416975,
+        "profileBytes": 3156901888,
+        "incrementalBytes": 471412736,
+        "units": 382
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.3858536019999885,
+        "profileBytes": 1481506816,
+        "incrementalBytes": 79425536,
+        "units": 326
+      }
+    },
+    {
+      "step": 21,
+      "commit": "6e3fbd55be8a0ea7b7b8aa243107d0eaa0198f5f",
+      "committedAt": "2026-11-18T21:16:22-05:00",
+      "subject": "Show TUI setup in the README (#2335)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.24229752699998788,
+        "profileBytes": 3156905984,
+        "incrementalBytes": 471412736,
+        "units": 382
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2608443779999798,
+        "profileBytes": 1481506816,
+        "incrementalBytes": 79425536,
+        "units": 326
+      }
+    },
+    {
+      "step": 22,
+      "commit": "406380bc23374bab992e34f8e7ec0c43c8737b31",
+      "committedAt": "2026-11-18T21:25:21-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.23144154500000877,
+        "profileBytes": 3156905984,
+        "incrementalBytes": 471412736,
+        "units": 382
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.25410154399997553,
+        "profileBytes": 1481506816,
+        "incrementalBytes": 79425536,
+        "units": 326
+      }
+    },
+    {
+      "step": 23,
+      "commit": "329740d3aa10e72952018a623de685e283b5cd61",
+      "committedAt": "2026-11-18T22:14:29-05:00",
+      "subject": "Link to videos from manual",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.22974197100001037,
+        "profileBytes": 3156905984,
+        "incrementalBytes": 471412736,
+        "units": 382
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.24887307200001668,
+        "profileBytes": 1481506816,
+        "incrementalBytes": 79425536,
+        "units": 326
+      }
+    },
+    {
+      "step": 24,
+      "commit": "d538fc8546242abbe897575c077b0f19dcacd2e6",
+      "committedAt": "2026-11-19T16:20:14Z",
+      "subject": "Indicate submodule dirty state (#2349)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.80945528200001,
+        "profileBytes": 3156226048,
+        "incrementalBytes": 470749184,
+        "units": 382
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7949909960000077,
+        "profileBytes": 1480830976,
+        "incrementalBytes": 78761984,
+        "units": 326
+      }
+    },
+    {
+      "step": 25,
+      "commit": "588c9e4aea9eaaed343c1c796fbaa3913c30d1e0",
+      "committedAt": "2026-11-19T13:25:36-05:00",
+      "subject": "delta-gitu v0.1.21",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.973841837999993,
+        "profileBytes": 3494264832,
+        "incrementalBytes": 550146048,
+        "units": 384
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.38322588099999,
+        "profileBytes": 1481342976,
+        "incrementalBytes": 79400960,
+        "units": 326
+      }
+    },
+    {
+      "step": 26,
+      "commit": "c3962afd01ec627fdadff6422a46e88c72b9f3b4",
+      "committedAt": "2026-11-19T13:27:11-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.11992476699999,
+        "profileBytes": 3761758208,
+        "incrementalBytes": 629571584,
+        "units": 385
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.403039939999988,
+        "profileBytes": 1481371648,
+        "incrementalBytes": 79429632,
+        "units": 326
+      }
+    },
+    {
+      "step": 27,
+      "commit": "790872c651e6f6d308fe0c8ae3b6952cc423cf6a",
+      "committedAt": "2026-11-19T13:30:58-05:00",
+      "subject": "Run release checks before each release step, and stop leaving -E backup files on macOS",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2211367040000041,
+        "profileBytes": 3761758208,
+        "incrementalBytes": 629571584,
+        "units": 385
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.25431533000001216,
+        "profileBytes": 1481371648,
+        "incrementalBytes": 79429632,
+        "units": 326
+      }
+    },
+    {
+      "step": 28,
+      "commit": "3ca6b2002fe80a9e620687d73dbc9bdbfedc5b8f",
+      "committedAt": "2026-11-19T13:34:29-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.2379986149999895,
+        "profileBytes": 3761758208,
+        "incrementalBytes": 629571584,
+        "units": 385
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.24873498899998958,
+        "profileBytes": 1481371648,
+        "incrementalBytes": 79429632,
+        "units": 326
+      }
+    },
+    {
+      "step": 29,
+      "commit": "5d078718a427066b3b791672c84cd92a3e43b1f3",
+      "committedAt": "2026-11-20T12:00:37-05:00",
+      "subject": "fix: separate \"(binary file)\" suffix from filename in hyperlinks (#2075)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.204170190999983,
+        "profileBytes": 3760545792,
+        "incrementalBytes": 628346880,
+        "units": 385
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.2330584019999953,
+        "profileBytes": 1480146944,
+        "incrementalBytes": 78200832,
+        "units": 326
+      }
+    },
+    {
+      "step": 30,
+      "commit": "b60531ae4d031f99c443ba634f42d1cc45edc986",
+      "committedAt": "2026-11-21T05:12:18Z",
+      "subject": "difftastic TUI integration (#2353)",
+      "changes": {
+        "files": 45,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.078426386000006,
+        "profileBytes": 4108447744,
+        "incrementalBytes": 707743744,
+        "units": 387
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 13.346360568000003,
+        "profileBytes": 1456406528,
+        "incrementalBytes": 79396864,
+        "units": 313
+      }
+    },
+    {
+      "step": 31,
+      "commit": "cc8907a99c024ff2160d64373e9c713ec2f1c326",
+      "committedAt": "2026-11-21T23:54:36-05:00",
+      "subject": "delta-gitu v0.1.25",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.783796676000057,
+        "profileBytes": 4492750848,
+        "incrementalBytes": 786812928,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.640038830999984,
+        "profileBytes": 1492807680,
+        "incrementalBytes": 79073280,
+        "units": 323
+      }
+    },
+    {
+      "step": 32,
+      "commit": "19a81fa66f1556f2ea530ff67a1831588a60b59a",
+      "committedAt": "2026-11-22T00:07:36-05:00",
+      "subject": "Add failing tests for telling gitu the values git config gives options it draws with",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9533695760000265,
+        "profileBytes": 4491300864,
+        "incrementalBytes": 785354752,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.8555227859999868,
+        "profileBytes": 1491357696,
+        "incrementalBytes": 77619200,
+        "units": 323
+      }
+    },
+    {
+      "step": 33,
+      "commit": "f35cd3c360f35ec6c7fbd25c7ac8e62db34fc22c",
+      "committedAt": "2026-11-22T00:07:36-05:00",
+      "subject": "Let delta --tui users set gitu's comment options in delta's config, including in features",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.6077373280000176,
+        "profileBytes": 4492283904,
+        "incrementalBytes": 786296832,
+        "units": 399
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.609462459000002,
+        "profileBytes": 1492344832,
+        "incrementalBytes": 78557184,
+        "units": 323
+      }
+    },
+    {
+      "step": 34,
+      "commit": "6e282668769a533ae1bc3e8721955f37469b988e",
+      "committedAt": "2026-11-22T00:18:50-05:00",
+      "subject": "delta-gitu v0.1.26",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.351578043999965,
+        "profileBytes": 4850061312,
+        "incrementalBytes": 865419264,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.249264544999983,
+        "profileBytes": 1493938176,
+        "incrementalBytes": 79126528,
+        "units": 323
+      }
+    },
+    {
+      "step": 35,
+      "commit": "4bf0022d55d2d9bb0ec58c9b80db981fa9065a9e",
+      "committedAt": "2026-11-22T10:01:36-05:00",
+      "subject": "Emphasize that the TUI is experimental",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.7004773080000306,
+        "profileBytes": 4848906240,
+        "incrementalBytes": 864260096,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7038474900000145,
+        "profileBytes": 1492787200,
+        "incrementalBytes": 77971456,
+        "units": 323
+      }
+    },
+    {
+      "step": 36,
+      "commit": "64af9cc25ab8c9ab183ada984fc8706024cd9d39",
+      "committedAt": "2026-11-22T15:09:03-05:00",
+      "subject": "Print instructions for AI agents on using delta with delta --agent-instructions",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.881253483000037,
+        "profileBytes": 4850552832,
+        "incrementalBytes": 865775616,
+        "units": 401
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.9050167220000294,
+        "profileBytes": 1494421504,
+        "incrementalBytes": 79482880,
+        "units": 323
+      }
+    },
+    {
+      "step": 37,
+      "commit": "f71cd3bbcc35169c03b2f068378355e27235e246",
+      "committedAt": "2026-11-22T22:40:48-05:00",
+      "subject": "tui config (#2360)",
+      "changes": {
+        "files": 12,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.441197618999984,
+        "profileBytes": 5212692480,
+        "incrementalBytes": 945807360,
+        "units": 403
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 12.474177668999998,
+        "profileBytes": 1498300416,
+        "incrementalBytes": 80035840,
+        "units": 323
+      }
+    },
+    {
+      "step": 38,
+      "commit": "6fb34c9c51ec82888a9da7024c6fdec7511271e6",
+      "committedAt": "2026-11-22T22:53:39-05:00",
+      "subject": "Bump version",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.3662166009999925,
+        "profileBytes": 5489115136,
+        "incrementalBytes": 1025748992,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.7104506139999724,
+        "profileBytes": 1498189824,
+        "incrementalBytes": 79945728,
+        "units": 323
+      }
+    },
+    {
+      "step": 39,
+      "commit": "9e2381b7b26350ef777f8a0105c082de523542bc",
+      "committedAt": "2026-11-22T23:07:18-05:00",
+      "subject": "Fix typo in README (#2359)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.24570696800004224,
+        "profileBytes": 5489115136,
+        "incrementalBytes": 1025748992,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.25102713200001747,
+        "profileBytes": 1498189824,
+        "incrementalBytes": 79945728,
+        "units": 323
+      }
+    },
+    {
+      "step": 40,
+      "commit": "17a08ca1c593e5cb821f6da6d19627ba20670684",
+      "committedAt": "2026-11-22T23:12:26-05:00",
+      "subject": "Link to new binaries",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.22213458999997238,
+        "profileBytes": 5489115136,
+        "incrementalBytes": 1025748992,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.2600041150000179,
+        "profileBytes": 1498189824,
+        "incrementalBytes": 79945728,
+        "units": 323
+      }
+    },
+    {
+      "step": 41,
+      "commit": "f7167d83093f52627565d8e7498e2c3a876e3779",
+      "committedAt": "2026-11-24T18:30:46-05:00",
+      "subject": "Add a failing test for delta tui running the TUI, as delta --tui does",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.806132316000003,
+        "profileBytes": 5487603712,
+        "incrementalBytes": 1024237568,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.7772411319999954,
+        "profileBytes": 1496686592,
+        "incrementalBytes": 78438400,
+        "units": 323
+      }
+    },
+    {
+      "step": 42,
+      "commit": "ea01db8f939080f6012bdf3871fbca32416de8f9",
+      "committedAt": "2026-11-24T18:31:03-05:00",
+      "subject": "Run the TUI with delta tui, as well as delta --tui",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9274732659999863,
+        "profileBytes": 5487689728,
+        "incrementalBytes": 1024323584,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9731700710000004,
+        "profileBytes": 1496768512,
+        "incrementalBytes": 78520320,
+        "units": 323
+      }
+    },
+    {
+      "step": 43,
+      "commit": "251205c471c5563b3bdc9aa427fc92744b6de170",
+      "committedAt": "2026-11-24T18:45:33-05:00",
+      "subject": "Add failing tests for delta's help, and the TUI's, saying delta tui rather than delta --tui",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.800719054999994,
+        "profileBytes": 5487640576,
+        "incrementalBytes": 1024270336,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.819140797000029,
+        "profileBytes": 1496719360,
+        "incrementalBytes": 78467072,
+        "units": 323
+      }
+    },
+    {
+      "step": 44,
+      "commit": "ad9986cf9ddd504d17df3df54e073284f9fdb100",
+      "committedAt": "2026-11-24T19:26:54-05:00",
+      "subject": "delta tui",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.826339951000002,
+        "profileBytes": 5488214016,
+        "incrementalBytes": 1024835584,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.234467571999994,
+        "profileBytes": 1497292800,
+        "incrementalBytes": 79032320,
+        "units": 323
+      }
+    },
+    {
+      "step": 45,
+      "commit": "561d321b16b2f30ab45511f2d6574600d68c9ad0",
+      "committedAt": "2026-11-25T07:39:54-05:00",
+      "subject": "Link the OSC 1717 diff-line-metadata spec from the code that emits it",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.9083024779999977,
+        "profileBytes": 5487755264,
+        "incrementalBytes": 1024376832,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.8944651810000068,
+        "profileBytes": 1496834048,
+        "incrementalBytes": 78573568,
+        "units": 323
+      }
+    },
+    {
+      "step": 46,
+      "commit": "696fae0c9625c866c53ccab2ab81542f0af77f12",
+      "committedAt": "2026-11-25T17:33:49-05:00",
+      "subject": "Allow TUI to display merge conflicts (#2364)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.4235673179999577,
+        "profileBytes": 5489455104,
+        "incrementalBytes": 1025925120,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5020955579999717,
+        "profileBytes": 1498521600,
+        "incrementalBytes": 80121856,
+        "units": 323
+      }
+    },
+    {
+      "step": 47,
+      "commit": "a923bce4bab1bce8990440e1735793ad0c8fa00a",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Change the help test to expect --agent-instructions not to be listed, as it is for an experimental feature",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.8547123400000274,
+        "profileBytes": 5488504832,
+        "incrementalBytes": 1024974848,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.8300600339999655,
+        "profileBytes": 1497571328,
+        "incrementalBytes": 79171584,
+        "units": 323
+      }
+    },
+    {
+      "step": 48,
+      "commit": "8cbdc118d739d434e3fffed5b3640d048e073a9a",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Don't list --agent-instructions in the help, as it is for an experimental feature",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.720752634000033,
+        "profileBytes": 5488832512,
+        "incrementalBytes": 1025298432,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.7580240300000294,
+        "profileBytes": 1497894912,
+        "incrementalBytes": 79495168,
+        "units": 323
+      }
+    },
+    {
+      "step": 49,
+      "commit": "0dfb7b46b9643926c7ae45804f9e3e3e590cfa8c",
+      "committedAt": "2026-11-27T08:16:49-05:00",
+      "subject": "Declare --agent-instructions in alphabetical order with delta's other options",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.846098181999987,
+        "profileBytes": 5489766400,
+        "incrementalBytes": 1026240512,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.7814087520000177,
+        "profileBytes": 1498832896,
+        "incrementalBytes": 80433152,
+        "units": 323
+      }
+    },
+    {
+      "step": 50,
+      "commit": "040a2cf21678bb82d1bb36321d6d88e01226307e",
+      "committedAt": "2026-11-27T15:53:18-05:00",
+      "subject": "Publish to pypi (#2369)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.21683457000000636,
+        "profileBytes": 5489766400,
+        "incrementalBytes": 1026240512,
+        "units": 404
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.24928309699997772,
+        "profileBytes": 1498832896,
+        "incrementalBytes": 80433152,
+        "units": 323
+      }
+    }
+  ],
+  "stoppedEarly": null
+}
