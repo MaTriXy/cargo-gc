@@ -5,8 +5,11 @@
  *
  * Replays a project's last commits on its first-parent history, oldest first: every commit
  * (`--commits all`), or only those that changed Cargo.lock (`--commits lockfile`). At each, it
- * runs the same Cargo command twice, in separate target directories: plain (`cargo <command>`)
- * and through cargo gc (`cargo-gc gc <command>`, as Cargo runs it). After each, it records the
+ * runs the same Cargo command twice, each in its own checkout and target directory: plain
+ * (`cargo <command>`) and through cargo gc (`cargo-gc gc <command>`, as Cargo runs it). Build
+ * scripts can write into the sources, as rustdesk's writes src/version.rs; in a shared checkout,
+ * the second build's writes made the first build compile again at the next step. After each, it
+ * records the
  * profile directory's size on disk, how much of it is incremental caches, how many units it
  * holds, how long the command took, and what the step changed: Cargo.lock, manifests, or only
  * other files. Results are written after every step, so an interrupted run still leaves data.
@@ -99,7 +102,8 @@ export interface Results {
   stoppedEarly: string | null;
 }
 
-function parseConfig(argv: string[]): Config {
+/** How to run, and the directory the results go to, which the results do not record. */
+function parseConfig(argv: string[]): { config: Config; resultsDir: string } {
   const { values } = parseArgs({
     args: argv,
     options: {
@@ -115,6 +119,7 @@ function parseConfig(argv: string[]): Config {
       "cargo-gc": { type: "string", default: resolve(import.meta.dir, "../target/release/cargo-gc") },
       work: { type: "string", default: "/tmp/cargo-gc-bench" },
       "min-free-gib": { type: "string", default: "10" },
+      results: { type: "string", default: resolve(import.meta.dir, "results") },
     },
   });
   if (!values.repo) throw new Error("--repo <git url> is required");
@@ -125,7 +130,7 @@ function parseConfig(argv: string[]): Config {
   };
   const commits = values.commits;
   if (commits !== "all" && commits !== "lockfile") throw new Error(`--commits must be all or lockfile, not ${commits}`);
-  return {
+  const config: Config = {
     name: values.name ?? values.repo.replace(/\.git$/, "").split("/").at(-1)!,
     repo: values.repo,
     dir: values.dir!,
@@ -139,6 +144,7 @@ function parseConfig(argv: string[]): Config {
     work: resolve(values.work!),
     minFreeBytes: positive("min-free-gib", values["min-free-gib"]!) * 2 ** 30,
   };
+  return { config, resultsDir: resolve(values.results!) };
 }
 
 function run(command: string[], options: { cwd?: string; env?: Record<string, string> } = {}) {
@@ -223,12 +229,11 @@ export function changesBetween(files: string[]): Changes {
 }
 
 function main() {
-  const config = parseConfig(Bun.argv.slice(2));
+  const { config, resultsDir } = parseConfig(Bun.argv.slice(2));
   const root = resolve(import.meta.dir, "..");
   const checkout = join(config.work, config.name);
   if (!existsSync(checkout)) output(["git", "clone", "--quiet", config.repo, checkout]);
   const head = output(["git", "rev-parse", "origin/HEAD"], checkout);
-  const workspace = join(checkout, config.dir);
   const paths = config.commits === "lockfile" ? ["--", join(config.dir, "Cargo.lock")] : [];
   // `git log -n --reverse` limits first, so these are the latest commits, oldest first.
   const commits = output(
@@ -249,10 +254,19 @@ function main() {
   const logs = join(config.work, `${config.name}${suffix}-logs`);
   mkdirSync(logs, { recursive: true });
 
+  // Plain builds in the clone, cargo gc in a worktree of it, so neither sees what the other's
+  // build scripts write into the sources.
+  const checkouts = { plain: checkout, gc: join(config.work, `${config.name}${suffix}-checkout-gc`) };
+  output(["git", "worktree", "prune"], checkout);
+  if (!existsSync(checkouts.gc)) output(["git", "worktree", "add", "--quiet", "--detach", checkouts.gc, commits[0]!.commit], checkout);
+  const workspaces = { plain: join(checkouts.plain, config.dir), gc: join(checkouts.gc, config.dir) };
+  const workspace = workspaces.plain;
   // A commit, with the submodules it records, as projects like rustdesk keep crates in them.
   const checkoutAt = (commit: string) => {
-    output(["git", "checkout", "--quiet", "--detach", "--force", commit], checkout);
-    output(["git", "submodule", "update", "--quiet", "--init", "--recursive", "--force"], checkout);
+    for (const dir of Object.values(checkouts)) {
+      output(["git", "checkout", "--quiet", "--detach", "--force", commit], dir);
+      output(["git", "submodule", "update", "--quiet", "--init", "--recursive", "--force"], dir);
+    }
   };
   // The first commit's toolchain is the run's: rustup installs a pinned one here, untimed.
   checkoutAt(commits[0]!.commit);
@@ -260,7 +274,7 @@ function main() {
   rustc();
 
   const generatedAt = new Date().toISOString();
-  const file = join(root, "bench/results", `${generatedAt.slice(0, 10)}-${config.name}${suffix}.json`);
+  const file = join(resultsDir, `${generatedAt.slice(0, 10)}-${config.name}${suffix}.json`);
   const what = config.commits === "all" ? "commits" : "commits that changed Cargo.lock";
   const results: Results = {
     schemaVersion,
@@ -280,7 +294,7 @@ function main() {
       project: { repo: config.repo, commits: commits.length },
     },
     notes: [
-      `Each step checks out the next of the project's last ${commits.length} ${what} on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.`,
+      `Each step checks out the next of the project's last ${commits.length} ${what} on the first-parent history, then runs the command once plain and once through cargo gc, each in its own checkout (a worktree for cargo gc) and target directory, one after the other.`,
       "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
       "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
       "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
@@ -305,7 +319,7 @@ function main() {
     checkoutAt(commit);
     const measure = (kind: "plain" | "gc", command: string[]): Measurement => {
       const result = run(command, {
-        cwd: workspace,
+        cwd: workspaces[kind],
         // CARGO is what Cargo sets for a subcommand: the Cargo cargo-gc runs.
         env: {
           CARGO: config.cargo,

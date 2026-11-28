@@ -10,10 +10,12 @@ plain Cargo and with cargo gc?
 **Method.** `target-growth.ts` clones a project and replays its last N commits on the
 first-parent history, oldest first: those that changed `Cargo.lock` (`--commits lockfile`, the
 default), or every one (`--commits all`), as working on the project does. At each commit it
-runs the command
-once plain (`cargo build --locked`) and once through cargo gc (`cargo-gc gc build --locked`,
-as Cargo runs it), each in its own target directory, one after the other. After each
-command it records:
+runs the command once plain (`cargo build --locked`) and once through cargo gc (`cargo-gc gc
+build --locked`, as Cargo runs it), one after the other, each in its own checkout and target
+directory: plain in the clone, cargo gc in a worktree of it. Build scripts can write into the
+sources, as rustdesk's writes `src/version.rs`; in one shared checkout, the second build's
+writes made the first build compile rustdesk again at the next step. `bun run --cwd bench
+test` checks that they no longer do. After each command it records:
 
 - the profile directory's allocated size (`du -sk`), and how much of it is `incremental/`,
 - what changed since the previous step: whether `Cargo.lock` did, and how many `Cargo.toml`,
@@ -69,6 +71,13 @@ where the rest is. Every build of a project, plain and through cargo gc, had the
   CMake, NASM, protoc, Strawberry Perl, Ninja, Python and GStreamer (`PKG_CONFIG_PATH`) are
   from winget, with 12 build jobs, as the CLI tools' runs went on beside them.
 - `HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1`, so helix's build does not fetch tree-sitter grammars.
+- vaultwarden builds no database backend by default, so it runs `build --locked --features
+  sqlite`, as its build script says to.
+- warp's protobuf build runs `protoc`. On macOS, Homebrew's could not load its abseil library,
+  so warp had protoc 30.2 from protobuf's release (`protoc-30.2-osx-aarch_64.zip`, sha256
+  `92728c650f6cf2b6c37891ae04ef5bc2d4b5f32c5fbbd101eda623f90bb95f63`) through `PROTOC`.
+- bun is not benchmarked: its build asks Cargo only for the crates to build, ninja runs rustc
+  on each, and Cargo's target directory stays empty, so cargo gc has nothing to collect there.
 
 `bun bench/compiled.ts <work>/<project>-commits-logs` compares, step by step, the crates each
 build compiled plain and through cargo gc, from the `Compiling` lines of their logs, and fails

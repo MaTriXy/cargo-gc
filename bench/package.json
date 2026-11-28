@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "growth": "bun target-growth.ts",
+    "test": "bun test",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
