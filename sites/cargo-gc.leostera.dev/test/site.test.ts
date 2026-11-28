@@ -6,6 +6,7 @@ import {
   finalSizes,
   gib,
   largestSaving,
+  machinesOf,
   parseGrowth,
   PLATFORMS,
   platformRuns,
@@ -99,8 +100,9 @@ test('the headline saving is the largest, rounded down, and a run from another s
   });
   expect(largestSaving([run(1000, 432), run(1000, 900)])).toBe(56); // 56.8% never reads as 57%
   expect(largestSaving([])).toBe(0);
-  expect(() => platformRuns({ ...PLATFORMS[1]!, sources: [SOURCES[0]!] })).toThrow(
-    `${SOURCES[0]!.path} ran on ${mac!.runs[0]!.os}, not Linux`,
+  const first = SOURCES[0]!;
+  expect(() => platformRuns({ ...PLATFORMS[1]!, sources: [first] })).toThrow(
+    `${first.path} ran on ${parseGrowth(first.json, first.path).os}, not Linux`,
   );
 });
 
@@ -169,6 +171,16 @@ test('runs that one caption cannot describe are refused', () => {
     'other.json was run differently',
   );
   expect(() => sharedSetup([])).toThrow('no benchmark runs');
+});
+
+test('a caption with several machines says which projects ran on which', () => {
+  const base = mac!.runs[0]!;
+  const on = (project: string, machine: string, cores: number) => ({ ...base, project, machine, cores });
+  const runs = [on('a', 'M4', 12), on('b', 'Ultra', 20), on('c', 'M4', 12), on('d', 'Ultra', 20), on('e', 'M4', 12)];
+  expect(machinesOf(runs, false)).toBe('an M4 with 12 CPUs, and b and d on an Ultra with 20 CPUs');
+  expect(machinesOf(runs.slice(0, 1), false)).toBe('an M4 with 12 CPUs');
+  expect(machinesOf([on('x', 'Zen', 16)], true)).toBe('a virtual machine with 16 CPUs on an Zen');
+  expect(machinesOf([], false)).toBe('');
 });
 
 test('llms.txt tells an agent how to check, install, set up and use cargo-gc', async () => {

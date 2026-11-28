@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T12:35:59.234Z",
+  "question": "How big does debug/ get across uv's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "uv",
+    "repo": "https://github.com/astral-sh/uv",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/astral-sh/uv",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "f0f4dfd583273731e29c86427be707c899b35a9d",
+      "committedAt": "2026-11-19T11:21:22Z",
+      "subject": "Move typos to its own dependency group (#23296)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 63.140780332999995,
+        "profileBytes": 5934612480,
+        "incrementalBytes": 2337542144,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 70.51270758300001,
+        "profileBytes": 5937979392,
+        "incrementalBytes": 2340937728,
+        "units": 657
+      }
+    },
+    {
+      "step": 2,
+      "commit": "805f388e65587ca1de97be0a7f2a2c9de769847d",
+      "committedAt": "2026-11-19T15:00:55Z",
+      "subject": "Cite Minato's original description of the ISOP algorithm (#23303)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.720546459000005,
+        "profileBytes": 5854752768,
+        "incrementalBytes": 2257944576,
+        "units": 657
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.295632042000012,
+        "profileBytes": 5855805440,
+        "incrementalBytes": 2258763776,
+        "units": 657
+      }
+    },
+    {
+      "step": 3,
+      "commit": "99a766b1e1a2d674cae961cefc44c139fa57f12f",
+      "committedAt": "2026-11-19T15:15:03Z",
+      "subject": "Bump webpki-root-certs (#23302)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.796335208000006,
+        "profileBytes": 8490733568,
+        "incrementalBytes": 3970605056,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 40.14146666700003,
+        "profileBytes": 5920813056,
+        "incrementalBytes": 2324295680,
+        "units": 657
+      }
+    },
+    {
+      "step": 4,
+      "commit": "9b34eb693a4f06001ce0cb358173e590318f635b",
+      "committedAt": "2026-11-19T16:21:27Z",
+      "subject": "Update blake2 dependency from 0.11.0-rc.6 to 0.11.0 (#23294)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.5802680420000106,
+        "profileBytes": 8476610560,
+        "incrementalBytes": 3955843072,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7741231249999837,
+        "profileBytes": 5920813056,
+        "incrementalBytes": 2324295680,
+        "units": 657
+      }
+    },
+    {
+      "step": 5,
+      "commit": "c99faeeeeb8318d874007b4c48635d009838c1a0",
+      "committedAt": "2026-11-19T19:02:08Z",
+      "subject": "Report missing package entries for dependencies in `uv.lock` (#23304)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.915849916999985,
+        "profileBytes": 8604962816,
+        "incrementalBytes": 3947675648,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.704979749999998,
+        "profileBytes": 5910695936,
+        "incrementalBytes": 2314145792,
+        "units": 657
+      }
+    },
+    {
+      "step": 6,
+      "commit": "940905241df9b964a6bee36e0b88d3e8f1b93dd0",
+      "committedAt": "2026-11-20T06:59:03-05:00",
+      "subject": "Filter unreachable wheels before selecting hashes for uv.lock (#23312)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.06000179099996,
+        "profileBytes": 8668467200,
+        "incrementalBytes": 3935395840,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.198737416999997,
+        "profileBytes": 5902135296,
+        "incrementalBytes": 2305740800,
+        "units": 657
+      }
+    },
+    {
+      "step": 7,
+      "commit": "7bf2d9a3ae44f53a19eed9dcc2348492c8f9f2be",
+      "committedAt": "2026-11-20T07:17:04-05:00",
+      "subject": "Share registry wheel and sdist conversion between pylock writers (#23313)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.37592725000001,
+        "profileBytes": 9019043840,
+        "incrementalBytes": 3951632384,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 38.332720040999995,
+        "profileBytes": 5919027200,
+        "incrementalBytes": 2322788352,
+        "units": 657
+      }
+    },
+    {
+      "step": 8,
+      "commit": "08cda5007302d15679fa521f60675c9b59c1d47d",
+      "committedAt": "2026-11-20T13:14:55-06:00",
+      "subject": "Use GPT-6.2 Astra for pull request security reviews (#23327)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0599009169999627,
+        "profileBytes": 9019043840,
+        "incrementalBytes": 3951632384,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7861188750000437,
+        "profileBytes": 5919027200,
+        "incrementalBytes": 2322788352,
+        "units": 657
+      }
+    },
+    {
+      "step": 9,
+      "commit": "060b18d41122c9f6caec697f029ce9c96143984f",
+      "committedAt": "2026-11-20T19:42:15Z",
+      "subject": "Allow promotion jobs to load actions from private repositories (#23328)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.622209709000017,
+        "profileBytes": 9019043840,
+        "incrementalBytes": 3951632384,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7673568340000347,
+        "profileBytes": 5919027200,
+        "incrementalBytes": 2322788352,
+        "units": 657
+      }
+    },
+    {
+      "step": 10,
+      "commit": "a58e7cd639ef2ce0f4e6717b3e06269c3e1001ad",
+      "committedAt": "2026-11-20T19:51:55Z",
+      "subject": "Document unsafe string and Win32 pointer invariants (#23331)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.684053709,
+        "profileBytes": 8966520832,
+        "incrementalBytes": 3898765312,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.155146041999977,
+        "profileBytes": 5859917824,
+        "incrementalBytes": 2263678976,
+        "units": 657
+      }
+    },
+    {
+      "step": 11,
+      "commit": "ac154af9cfce6c0d8558fe683084831962f29d97",
+      "committedAt": "2026-11-20T15:39:25-05:00",
+      "subject": "Validate ZIP data descriptor compressed sizes against the central directory (#23332)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 16.409261207999954,
+        "profileBytes": 9236234240,
+        "incrementalBytes": 3933736960,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.281652125000022,
+        "profileBytes": 5893775360,
+        "incrementalBytes": 2297536512,
+        "units": 657
+      }
+    },
+    {
+      "step": 12,
+      "commit": "264d8b4a5e10d195d2cc2a34dffa807cfbe6298c",
+      "committedAt": "2026-11-21T12:23:51-05:00",
+      "subject": "Skip distribution selection for packages excluded from installation (#23338)",
+      "changes": {
+        "files": 7,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.162094583000055,
+        "profileBytes": 9577836544,
+        "incrementalBytes": 3952476160,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.119705541999895,
+        "profileBytes": 5910376448,
+        "incrementalBytes": 2314170368,
+        "units": 657
+      }
+    },
+    {
+      "step": 13,
+      "commit": "e773c58f5b1352e882a6b551f90cc36ecbb2b6e3",
+      "committedAt": "2026-11-23T11:32:29+01:00",
+      "subject": "Update dependency astral-sh/uv to v0.13.9 (#23341)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.3190231250000652,
+        "profileBytes": 9577836544,
+        "incrementalBytes": 3952476160,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7248995000000578,
+        "profileBytes": 5910376448,
+        "incrementalBytes": 2314170368,
+        "units": 657
+      }
+    },
+    {
+      "step": 14,
+      "commit": "f9569ee9fba683dbf0ad51df7af69b078644033e",
+      "committedAt": "2026-11-23T10:20:12-05:00",
+      "subject": "Update Rust crate axoupdater to v0.10.3 (#23343)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5482540830000071,
+        "profileBytes": 9577836544,
+        "incrementalBytes": 3952476160,
+        "units": 695
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.2946812909999863,
+        "profileBytes": 5910376448,
+        "incrementalBytes": 2314170368,
+        "units": 657
+      }
+    },
+    {
+      "step": 15,
+      "commit": "8e5faf94a06d972c749af2f1100af1d99031180d",
+      "committedAt": "2026-11-23T10:20:17-05:00",
+      "subject": "Update Rust crate crc32fast to v1.5.3 (#23344)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 35.147240332999964,
+        "profileBytes": 12752089088,
+        "incrementalBytes": 6020902912,
+        "units": 761
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 41.000105583,
+        "profileBytes": 5919752192,
+        "incrementalBytes": 2324320256,
+        "units": 657
+      }
+    },
+    {
+      "step": 16,
+      "commit": "79948d612082564ab876965c687c9b29ee46e828",
+      "committedAt": "2026-11-23T10:20:41-05:00",
+      "subject": "Update Rust crate rustls-native-certs to v0.8.5 (#23345)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.13430266699998,
+        "profileBytes": 15377256448,
+        "incrementalBytes": 7721172992,
+        "units": 799
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 27.44608158400003,
+        "profileBytes": 5923299328,
+        "incrementalBytes": 2326974464,
+        "units": 657
+      }
+    },
+    {
+      "step": 17,
+      "commit": "390db5f25e2ca97cef164ec9f0dd00115900a142",
+      "committedAt": "2026-11-23T10:20:54-05:00",
+      "subject": "Update Rust crate schemars to v1.2.3 (#23346)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 34.26282874999998,
+        "profileBytes": 18773647360,
+        "incrementalBytes": 9991458816,
+        "units": 872
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.8675335410001,
+        "profileBytes": 5928128512,
+        "incrementalBytes": 2331881472,
+        "units": 657
+      }
+    },
+    {
+      "step": 18,
+      "commit": "30df5a093fd1cc78b1c71bbc895e0cc438fd738c",
+      "committedAt": "2026-11-23T10:21:02-05:00",
+      "subject": "Update Rust crate serde_json to v1.0.154 (#23347)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.25495987499994,
+        "profileBytes": 22231277568,
+        "incrementalBytes": 12233650176,
+        "units": 968
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 42.88315450000006,
+        "profileBytes": 5931118592,
+        "incrementalBytes": 2334879744,
+        "units": 657
+      }
+    },
+    {
+      "step": 19,
+      "commit": "f055344369c9c29b52ef48b9a888fb46b552806d",
+      "committedAt": "2026-11-23T10:21:26-05:00",
+      "subject": "Update Rust crate smallvec to v1.16.4 (#23349)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 41.0588038329999,
+        "profileBytes": 25764601856,
+        "incrementalBytes": 14500929536,
+        "units": 1072
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 41.591699041999995,
+        "profileBytes": 5927251968,
+        "incrementalBytes": 2331340800,
+        "units": 657
+      }
+    },
+    {
+      "step": 20,
+      "commit": "197fb17c9cf157baeef24a678e55eac5cd535c15",
+      "committedAt": "2026-11-23T10:22:00-05:00",
+      "subject": "Update Rust crate syn to v3.0.9 (#23350)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 40.25975875000004,
+        "profileBytes": 29474791424,
+        "incrementalBytes": 16804503552,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 41.28243000000005,
+        "profileBytes": 5936971776,
+        "incrementalBytes": 2341216256,
+        "units": 657
+      }
+    },
+    {
+      "step": 21,
+      "commit": "dffb49c372aad57316b6f4d7d1bf5daf362e0bb2",
+      "committedAt": "2026-11-23T10:22:05-05:00",
+      "subject": "Update rust-lang/crates-io-auth-action action to v1.0.6 (#23351)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.6701464160000905,
+        "profileBytes": 29448765440,
+        "incrementalBytes": 16778031104,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1991004170000088,
+        "profileBytes": 5931094016,
+        "incrementalBytes": 2335338496,
+        "units": 657
+      }
+    },
+    {
+      "step": 22,
+      "commit": "4c05761108dd1bf49db01748e159701c778ea191",
+      "committedAt": "2026-11-23T10:22:10-05:00",
+      "subject": "Update Swatinem/rust-cache action to v2.9.3 (#23352)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7475672080002259,
+        "profileBytes": 29448228864,
+        "incrementalBytes": 16778031104,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.814675375000108,
+        "profileBytes": 5931094016,
+        "incrementalBytes": 2335338496,
+        "units": 657
+      }
+    },
+    {
+      "step": 23,
+      "commit": "5a96b4c11adf9b883a4d4718c10c5bfb419a911e",
+      "committedAt": "2026-11-23T10:24:51-05:00",
+      "subject": "Update astral-sh/setup-uv action to v10.4.0 (#23353)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.713202624999918,
+        "profileBytes": 29448228864,
+        "incrementalBytes": 16778031104,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.0185962499999441,
+        "profileBytes": 5928026112,
+        "incrementalBytes": 2332270592,
+        "units": 657
+      }
+    },
+    {
+      "step": 24,
+      "commit": "9f8285524047d98f3d75691954719d8a999d629e",
+      "committedAt": "2026-11-23T10:25:06-05:00",
+      "subject": "Update CodSpeedHQ/action action to v5.6.0 (#23354)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5097220419999212,
+        "profileBytes": 29448228864,
+        "incrementalBytes": 16778031104,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6921141669999342,
+        "profileBytes": 5926027264,
+        "incrementalBytes": 2330271744,
+        "units": 657
+      }
+    },
+    {
+      "step": 25,
+      "commit": "02da2476ca70fd3e115a17602db82a8fc204d2aa",
+      "committedAt": "2026-11-23T10:25:14-05:00",
+      "subject": "Update docker/login-action action to v4.7.0 (#23355)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.7947480830000714,
+        "profileBytes": 29448228864,
+        "incrementalBytes": 16778031104,
+        "units": 1227
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7751377499999944,
+        "profileBytes": 5923176448,
+        "incrementalBytes": 2327420928,
+        "units": 657
+      }
+    },
+    {
+      "step": 26,
+      "commit": "7407147cdb0626a475d99f0941017f58ad8e696b",
+      "committedAt": "2026-11-23T10:25:21-05:00",
+      "subject": "Update Rust crate tokio to v1.54.1 (#23356)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 44.92772412499995,
+        "profileBytes": 32712019968,
+        "incrementalBytes": 18930561024,
+        "units": 1324
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 49.531779165999964,
+        "profileBytes": 5702438912,
+        "incrementalBytes": 2247483392,
+        "units": 657
+      }
+    },
+    {
+      "step": 27,
+      "commit": "e4a98ba40f4d6f88b882b3a101533143c3392e7d",
+      "committedAt": "2026-11-23T10:25:26-05:00",
+      "subject": "Update Rust crate uuid to v1.29.0 (#23357)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.83536920899991,
+        "profileBytes": 33957376000,
+        "incrementalBytes": 19633672192,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.06946129200002,
+        "profileBytes": 5696552960,
+        "incrementalBytes": 2242039808,
+        "units": 657
+      }
+    },
+    {
+      "step": 28,
+      "commit": "3e18dd2ccb3339e0b0b8b8beb35a50a3f70d6256",
+      "committedAt": "2026-11-23T10:25:29-05:00",
+      "subject": "Update Vampire/setup-wsl action to v7.2.0 (#23358)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.957622999999905,
+        "profileBytes": 33938989056,
+        "incrementalBytes": 19617058816,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.3169605839999856,
+        "profileBytes": 5694107648,
+        "incrementalBytes": 2239594496,
+        "units": 657
+      }
+    },
+    {
+      "step": 29,
+      "commit": "4f3c8b7d26aba29fbeced456613e9b2b5fef9a5a",
+      "committedAt": "2026-11-23T10:27:23-05:00",
+      "subject": "Update zizmorcore/zizmor-action action to v0.8.0 (#23359)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.1134287500001956,
+        "profileBytes": 33938989056,
+        "incrementalBytes": 19617058816,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.44888679099991,
+        "profileBytes": 5693104128,
+        "incrementalBytes": 2238590976,
+        "units": 657
+      }
+    },
+    {
+      "step": 30,
+      "commit": "68a0928f1be685efa82d1cd94af578d3183c5a9d",
+      "committedAt": "2026-11-23T11:46:23-05:00",
+      "subject": "Fix unsound rkyv API (#23366)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 20.521125708000035,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.831231166000013,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 31,
+      "commit": "43e7a4e7ad7bbbec38b71adbb2257b5c7dc7b9d1",
+      "committedAt": "2026-11-23T12:39:24-05:00",
+      "subject": "Set `PYTHONSAFEPATH` on the zizmor action step (#23365)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4852818750001024,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7825617080000229,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 32,
+      "commit": "641b293334a0efd101f40f6b0f2d90c329765776",
+      "committedAt": "2026-11-23T14:39:46-05:00",
+      "subject": "Use the shared upload-r2 action for release mirrors (#23368)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.8471882909999695,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7892207919999491,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 33,
+      "commit": "6e8138bf62e3de8f73d656edb4f1bfce8ef39da6",
+      "committedAt": "2026-11-23T14:53:48-05:00",
+      "subject": "Isolate the Codex scratch directory for issue context updates (#23370)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5556154579999857,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6815535410000011,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 34,
+      "commit": "845d70d579d3b066bd004caaecfc829f371ab6c2",
+      "committedAt": "2026-11-23T14:54:26-05:00",
+      "subject": "Keep code quality reviews focused on the pull request (#23369)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.5363467500000261,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.7267709999999498,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 35,
+      "commit": "8d8406547ef54183d0ed7ad5c1fa8a11d51a0147",
+      "committedAt": "2026-11-23T15:16:23-05:00",
+      "subject": "Discard the unused Codex final message in issue context updates (#23371)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6800839169998654,
+        "profileBytes": 34008494080,
+        "incrementalBytes": 19582447616,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.9380336670000107,
+        "profileBytes": 5651087360,
+        "incrementalBytes": 2196533248,
+        "units": 657
+      }
+    },
+    {
+      "step": 36,
+      "commit": "edbc2c4b9f781e01774595c9d108acce80b414f1",
+      "committedAt": "2026-11-23T15:20:30-06:00",
+      "subject": "Sync latest Python releases, update to 20261123 python-build-standalone release (#23240)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 32.56552037500008,
+        "profileBytes": 34005200896,
+        "incrementalBytes": 19576528896,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.29220262500015,
+        "profileBytes": 5640253440,
+        "incrementalBytes": 2185654272,
+        "units": 657
+      }
+    },
+    {
+      "step": 37,
+      "commit": "b8f35164fd418a9314003d32c73ac8a3b89f4a9d",
+      "committedAt": "2026-11-23T22:31:13+01:00",
+      "subject": "Parse wheel variant dependency markers (#23257)",
+      "changes": {
+        "files": 28,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.036989791999805,
+        "profileBytes": 34590556160,
+        "incrementalBytes": 19633131520,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.01538137500011,
+        "profileBytes": 5719224320,
+        "incrementalBytes": 2257260544,
+        "units": 657
+      }
+    },
+    {
+      "step": 38,
+      "commit": "d99121a2e246065c28661dc58da9233b0abbd479",
+      "committedAt": "2026-11-23T22:43:15+01:00",
+      "subject": "Revert \"Parse wheel variant dependency markers\" (#23373)",
+      "changes": {
+        "files": 28,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 43.30948208300001,
+        "profileBytes": 35111772160,
+        "incrementalBytes": 19638403072,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 43.22369416699978,
+        "profileBytes": 5718331392,
+        "incrementalBytes": 2263752704,
+        "units": 657
+      }
+    },
+    {
+      "step": 39,
+      "commit": "3a06e41828bee124557ed63fa47c384711c63e28",
+      "committedAt": "2026-11-24T11:08:00+01:00",
+      "subject": "Update Rust crate criterion to v6 (#23360)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.5754775830002037,
+        "profileBytes": 35097575424,
+        "incrementalBytes": 19624554496,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1857746250000782,
+        "profileBytes": 5718331392,
+        "incrementalBytes": 2263752704,
+        "units": 657
+      }
+    },
+    {
+      "step": 40,
+      "commit": "1e386a0864f0aefed2aed183e65ddc3191092b4f",
+      "committedAt": "2026-11-24T11:19:28Z",
+      "subject": "Revert \"Update CodSpeedHQ/action action to v5.6.0 (#23354)\" (#23377)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 0.6393357919999398,
+        "profileBytes": 35095298048,
+        "incrementalBytes": 19620052992,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 0.6768105409999844,
+        "profileBytes": 5718331392,
+        "incrementalBytes": 2263752704,
+        "units": 657
+      }
+    },
+    {
+      "step": 41,
+      "commit": "58b25cf897b0e0e4a2f6c1c7b9e144a7ea1adda6",
+      "committedAt": "2026-11-24T15:46:29+01:00",
+      "subject": "Reuse the parsed TOML for lockfile version errors (#23318)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.214027666999957,
+        "profileBytes": 35277647872,
+        "incrementalBytes": 19624448000,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.02440633399994,
+        "profileBytes": 5713022976,
+        "incrementalBytes": 2258337792,
+        "units": 657
+      }
+    },
+    {
+      "step": 42,
+      "commit": "e4b338e08edc103f41bad58dd462ee2e1835fe3a",
+      "committedAt": "2026-11-24T11:28:01-05:00",
+      "subject": "Add a zizmor ignore (#23391)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.0967741249999963,
+        "profileBytes": 35277647872,
+        "incrementalBytes": 19624448000,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.1841092499999795,
+        "profileBytes": 5713022976,
+        "incrementalBytes": 2258337792,
+        "units": 657
+      }
+    },
+    {
+      "step": 43,
+      "commit": "1b5a6bf4c35bae0d2cecfe513e0124af58449fc3",
+      "committedAt": "2026-11-24T16:35:02Z",
+      "subject": "Deduplicate root requirement handling (#23393)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.839513000000036,
+        "profileBytes": 35309142016,
+        "incrementalBytes": 19599736832,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 14.091274291999872,
+        "profileBytes": 5695569920,
+        "incrementalBytes": 2240876544,
+        "units": 657
+      }
+    },
+    {
+      "step": 44,
+      "commit": "a46b3db9c9a9c87081793a22a399a2f2ae76d3ce",
+      "committedAt": "2026-11-24T17:45:35+01:00",
+      "subject": "Ignore pins with unsatisfiable markers in `uv pip compile --universal` (#23394)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 14.518017125000013,
+        "profileBytes": 35292246016,
+        "incrementalBytes": 19581980672,
+        "units": 1338
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.687295750000048,
+        "profileBytes": 5672177664,
+        "incrementalBytes": 2217484288,
+        "units": 657
+      }
+    },
+    {
+      "step": 45,
+      "commit": "a1d8663dd4cb7eccf73681d146515fa54aedbaf1",
+      "committedAt": "2026-11-24T16:55:48Z",
+      "subject": "zip: reject conflicting compression methods (#23392)",
+      "changes": {
+        "files": 5,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.684210959000048,
+        "profileBytes": 38022975488,
+        "incrementalBytes": 21373972480,
+        "units": 1383
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 34.979544041000075,
+        "profileBytes": 5706887168,
+        "incrementalBytes": 2251739136,
+        "units": 657
+      }
+    },
+    {
+      "step": 46,
+      "commit": "da44f83741f1f1c5b38ceda45c5d0fbc50a1db9a",
+      "committedAt": "2026-11-24T12:24:32-05:00",
+      "subject": "Validate locked dependency versions (#23238)",
+      "changes": {
+        "files": 11,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.882118292000145,
+        "profileBytes": 38210785280,
+        "incrementalBytes": 21361500160,
+        "units": 1383
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.30092491699988,
+        "profileBytes": 5721702400,
+        "incrementalBytes": 2259329024,
+        "units": 657
+      }
+    },
+    {
+      "step": 47,
+      "commit": "04136f18366d15210f3d79d4432f93a85ec39705",
+      "committedAt": "2026-11-24T17:25:33Z",
+      "subject": "Use gpt-6-astra for PR code quality reviews (#23395)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.365594541999977,
+        "profileBytes": 38209941504,
+        "incrementalBytes": 21361500160,
+        "units": 1383
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 1.030891416999977,
+        "profileBytes": 5721702400,
+        "incrementalBytes": 2259329024,
+        "units": 657
+      }
+    },
+    {
+      "step": 48,
+      "commit": "eb03cc21cf3f7e237bcf3e874444a9b0ba5bf04b",
+      "committedAt": "2026-11-24T19:40:49Z",
+      "subject": "Sync latest Python releases (#23397)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 17.930680333999916,
+        "profileBytes": 38180573184,
+        "incrementalBytes": 21329506304,
+        "units": 1383
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 18.55862541599991,
+        "profileBytes": 5673689088,
+        "incrementalBytes": 2211270656,
+        "units": 657
+      }
+    },
+    {
+      "step": 49,
+      "commit": "e3e7c1eacb980339352a5ad69affcd3b6c206c92",
+      "committedAt": "2026-11-24T20:23:57Z",
+      "subject": "Bump version to 0.13.10 (#23398)",
+      "changes": {
+        "files": 175,
+        "lockfile": true,
+        "manifests": 91
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.5814832909999,
+        "profileBytes": 41505853440,
+        "incrementalBytes": 23583268864,
+        "units": 1484
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 42.25717308300012,
+        "profileBytes": 5726384128,
+        "incrementalBytes": 2264559616,
+        "units": 657
+      }
+    },
+    {
+      "step": 50,
+      "commit": "9bf01bef71c76643290ca17635970076fab1bd0d",
+      "committedAt": "2026-11-26T10:13:32+01:00",
+      "subject": "Add the Python 3.15 hardened Docker image (#23407)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 1.4156397909999359,
+        "profileBytes": 41487810560,
+        "incrementalBytes": 23565225984,
+        "units": 1484
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.1009100420000033,
+        "profileBytes": 5726384128,
+        "incrementalBytes": 2264559616,
+        "units": 657
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

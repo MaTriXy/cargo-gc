@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 3,
+  "generatedAt": "2026-11-28T11:56:17.645Z",
+  "question": "How big does debug/ get across tauri's last 50 commits, built one after another, with plain Cargo and with cargo gc?",
+  "config": {
+    "name": "tauri",
+    "repo": "https://github.com/tauri-apps/tauri",
+    "dir": ".",
+    "commits": "all",
+    "steps": 50,
+    "command": [
+      "build",
+      "--locked"
+    ],
+    "profile": "debug",
+    "keep": 8,
+    "cargo": "cargo",
+    "cargoGc": "target/release/cargo-gc",
+    "work": "/tmp/cargo-gc-bench",
+    "minFreeBytes": 10737418240
+  },
+  "provenance": {
+    "cargoGc": {
+      "version": "cargo-gc 0.1.0",
+      "commit": "91444fd32be14857c8bd09bc9673163fa8ffb6d4",
+      "dirty": false
+    },
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "machine": {
+      "model": "Mac13,2",
+      "cpu": "Apple M1 Ultra",
+      "cores": 20,
+      "memoryBytes": 137438953472,
+      "os": "darwin 25.5.0 arm64"
+    },
+    "project": {
+      "repo": "https://github.com/tauri-apps/tauri",
+      "commits": 50
+    }
+  },
+  "notes": [
+    "Each step checks out the next of the project's last 50 commits on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.",
+    "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
+    "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
+    "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
+    "cargo gc keeps artifacts for 8 generations after their last use (CARGO_GC_KEEP)."
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "commit": "a74f9c4dcd56c4580dba814b8d8a3b6ae629f225",
+      "committedAt": "2026-11-19T11:34:56+08:00",
+      "subject": "chore(deps): update dependency @types/node to v26 (#16582)",
+      "changes": null,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 53.668603416,
+        "profileBytes": 8511197184,
+        "incrementalBytes": 1804128256,
+        "units": 917
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 58.73052629199999,
+        "profileBytes": 8511684608,
+        "incrementalBytes": 1803468800,
+        "units": 917
+      }
+    },
+    {
+      "step": 2,
+      "commit": "0875cb0740156014eba8325597ee2a9a27f7b916",
+      "committedAt": "2026-11-19T12:09:42+08:00",
+      "subject": "feat(nsis): add Polish translation (#16384)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.6118239160000085,
+        "profileBytes": 8482312192,
+        "incrementalBytes": 1774399488,
+        "units": 917
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.397654458999997,
+        "profileBytes": 8492822528,
+        "incrementalBytes": 1784557568,
+        "units": 917
+      }
+    },
+    {
+      "step": 3,
+      "commit": "61a3537e040f1f5feb59a3892f061cef545da2c8",
+      "committedAt": "2026-11-19T12:53:23+08:00",
+      "subject": "feat(webview): expose browser_accelerator_keys (#16397)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.535965541999992,
+        "profileBytes": 9266049024,
+        "incrementalBytes": 1791434752,
+        "units": 917
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 24.802576291999983,
+        "profileBytes": 8501641216,
+        "incrementalBytes": 1793118208,
+        "units": 917
+      }
+    },
+    {
+      "step": 4,
+      "commit": "094feea1279f1bf362e81bafe9a8c978fc707d0d",
+      "committedAt": "2026-11-19T16:54:10+08:00",
+      "subject": "chore(deps): update dependency appium to v4 (#16585)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.1573429169999727,
+        "profileBytes": 9252442112,
+        "incrementalBytes": 1777868800,
+        "units": 917
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.60354916699999,
+        "profileBytes": 8488837120,
+        "incrementalBytes": 1780314112,
+        "units": 917
+      }
+    },
+    {
+      "step": 5,
+      "commit": "a59522ed372da40f8a679fae22ced04a7b594215",
+      "committedAt": "2026-11-19T17:47:11+08:00",
+      "subject": "chore(deps): update rust crate json-patch to v5 (#16591)",
+      "changes": {
+        "files": 5,
+        "lockfile": true,
+        "manifests": 4
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 29.923256541999987,
+        "profileBytes": 12892553216,
+        "incrementalBytes": 3527204864,
+        "units": 969
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 39.00100629200001,
+        "profileBytes": 8513953792,
+        "incrementalBytes": 1808584704,
+        "units": 917
+      }
+    },
+    {
+      "step": 6,
+      "commit": "f4194be6cad0effcad92185a82e8c594450d20d3",
+      "committedAt": "2026-11-19T06:50:17-03:00",
+      "subject": "fix(bundler): pass deep link URLs through the Linux desktop entry Exec line (#15929)",
+      "changes": {
+        "files": 6,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 30.102643541999978,
+        "profileBytes": 12873256960,
+        "incrementalBytes": 3478835200,
+        "units": 969
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.506396917000007,
+        "profileBytes": 8476475392,
+        "incrementalBytes": 1770909696,
+        "units": 917
+      }
+    },
+    {
+      "step": 7,
+      "commit": "89bb3c82f5ae93322c6ef05252a6ebf5b348be04",
+      "committedAt": "2026-11-19T06:53:28-03:00",
+      "subject": "feat(tray): add `autosave_name` (#16179)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.613527208000015,
+        "profileBytes": 13659918336,
+        "incrementalBytes": 3512119296,
+        "units": 969
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 29.724469416999955,
+        "profileBytes": 8509890560,
+        "incrementalBytes": 1804050432,
+        "units": 917
+      }
+    },
+    {
+      "step": 8,
+      "commit": "1c8ab0375edcffaac0a9492d554a17e9807624a9",
+      "committedAt": "2026-11-19T09:23:11-03:00",
+      "subject": "feat(menu): support native icons on Windows and Linux (#16181)",
+      "changes": {
+        "files": 12,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.949500291000004,
+        "profileBytes": 13744041984,
+        "incrementalBytes": 3492982784,
+        "units": 969
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.624476457999961,
+        "profileBytes": 8497541120,
+        "incrementalBytes": 1791201280,
+        "units": 917
+      }
+    },
+    {
+      "step": 9,
+      "commit": "207c9e0dcf4c6135a7d5a55cb066b5a749ba509c",
+      "committedAt": "2026-11-19T09:44:11-03:00",
+      "subject": "chore(deps): update rust crate rsa to 0.10 (#16578)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 36.57812841599999,
+        "profileBytes": 17560383488,
+        "incrementalBytes": 4920250368,
+        "units": 1074
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.02454812499997,
+        "profileBytes": 12317470720,
+        "incrementalBytes": 3222994944,
+        "units": 1022
+      }
+    },
+    {
+      "step": 10,
+      "commit": "7cfa2168c81ad0c15c1f4e5fcd4b4eae1ad9ac74",
+      "committedAt": "2026-11-20T14:56:58+08:00",
+      "subject": "Update Italian language for NSIS (#16596)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.042796083000023,
+        "profileBytes": 17532317696,
+        "incrementalBytes": 4891582464,
+        "units": 1074
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.031307709000015,
+        "profileBytes": 12281548800,
+        "incrementalBytes": 3187421184,
+        "units": 1022
+      }
+    },
+    {
+      "step": 11,
+      "commit": "c3507cb9ea8f14ac1fa83e3f7148273ea1c2e3af",
+      "committedAt": "2026-11-20T14:58:13+08:00",
+      "subject": "chore(deps): update rust crate dom_query to 0.30 (#16601)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 37.2993945,
+        "profileBytes": 21193351168,
+        "incrementalBytes": 6640422912,
+        "units": 1124
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 30.116719957999944,
+        "profileBytes": 15940956160,
+        "incrementalBytes": 4934705152,
+        "units": 1072
+      }
+    },
+    {
+      "step": 12,
+      "commit": "9bc364d8bfec2abd377268fb408e94d3c711cc19",
+      "committedAt": "2026-11-20T15:48:14+08:00",
+      "subject": "chore(deps): update rust crate phf to 0.14 (#16603)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 49.51357270799996,
+        "profileBytes": 24873041920,
+        "incrementalBytes": 8352460800,
+        "units": 1180
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 52.22712162499991,
+        "profileBytes": 19623383040,
+        "incrementalBytes": 6649487360,
+        "units": 1128
+      }
+    },
+    {
+      "step": 13,
+      "commit": "a6db6ad82e531d576d5ae24fdf523b6c870e2578",
+      "committedAt": "2026-11-20T16:44:34+08:00",
+      "subject": "chore(deps): update rust crate icns to 0.2 (#16604)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 25.84273945900006,
+        "profileBytes": 25710919680,
+        "incrementalBytes": 8694931456,
+        "units": 1185
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 25.140905957999987,
+        "profileBytes": 17036075008,
+        "incrementalBytes": 5556092928,
+        "units": 1115
+      }
+    },
+    {
+      "step": 14,
+      "commit": "bf10f005ef6a7021f05e010927d57973784d7e7a",
+      "committedAt": "2026-11-21T00:36:13+08:00",
+      "subject": "perf(core): reduce allocations on the event emit path (#16556)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 11.500619249999989,
+        "profileBytes": 25865748480,
+        "incrementalBytes": 8697446400,
+        "units": 1185
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 8.11097887500003,
+        "profileBytes": 17038237696,
+        "incrementalBytes": 5556396032,
+        "units": 1115
+      }
+    },
+    {
+      "step": 15,
+      "commit": "056b3988c32a6261caaa36203285fc2e85da6c10",
+      "committedAt": "2026-11-21T16:28:27+02:00",
+      "subject": "chore(bundler): update nsis_tauri_utils to 0.6.1 (#16606)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.229671166000073,
+        "profileBytes": 25854631936,
+        "incrementalBytes": 8685494272,
+        "units": 1185
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 6.436190540999989,
+        "profileBytes": 17023799296,
+        "incrementalBytes": 5541916672,
+        "units": 1115
+      }
+    },
+    {
+      "step": 16,
+      "commit": "c51c182d8d58b4e79a76758c6be876585e4c5987",
+      "committedAt": "2026-11-21T16:23:51+01:00",
+      "subject": "docs(security): add note about repo for plugin reports (#16607)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.31512416700006,
+        "profileBytes": 25853681664,
+        "incrementalBytes": 8684544000,
+        "units": 1185
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.5500325840000295,
+        "profileBytes": 17022849024,
+        "incrementalBytes": 5540966400,
+        "units": 1115
+      }
+    },
+    {
+      "step": 17,
+      "commit": "a96b517ceba6059a1aaddd8b1dd69dba041370e5",
+      "committedAt": "2026-11-22T23:29:53+08:00",
+      "subject": "docs(api): pass the required argument in two Window examples (#16614)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 2.7951334999999964,
+        "profileBytes": 25853665280,
+        "incrementalBytes": 8684527616,
+        "units": 1185
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.6556930410000494,
+        "profileBytes": 17020084224,
+        "incrementalBytes": 5538201600,
+        "units": 1115
+      }
+    },
+    {
+      "step": 18,
+      "commit": "e6281849e559cc0ba76435f264d6a03801f3e5b8",
+      "committedAt": "2026-11-23T11:37:33+08:00",
+      "subject": "chore(deps): update dependency appium-xcuitest-driver to ^13.2.0 (#16619)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 38.68250570800004,
+        "profileBytes": 29622972416,
+        "incrementalBytes": 10455433216,
+        "units": 1248
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 35.62674487499997,
+        "profileBytes": 9300516864,
+        "incrementalBytes": 1848930304,
+        "units": 996
+      }
+    },
+    {
+      "step": 19,
+      "commit": "ba1ad954b9a0089122c55c0b35a21ca588e8470d",
+      "committedAt": "2026-11-23T09:11:19+01:00",
+      "subject": "chore(deps): remove 2 advisory ignore entries that no longer match Cargo.lock (#16623)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 5.553795958000002,
+        "profileBytes": 29591298048,
+        "incrementalBytes": 10423410688,
+        "units": 1248
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.702278708999977,
+        "profileBytes": 9289932800,
+        "incrementalBytes": 1838346240,
+        "units": 996
+      }
+    },
+    {
+      "step": 20,
+      "commit": "66937ed5723b30397ba48a7ecb8a0db35f450272",
+      "committedAt": "2026-11-23T09:42:57+01:00",
+      "subject": "chore(deps): update hyper and futures-util, removes pin-utils (lockfile-only) (#16625)",
+      "changes": {
+        "files": 1,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.96018724999996,
+        "profileBytes": 30595493888,
+        "incrementalBytes": 10706083840,
+        "units": 1294
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 23.92245074999996,
+        "profileBytes": 9268789248,
+        "incrementalBytes": 1828737024,
+        "units": 994
+      }
+    },
+    {
+      "step": 21,
+      "commit": "931fe99270661a74b2072b474bac9f250ca4ad18",
+      "committedAt": "2026-11-23T17:23:52+08:00",
+      "subject": "chore(deps): update rust crate cargo-mobile2 to 0.23.0 (#16626)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 28.939450375000014,
+        "profileBytes": 31401701376,
+        "incrementalBytes": 10996318208,
+        "units": 1300
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 22.00554674999998,
+        "profileBytes": 9142845440,
+        "incrementalBytes": 1787043840,
+        "units": 991
+      }
+    },
+    {
+      "step": 22,
+      "commit": "b820b8e357d19687177e280219fdf80e6928a5f0",
+      "committedAt": "2026-11-23T19:52:32+08:00",
+      "subject": "chore(deps): update dependency appium-xcuitest-driver to ^13.3.0 (#16624)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.692554125000026,
+        "profileBytes": 33356079104,
+        "incrementalBytes": 11967557632,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 26.997757083999925,
+        "profileBytes": 8626167808,
+        "incrementalBytes": 1796026368,
+        "units": 932
+      }
+    },
+    {
+      "step": 23,
+      "commit": "003fcd99e0fa588015031a017d7128f7d22b9219",
+      "committedAt": "2026-11-23T21:20:16+08:00",
+      "subject": "chore: update android template AGP to 9.5.2 (#16631)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 7.78598904200003,
+        "profileBytes": 33336967168,
+        "incrementalBytes": 11948785664,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.103293499999912,
+        "profileBytes": 8608727040,
+        "incrementalBytes": 1778544640,
+        "units": 932
+      }
+    },
+    {
+      "step": 24,
+      "commit": "76089d817f818377288241ba5044df1437809333",
+      "committedAt": "2026-11-23T16:07:14+02:00",
+      "subject": "fix: `on_menu_event` handler being kept forever (#16620)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.43914066600008,
+        "profileBytes": 33387671552,
+        "incrementalBytes": 11942866944,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.949932541999965,
+        "profileBytes": 8604717056,
+        "incrementalBytes": 1774133248,
+        "units": 932
+      }
+    },
+    {
+      "step": 25,
+      "commit": "ec0007903beef8bd0848fa4fea58dba525666736",
+      "committedAt": "2026-11-23T16:10:06+02:00",
+      "subject": "feat: add handler method on menu item builders (#9380)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.774082666000119,
+        "profileBytes": 33998577664,
+        "incrementalBytes": 11967180800,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 15.20376291699987,
+        "profileBytes": 8638562304,
+        "incrementalBytes": 1796624384,
+        "units": 932
+      }
+    },
+    {
+      "step": 26,
+      "commit": "84af754a644920c333c365184d9aa31d688fd055",
+      "committedAt": "2026-11-24T12:17:18+08:00",
+      "subject": "fix: keep tao window_target in main thread (#15411)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.04009300000011,
+        "profileBytes": 34609885184,
+        "incrementalBytes": 11965874176,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 19.800841917000014,
+        "profileBytes": 8643420160,
+        "incrementalBytes": 1794035712,
+        "units": 932
+      }
+    },
+    {
+      "step": 27,
+      "commit": "3376e61fa85ca9b37e78cbf5c9610ac3be1920b3",
+      "committedAt": "2026-11-24T15:42:37+01:00",
+      "subject": "fix: load the app at tauri://localhost/ with a trailing slash (#16638)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 6.481604541999986,
+        "profileBytes": 34598088704,
+        "incrementalBytes": 11946184704,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 7.321188500000164,
+        "profileBytes": 8625184768,
+        "incrementalBytes": 1775800320,
+        "units": 932
+      }
+    },
+    {
+      "step": 28,
+      "commit": "67fbb3d21fc9e885995dc5cd56caaaf723713a65",
+      "committedAt": "2026-11-25T14:27:15+01:00",
+      "subject": "fix(cli): fall back to the npm CLI entry script when no package manager is detected (#16630)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.769792833000189,
+        "profileBytes": 34691059712,
+        "incrementalBytes": 11960119296,
+        "units": 1317
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 9.593451208000072,
+        "profileBytes": 8640983040,
+        "incrementalBytes": 1790066688,
+        "units": 932
+      }
+    },
+    {
+      "step": 29,
+      "commit": "8cbd4f2001a40ee84c444fa94f3eca8f7d48b174",
+      "committedAt": "2026-11-25T10:35:49-03:00",
+      "subject": "chore(deps): update gtk crates to 0.19 (#16170)",
+      "changes": {
+        "files": 36,
+        "lockfile": true,
+        "manifests": 15
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 26.06293791600014,
+        "profileBytes": 36931010560,
+        "incrementalBytes": 12982882304,
+        "units": 1345
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 32.56601704200008,
+        "profileBytes": 8832327680,
+        "incrementalBytes": 1812168704,
+        "units": 936
+      }
+    },
+    {
+      "step": 30,
+      "commit": "740a270c6cc1c302a547e5207edd97fffeb35353",
+      "committedAt": "2026-11-25T10:57:26-03:00",
+      "subject": "feat(core): added WindowConfig::on_new_window, closes #14263 (#14289)",
+      "changes": {
+        "files": 20,
+        "lockfile": false,
+        "manifests": 4
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.304260708000044,
+        "profileBytes": 37836042240,
+        "incrementalBytes": 12997267456,
+        "units": 1345
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 37.797286833000136,
+        "profileBytes": 8860549120,
+        "incrementalBytes": 1831673856,
+        "units": 936
+      }
+    },
+    {
+      "step": 31,
+      "commit": "4863d2d74de8b645478c14fe665fe00ae566cf23",
+      "committedAt": "2026-11-25T12:59:05-03:00",
+      "subject": "fix(cli): do not require a simulator runtime for iOS device builds (#16565)",
+      "changes": {
+        "files": 8,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 15.839342542000114,
+        "profileBytes": 37913493504,
+        "incrementalBytes": 12980363264,
+        "units": 1345
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.006245957999957,
+        "profileBytes": 8843464704,
+        "incrementalBytes": 1814163456,
+        "units": 936
+      }
+    },
+    {
+      "step": 32,
+      "commit": "7d4c45824ce19c1387287c4a51596eca751880f0",
+      "committedAt": "2026-11-25T17:32:32+01:00",
+      "subject": "feat(tray-icon): add linux-ksni feature for tray icons on Linux (#16385)",
+      "changes": {
+        "files": 5,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 21.289388207999988,
+        "profileBytes": 39604879360,
+        "incrementalBytes": 13398904832,
+        "units": 1370
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 37.28657320800004,
+        "profileBytes": 8783704064,
+        "incrementalBytes": 1853104128,
+        "units": 929
+      }
+    },
+    {
+      "step": 33,
+      "commit": "81a4305161acaf94e8ec76c0d8298d5fd0b6157f",
+      "committedAt": "2026-11-25T15:14:18-03:00",
+      "subject": "chore: remove unused deps (#16650)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 2
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.5801826249999,
+        "profileBytes": 41928855552,
+        "incrementalBytes": 14462902272,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 28.714041291999862,
+        "profileBytes": 11112402944,
+        "incrementalBytes": 2921930752,
+        "units": 956
+      }
+    },
+    {
+      "step": 34,
+      "commit": "ab4d547dc1afac2b988df37377a45bfa066502f6",
+      "committedAt": "2026-11-25T15:25:17-03:00",
+      "subject": "feat(core): support set_badge_count on iOS (#16652)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 12.346647208999842,
+        "profileBytes": 41992118272,
+        "incrementalBytes": 14445998080,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.848627332999836,
+        "profileBytes": 11097260032,
+        "incrementalBytes": 2906673152,
+        "units": 956
+      }
+    },
+    {
+      "step": 35,
+      "commit": "d094c3a242300a09d708de3c2b7c4b41c7f5dda4",
+      "committedAt": "2026-11-25T15:25:45-03:00",
+      "subject": "fix(cli): android dev on Android 17+ (missing local network permission) (#16651)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 19.202550541999983,
+        "profileBytes": 42068516864,
+        "incrementalBytes": 14454169600,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.673255458000115,
+        "profileBytes": 11104829440,
+        "incrementalBytes": 2913366016,
+        "units": 956
+      }
+    },
+    {
+      "step": 36,
+      "commit": "8627ddca9bba4c03e8ea0d4fbbeeb23a559a071a",
+      "committedAt": "2026-11-25T16:44:18-03:00",
+      "subject": "fix(linux): place child webviews at their bounds and size them from their room (fix #10420) (#16507)",
+      "changes": {
+        "files": 4,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 18.813823709000136,
+        "profileBytes": 42692902912,
+        "incrementalBytes": 14472257536,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 16.146946791999973,
+        "profileBytes": 11121639424,
+        "incrementalBytes": 2929766400,
+        "units": 956
+      }
+    },
+    {
+      "step": 37,
+      "commit": "df7c8a8a13943219f636f4487b9cfc903c0fdf8e",
+      "committedAt": "2026-11-25T16:44:47-03:00",
+      "subject": "feat(android): add `RunEvent::ActivityRequested` (#16647)",
+      "changes": {
+        "files": 9,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 13.640607125000097,
+        "profileBytes": 43279986688,
+        "incrementalBytes": 14469087232,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 20.440574500000103,
+        "profileBytes": 11120025600,
+        "incrementalBytes": 2928144384,
+        "units": 956
+      }
+    },
+    {
+      "step": 38,
+      "commit": "89caf00bd46c19564b7cb62688a8f3120e9e24e8",
+      "committedAt": "2026-11-25T17:00:37-03:00",
+      "subject": "feat(android): add app.androidTauriProtocolHostname for a custom https origin (#16220)",
+      "changes": {
+        "files": 14,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 101,
+        "seconds": 0.1750962499999441,
+        "profileBytes": 43279986688,
+        "incrementalBytes": 14469087232,
+        "units": 1398
+      },
+      "gc": {
+        "exitCode": 101,
+        "seconds": 0.24304595800000242,
+        "profileBytes": 11120025600,
+        "incrementalBytes": 2928144384,
+        "units": 956
+      }
+    },
+    {
+      "step": 39,
+      "commit": "d096768c155f4540921a309c32df8e2972feb26c",
+      "committedAt": "2026-11-26T15:21:07+08:00",
+      "subject": "chore(deps): bump oxc crates to v0.126 (#16654)",
+      "changes": {
+        "files": 2,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 42.37823945900006,
+        "profileBytes": 47705788416,
+        "incrementalBytes": 16338210816,
+        "units": 1498
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 33.65694783299998,
+        "profileBytes": 13362905088,
+        "incrementalBytes": 3493601280,
+        "units": 1027
+      }
+    },
+    {
+      "step": 40,
+      "commit": "9c98b8a390f2a6ae78c3a2a54592db941a1ec40f",
+      "committedAt": "2026-11-26T16:01:59+08:00",
+      "subject": "ci: retry pushing benchmark results 3 times (#16655)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.6298920839999336,
+        "profileBytes": 47694942208,
+        "incrementalBytes": 16327528448,
+        "units": 1498
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 3.5574232499999927,
+        "profileBytes": 13349875712,
+        "incrementalBytes": 3480571904,
+        "units": 1027
+      }
+    },
+    {
+      "step": 41,
+      "commit": "c868ce68f78d1a471bc1810b0ac7d13e956099b3",
+      "committedAt": "2026-11-26T17:18:02+08:00",
+      "subject": "refactor: use `with_added_extension` (#16656)",
+      "changes": {
+        "files": 5,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 10.737577458999818,
+        "profileBytes": 47738671104,
+        "incrementalBytes": 16301281280,
+        "units": 1498
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 10.816796417000004,
+        "profileBytes": 13339873280,
+        "incrementalBytes": 3469594624,
+        "units": 1027
+      }
+    },
+    {
+      "step": 42,
+      "commit": "1f7318df1a8b0ad7d5e4d8efe20921153122a929",
+      "committedAt": "2026-11-26T20:06:49+08:00",
+      "subject": "chore(deps): update dependency appium-uiautomator2-driver to v10 (#16627)",
+      "changes": {
+        "files": 4,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 22.5863346249999,
+        "profileBytes": 49765281792,
+        "incrementalBytes": 17317257216,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 17.86575816699979,
+        "profileBytes": 13335158784,
+        "incrementalBytes": 3466285056,
+        "units": 1027
+      }
+    },
+    {
+      "step": 43,
+      "commit": "ecab48cc1da495e49bdbfe6f07909c1a4a701728",
+      "committedAt": "2026-11-26T13:08:44-03:00",
+      "subject": "feat: add external bin (sidecar) path resolver (#16265)",
+      "changes": {
+        "files": 10,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 24.012533165999923,
+        "profileBytes": 50175225856,
+        "incrementalBytes": 17305833472,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 21.84687458400009,
+        "profileBytes": 13321449472,
+        "incrementalBytes": 3452055552,
+        "units": 1027
+      }
+    },
+    {
+      "step": 44,
+      "commit": "ffe0b2167c95d189d32a05b311a0a9478d9e6d82",
+      "committedAt": "2026-11-27T05:27:12+02:00",
+      "subject": "update env vars (#16659)",
+      "changes": {
+        "files": 1,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.387902541999938,
+        "profileBytes": 50169929728,
+        "incrementalBytes": 17300537344,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 5.24564754200005,
+        "profileBytes": 13317926912,
+        "incrementalBytes": 3448532992,
+        "units": 1027
+      }
+    },
+    {
+      "step": 45,
+      "commit": "954cb9739a008165f94581710812bf615f6ec67d",
+      "committedAt": "2026-11-27T12:53:57-03:00",
+      "subject": "chore(deps): update dependency rollup to v4.68.8 (#16594)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 4.632977749999846,
+        "profileBytes": 50168901632,
+        "incrementalBytes": 17300553728,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 4.187490832999814,
+        "profileBytes": 13318057984,
+        "incrementalBytes": 3448664064,
+        "units": 1027
+      }
+    },
+    {
+      "step": 46,
+      "commit": "8a1d3927023e0fcf834e9a129569486affbee5a9",
+      "committedAt": "2026-11-27T12:54:17-03:00",
+      "subject": "chore(deps): update appium packages (#16632)",
+      "changes": {
+        "files": 2,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 3.3351272909999823,
+        "profileBytes": 50165833728,
+        "incrementalBytes": 17297485824,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 2.663390124999918,
+        "profileBytes": 13316984832,
+        "incrementalBytes": 3447590912,
+        "units": 1027
+      }
+    },
+    {
+      "step": 47,
+      "commit": "b86c2905211a63aeb2a8fddfebaefaf76d8dc797",
+      "committedAt": "2026-11-27T14:14:04-03:00",
+      "subject": "fix: keep dots in file names when adding extensions (#16665)",
+      "changes": {
+        "files": 3,
+        "lockfile": false,
+        "manifests": 0
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 9.535064500000095,
+        "profileBytes": 50172268544,
+        "incrementalBytes": 17288454144,
+        "units": 1513
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 11.014584666000214,
+        "profileBytes": 13311143936,
+        "incrementalBytes": 3441750016,
+        "units": 1027
+      }
+    },
+    {
+      "step": 48,
+      "commit": "a9ca3f3b40e1b6708467cea3ae612249f132fe32",
+      "committedAt": "2026-11-27T14:18:49-03:00",
+      "subject": "chore(deps): update rust crate aes-gcm to 0.11 (#15633)",
+      "changes": {
+        "files": 3,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 31.872612874999874,
+        "profileBytes": 54086746112,
+        "incrementalBytes": 19154980864,
+        "units": 1608
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 36.489286916999845,
+        "profileBytes": 17195155456,
+        "incrementalBytes": 5275918336,
+        "units": 1118
+      }
+    },
+    {
+      "step": 49,
+      "commit": "74ff201f661a6b29ee95562d00cb0a0dece9eb8d",
+      "committedAt": "2026-11-27T14:21:55-03:00",
+      "subject": "feat(bundler): Adding Gstreamer plugin to Linux bundler (#15965)",
+      "changes": {
+        "files": 28,
+        "lockfile": true,
+        "manifests": 1
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 23.03823116700002,
+        "profileBytes": 55105503232,
+        "incrementalBytes": 19280220160,
+        "units": 1610
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 31.67982170800003,
+        "profileBytes": 18161606656,
+        "incrementalBytes": 5405609984,
+        "units": 1120
+      }
+    },
+    {
+      "step": 50,
+      "commit": "fa3ee9f3994658b4c3553fbae2a992ea2ee8fe30",
+      "committedAt": "2026-11-28T08:02:28-03:00",
+      "subject": "apply version updates (#16570)",
+      "changes": {
+        "files": 96,
+        "lockfile": true,
+        "manifests": 13
+      },
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "plain": {
+        "exitCode": 0,
+        "seconds": 33.62800283300015,
+        "profileBytes": 58937954304,
+        "incrementalBytes": 21109837824,
+        "units": 1670
+      },
+      "gc": {
+        "exitCode": 0,
+        "seconds": 45.42061245799996,
+        "profileBytes": 10462924800,
+        "incrementalBytes": 2092994560,
+        "units": 1003
+      }
+    }
+  ],
+  "stoppedEarly": null
+}

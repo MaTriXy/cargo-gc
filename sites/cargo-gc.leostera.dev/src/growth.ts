@@ -10,6 +10,8 @@ import just from '../../../bench/results/2026-11-27-just-commits.json' with { ty
 import bat from '../../../bench/results/2026-11-27-bat-commits.json' with { type: 'json' };
 import ripgrep from '../../../bench/results/2026-11-28-ripgrep-commits.json' with { type: 'json' };
 import fd from '../../../bench/results/2026-11-28-fd-commits.json' with { type: 'json' };
+import tauri from '../../../bench/results/2026-11-28-tauri-commits.json' with { type: 'json' };
+import uv from '../../../bench/results/2026-11-28-uv-commits.json' with { type: 'json' };
 import nushellLinux from '../../../bench/results/2026-11-28-nushell-commits-linux.json' with { type: 'json' };
 import starshipLinux from '../../../bench/results/2026-11-28-starship-commits-linux.json' with { type: 'json' };
 import deltaLinux from '../../../bench/results/2026-11-28-delta-commits-linux.json' with { type: 'json' };
@@ -49,6 +51,8 @@ export const PLATFORMS: {
       { path: 'bench/results/2026-11-27-bat-commits.json', json: bat },
       { path: 'bench/results/2026-11-28-ripgrep-commits.json', json: ripgrep },
       { path: 'bench/results/2026-11-28-fd-commits.json', json: fd },
+      { path: 'bench/results/2026-11-28-tauri-commits.json', json: tauri },
+      { path: 'bench/results/2026-11-28-uv-commits.json', json: uv },
     ],
   },
   {
@@ -184,17 +188,27 @@ export function platformRuns(platform: (typeof PLATFORMS)[number]): PlatformRuns
   for (const run of runs) {
     if (run.os.split(' ')[0] !== platform.os) throw new Error(`${run.source} ran on ${run.os}, not ${platform.label}`);
   }
-  const machines = [
-    ...new Set(
-      runs.map((run) =>
-        platform.virtual
-          ? `a virtual machine with ${run.cores} CPUs on an ${run.machine}`
-          : `an ${run.machine} with ${run.cores} CPUs`,
-      ),
-    ),
-  ].sort();
-  const machine = machines.length < 2 ? (machines[0] ?? '') : `${machines.slice(0, -1).join(', ')} and ${machines.at(-1)}`;
+  const machine = machinesOf(runs, platform.virtual ?? false);
   return { id: platform.id, label: platform.label, machine, runs, setup: sharedSetup(runs) };
+}
+
+/**
+ * Where runs ran, as a reader would say it: `an Apple M4 Pro with 12 CPUs`, or with more than one
+ * machine, the one most projects ran on first, then each other one with its projects: `an Apple
+ * M4 Pro with 12 CPUs, and tauri and uv on an Apple M1 Ultra with 20 CPUs`.
+ */
+export function machinesOf(runs: Growth[], virtual: boolean): string {
+  const projects = new Map<string, string[]>();
+  for (const run of runs) {
+    const described = virtual
+      ? `a virtual machine with ${run.cores} CPUs on an ${run.machine}`
+      : `an ${run.machine} with ${run.cores} CPUs`;
+    projects.set(described, [...(projects.get(described) ?? []), run.project]);
+  }
+  const [most, ...others] = [...projects].sort(([a, x], [b, y]) => y.length - x.length || a.localeCompare(b));
+  if (!most) return '';
+  const and = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+  return [most[0], ...others.map(([described, names]) => `${and(names)} on ${described}`)].join(', and ');
 }
 
 export const platforms = PLATFORMS.map(platformRuns);
