@@ -31,6 +31,10 @@ Options:
   -V, --version          Print version
 
 Options go before the Cargo command; everything after it is Cargo's.
+
+Cargo config files can set --keep and --max-size too, as gc.keep and gc.max-size: a
+project's .cargo/config.toml, or ~/.cargo/config.toml for every project, the nearest first.
+The environment overrides config files, and flags override both.
 ";
 
 /// What to do.
@@ -50,9 +54,32 @@ pub struct Invocation {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Options {
-    pub retention: Retention,
+    /// What flags and the environment set; Cargo config files can set the rest.
+    pub retention: RetentionSettings,
+    /// `--unused`.
+    pub drop_unused: bool,
     pub dry_run: bool,
     pub verbose: bool,
+}
+
+/// Retention settings from one source, each unset where that source does not set it.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct RetentionSettings {
+    pub keep: Option<NonZeroU64>,
+    pub max_bytes: Option<u64>,
+}
+
+impl RetentionSettings {
+    /// These settings, with `fallback`'s where these are unset.
+    pub fn or(self, fallback: Self) -> Self {
+        Self { keep: self.keep.or(fallback.keep), max_bytes: self.max_bytes.or(fallback.max_bytes) }
+    }
+
+    /// The retention these settings give, with the defaults where they are unset.
+    pub fn retention(self, drop_unused: bool) -> Retention {
+        let defaults = Retention::default();
+        Retention { keep: self.keep.unwrap_or(defaults.keep), max_bytes: self.max_bytes, drop_unused }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -69,7 +96,8 @@ impl fmt::Display for UsageError {
 /// with `cargo` aliased to `cargo gc`. `env` reads the environment.
 pub fn parse(args: Vec<OsString>, env: impl Fn(&str) -> Option<String>) -> Result<Parsed, UsageError> {
     let mut args = args.into_iter().skip_while(|arg| arg == "gc").peekable();
-    let mut retention = retention_from_env(&env)?;
+    let mut retention = settings_from_env(&env)?;
+    let mut drop_unused = false;
     let mut dry_run = false;
     let mut verbose = false;
 
@@ -95,8 +123,8 @@ pub fn parse(args: Vec<OsString>, env: impl Fn(&str) -> Option<String>) -> Resul
             "-V" | "--version" => return Ok(Parsed::Version),
             "-n" | "--dry-run" => dry_run = true,
             "-v" | "--verbose" => verbose = true,
-            "-u" | "--unused" => retention.drop_unused = true,
-            "-k" | "--keep" => retention.keep = parse_keep(&value()?)?,
+            "-u" | "--unused" => drop_unused = true,
+            "-k" | "--keep" => retention.keep = Some(parse_keep(&value()?)?),
             "--max-size" => retention.max_bytes = Some(parse_size(&value()?)?),
             "--" => break,
             _ => {
@@ -108,21 +136,21 @@ pub fn parse(args: Vec<OsString>, env: impl Fn(&str) -> Option<String>) -> Resul
     }
     let command: Vec<OsString> = args.collect();
     let command = (!command.is_empty()).then_some(command);
-    Ok(Parsed::Run(Invocation { options: Options { retention, dry_run, verbose }, command }))
+    Ok(Parsed::Run(Invocation { options: Options { retention, drop_unused, dry_run, verbose }, command }))
 }
 
-fn retention_from_env(env: &impl Fn(&str) -> Option<String>) -> Result<Retention, UsageError> {
-    let mut retention = Retention::default();
+fn settings_from_env(env: &impl Fn(&str) -> Option<String>) -> Result<RetentionSettings, UsageError> {
+    let mut settings = RetentionSettings::default();
     if let Some(keep) = env("CARGO_GC_KEEP").filter(|value| !value.is_empty()) {
-        retention.keep = parse_keep(&keep).map_err(|err| UsageError(format!("CARGO_GC_KEEP: {err}")))?;
+        settings.keep = Some(parse_keep(&keep).map_err(|err| UsageError(format!("CARGO_GC_KEEP: {err}")))?);
     }
     if let Some(size) = env("CARGO_GC_MAX_SIZE").filter(|value| !value.is_empty()) {
-        retention.max_bytes = Some(parse_size(&size).map_err(|err| UsageError(format!("CARGO_GC_MAX_SIZE: {err}")))?);
+        settings.max_bytes = Some(parse_size(&size).map_err(|err| UsageError(format!("CARGO_GC_MAX_SIZE: {err}")))?);
     }
-    Ok(retention)
+    Ok(settings)
 }
 
-fn parse_keep(text: &str) -> Result<NonZeroU64, UsageError> {
+pub fn parse_keep(text: &str) -> Result<NonZeroU64, UsageError> {
     text.parse().map_err(|_| UsageError(format!("--keep takes a number of generations, at least 1, not {text:?}")))
 }
 
@@ -173,8 +201,8 @@ mod tests {
     #[test]
     fn options_come_before_the_cargo_command() {
         let invocation = run(&["gc", "--keep", "3", "-n", "-u", "build", "--release", "-v"]);
-        assert_eq!(invocation.options.retention.keep.get(), 3);
-        assert!(invocation.options.retention.drop_unused);
+        assert_eq!(invocation.options.retention.keep.map(NonZeroU64::get), Some(3));
+        assert!(invocation.options.drop_unused);
         assert!(invocation.options.dry_run);
         assert!(!invocation.options.verbose);
         assert_eq!(invocation.command, Some(args(&["build", "--release", "-v"])));
@@ -209,11 +237,24 @@ mod tests {
             _ => None,
         };
         let Ok(Parsed::Run(from_env)) = parse(args(&["build"]), env) else { panic!() };
-        assert_eq!(from_env.options.retention.keep.get(), 2);
+        assert_eq!(from_env.options.retention.keep.map(NonZeroU64::get), Some(2));
         assert_eq!(from_env.options.retention.max_bytes, Some(10 << 20));
         let Ok(Parsed::Run(flagged)) = parse(args(&["-k", "5", "build"]), env) else { panic!() };
-        assert_eq!(flagged.options.retention.keep.get(), 5);
+        assert_eq!(flagged.options.retention.keep.map(NonZeroU64::get), Some(5));
         assert!(parse(args(&[]), |_| Some("nope".to_owned())).is_err());
+        // Neither sets what it does not name, so config files can.
+        assert_eq!(run(&["build"]).options.retention, RetentionSettings::default());
+    }
+
+    #[test]
+    fn set_settings_win_and_defaults_fill_the_rest() {
+        let keep = |n: u64| NonZeroU64::new(n);
+        let flags = RetentionSettings { keep: keep(2), max_bytes: None };
+        let file = RetentionSettings { keep: keep(5), max_bytes: Some(9) };
+        assert_eq!(flags.or(file), RetentionSettings { keep: keep(2), max_bytes: Some(9) });
+        let retention = RetentionSettings::default().retention(true);
+        assert_eq!(retention, Retention { drop_unused: true, ..Retention::default() });
+        assert_eq!(file.retention(false).keep.get(), 5);
     }
 
     #[test]

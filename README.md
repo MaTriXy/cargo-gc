@@ -105,13 +105,26 @@ cargo gc --unused
 
 Options go before the Cargo command; everything after it is Cargo's.
 
-| Option | | |
+| Option | | Environment, config |
 |---|---|---|
-| `-k, --keep <N>` | Keep artifacts for N generations after their last use. | `CARGO_GC_KEEP`, default 8 |
-| `--max-size <SIZE>` | Past SIZE per profile directory (like `20G`), also remove the oldest generations, never the newest. | `CARGO_GC_MAX_SIZE` |
+| `-k, --keep <N>` | Keep artifacts for N generations after their last use. | `CARGO_GC_KEEP`, `gc.keep`; default 8 |
+| `--max-size <SIZE>` | Past SIZE per profile directory (like `20G`), also remove the oldest generations, never the newest. | `CARGO_GC_MAX_SIZE`, `gc.max-size` |
 | `-u, --unused` | Also remove what no command run through cargo gc has used yet. | |
 | `-n, --dry-run` | Show what would be removed; change nothing. | |
 | `-v, --verbose` | List every artifact removed. | |
+
+To set them for everyone who builds a project, or for every project you build, put them in a
+Cargo config file, `.cargo/config.toml` in the project or `~/.cargo/config.toml`:
+
+```toml
+[gc]
+keep = 4
+max-size = "20G"
+```
+
+cargo-gc reads the files Cargo reads, in its order: the nearest `.cargo/config.toml` above the
+current directory first, `$CARGO_HOME/config.toml` last, setting by setting. As with Cargo's
+own settings, the environment overrides config files, and flags override both.
 
 ## GitHub Actions
 
@@ -159,7 +172,8 @@ cargo-gc, and never went above 8.6 GiB, against 32.0 GiB with plain Cargo; a cle
 [oxc_cache](https://github.com/oxc-project/oxc/pull/30098): every artifact carries the newest
 generation that used it, and collection drops what no generation in the last `--keep` used,
 then whole generations, oldest first, while a profile directory is over `--max-size`. The
-current generation is always kept.
+current generation is always kept, with everything the last run used, so `--max-size` never
+takes what a build needs: a build bigger than the cap leaves its directory over it.
 
 A generation is a run that used a unit no earlier run used. New hashes are what grow a build
 directory, so they are what ages artifacts: recompiling after an edit, or switching between

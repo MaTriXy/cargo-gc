@@ -287,6 +287,59 @@ fn a_size_cap_drops_the_oldest_generations_first() {
     assert!(!rebuild.stderr().contains("Compiling"), "{}", rebuild.stderr());
 }
 
+impl Project {
+    /// Runs `cargo gc` in `dir`, relative to the project, with `env` set.
+    fn cargo_gc_in(&self, dir: &str, env: &[(&str, &str)], args: &[&str]) -> Run {
+        let mut command = self.command(env!("CARGO_BIN_EXE_cargo-gc"));
+        command.current_dir(self.path().join(dir)).envs(env.iter().copied());
+        Run(command.arg("gc").args(args).output().unwrap())
+    }
+}
+
+#[test]
+fn a_cargo_config_file_sets_what_flags_and_the_environment_do_not() {
+    let project = Project::new();
+    project.write(".cargo/config.toml", "[gc]\nkeep = 1\n");
+    // From a member's directory, as Cargo reads config files above it.
+    project.cargo_gc_in("app", &[], &["build"]).ok();
+    project.cargo_gc_in("app", &[], &["build", "--features", "extra"]).ok();
+    assert_eq!(project.units("dep"), 1);
+
+    // Each build below starts a generation, rebuilding what the last one removed, so keeping
+    // one generation leaves one unit of `dep`, and keeping 8 leaves both.
+    // A flag overrides the environment:
+    project.cargo_gc_in(".", &[("CARGO_GC_KEEP", "8")], &["--keep", "1", "build"]).ok();
+    assert_eq!(project.units("dep"), 1);
+    // and the environment overrides the file.
+    project.cargo_gc_in(".", &[("CARGO_GC_KEEP", "8")], &["build", "--features", "extra"]).ok();
+    assert_eq!(project.units("dep"), 2);
+}
+
+#[test]
+fn a_setting_cargo_gc_cannot_use_stops_it_before_cargo_runs() {
+    let project = Project::new();
+    project.write(".cargo/config.toml", "[gc]\nkeep = 0\n");
+    let run = project.cargo_gc(&["build"]);
+    assert_eq!(run.0.status.code(), Some(1), "{}", run.stderr());
+    assert!(run.stderr().contains("gc.keep takes a number of generations"), "{}", run.stderr());
+    assert!(!project.profile().exists());
+}
+
+#[test]
+fn unknown_settings_are_warned_about_and_unreadable_files_collect_nothing() {
+    let project = Project::new();
+    project.write(".cargo/config.toml", "[gc]\nmax_size = \"1G\"\n");
+    let run = project.cargo_gc(&["build"]).ok();
+    assert!(run.stderr().contains("unknown setting gc.max_size in "), "{}", run.stderr());
+
+    project.cargo_gc(&["--keep", "1", "build", "--features", "extra"]).ok();
+    project.write(".cargo/config.toml", "[gc\n");
+    let run = project.cargo_gc(&["--keep", "1", "build"]);
+    assert!(run.stderr().contains("nothing collected"), "{}", run.stderr());
+    // Cargo reports the file too, and fails.
+    assert!(!run.0.status.success());
+}
+
 #[test]
 fn unused_removes_what_no_tracked_command_used_and_nothing_else() {
     let project = Project::new();

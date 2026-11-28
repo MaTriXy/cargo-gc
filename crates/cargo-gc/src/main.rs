@@ -6,6 +6,7 @@
 
 mod cargo_log;
 mod cli;
+mod config;
 mod fingerprint;
 mod gc;
 mod layout;
@@ -31,6 +32,7 @@ use crate::gc::{RunEvidence, Settings};
 use crate::layout::{ArtifactId, UnitId};
 use crate::outdated::PackageVersion;
 use crate::report::{Printer, Verbosity};
+use crate::store::Retention;
 use crate::wrapper::CargoRun;
 
 fn main() {
@@ -50,18 +52,37 @@ fn main() {
             exit(1);
         }
     };
+    let retention = configured_retention(&invocation.options);
     match invocation.command {
-        Some(command) => run_and_collect(&command, invocation.options),
-        None => collect_workspace(invocation.options),
+        Some(command) => run_and_collect(&command, invocation.options, retention),
+        None => collect_workspace(invocation.options, retention),
     }
 }
 
-fn settings(options: Options) -> Settings {
-    Settings { retention: options.retention, dry_run: options.dry_run }
+/// The retention to collect with: what flags and the environment set, then what Cargo's
+/// config files set, then the defaults. An error when a config file could not be read: what
+/// it sets is not known, so nothing is collected.
+fn configured_retention(options: &Options) -> Result<Retention, String> {
+    let cwd = env::current_dir().map_err(|err| format!("could not find the current directory: {err}"))?;
+    let home = config::cargo_home(&cwd, env::var_os("CARGO_HOME").map(PathBuf::from), env::home_dir());
+    match config::read(&config::files(&cwd, home.as_deref())) {
+        Ok(found) => {
+            for key in &found.unknown {
+                Printer::new(Verbosity::Quiet)
+                    .warn(&format!("unknown setting {key}; cargo-gc reads gc.keep and gc.max-size"));
+            }
+            Ok(options.retention.or(found.settings).retention(options.drop_unused))
+        }
+        Err(config::Error::Invalid(message)) => {
+            eprintln!("error: {message}\n\nRun `cargo gc --help` for usage.");
+            exit(1);
+        }
+        Err(config::Error::Unreadable(message)) => Err(format!("could not read Cargo's config: {message}")),
+    }
 }
 
 /// Runs the Cargo command, collects the profile directories it used, and exits like it.
-fn run_and_collect(command: &[OsString], options: Options) -> ! {
+fn run_and_collect(command: &[OsString], options: Options, retention: Result<Retention, String>) -> ! {
     let run = match wrapper::run(command) {
         Ok(run) => run,
         Err(err) => {
@@ -71,7 +92,11 @@ fn run_and_collect(command: &[OsString], options: Options) -> ! {
     };
     if !run.was_interrupted() {
         let verbosity = if options.verbose { Verbosity::Verbose } else { Verbosity::Quiet };
-        collect_used(&run, command, settings(options), &Printer::new(verbosity));
+        let printer = Printer::new(verbosity);
+        match retention {
+            Ok(retention) => collect_used(&run, command, Settings { retention, dry_run: options.dry_run }, &printer),
+            Err(message) => printer.warn(&format!("{message}; nothing collected")),
+        }
     }
     wrapper::exit_like(run.status)
 }
@@ -123,9 +148,16 @@ fn builds_units(command: &[OsString]) -> bool {
 }
 
 /// Collects every profile directory in the current workspace's build directory.
-fn collect_workspace(options: Options) -> ! {
+fn collect_workspace(options: Options, retention: Result<Retention, String>) -> ! {
     let verbosity = if options.verbose { Verbosity::Verbose } else { Verbosity::Summary };
     let printer = Printer::new(verbosity);
+    let settings = match retention {
+        Ok(retention) => Settings { retention, dry_run: options.dry_run },
+        Err(message) => {
+            eprintln!("error: cargo-gc {message}");
+            exit(101);
+        }
+    };
     let build_dir = match build_directory() {
         Ok(dir) => dir,
         Err(err) => {
@@ -145,7 +177,7 @@ fn collect_workspace(options: Options) -> ! {
     }
     let mut failed = false;
     for profile in profiles {
-        match gc::collect_profile(&profile, None, settings(options)) {
+        match gc::collect_profile(&profile, None, settings) {
             Ok(report) => printer.report(&report),
             Err(err) => {
                 printer.warn(&format!("could not collect {}: {err}", profile.display()));

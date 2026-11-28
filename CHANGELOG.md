@@ -10,6 +10,9 @@ The first version.
   oldest generations while a profile directory is over a size. `--unused` removes what no
   command run through cargo gc has used, to reclaim space in a build directory that grew
   before it. `cargo gc` alone collects without building.
+- Cargo config files can set `--keep` and `--max-size` as `gc.keep` and `gc.max-size`: a
+  project's `.cargo/config.toml`, or `~/.cargo/config.toml` for every project, found as Cargo
+  finds them. `CARGO_GC_KEEP` and `CARGO_GC_MAX_SIZE` override them, and flags override both.
 - Units built from package versions no `Cargo.lock` lists any more, or by a toolchain no build
   uses any more, are removed after the first run that moved on, with everything built on them
   and their incremental caches, whatever `--keep` says: a dependency bump no longer leaves

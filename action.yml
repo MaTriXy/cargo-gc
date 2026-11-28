@@ -18,10 +18,10 @@ inputs:
     description: A prefix that separates caches, such as the toolchain or the job's matrix entry.
     default: ""
   keep:
-    description: Sets CARGO_GC_KEEP for later steps, the generations an unused artifact is kept.
+    description: Sets CARGO_GC_KEEP for later steps, the generations an unused artifact is kept. Overrides gc.keep in Cargo config files.
     default: ""
   max-size:
-    description: Sets CARGO_GC_MAX_SIZE for later steps, like 4G, above which the oldest generations go.
+    description: Sets CARGO_GC_MAX_SIZE for later steps, like 4G, above which the oldest generations go. Overrides gc.max-size in Cargo config files.
     default: ""
 
 outputs:

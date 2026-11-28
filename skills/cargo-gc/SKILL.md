@@ -22,7 +22,17 @@ cargo gc +nightly build        # toolchain overrides go right after gc
 cargo gc run -p app -- --flag  # everything after the command is Cargo's, as usual
 ```
 
-cargo-gc's own options go before the Cargo command: `cargo gc --keep 4 build`.
+cargo-gc's own options go before the Cargo command: `cargo gc --keep 4 build`. A project
+sets them for everyone in `.cargo/config.toml`, and a person for every project in
+`~/.cargo/config.toml`:
+
+```toml
+[gc]
+keep = 4
+max-size = "20G"
+```
+
+`CARGO_GC_KEEP` and `CARGO_GC_MAX_SIZE` override config files, and flags override both.
 
 After a command, cargo-gc prints one line when it removed something, such as
 `Collected 7 stale units and 2 incremental caches, 14.0MiB in target/debug`. It is not an
@@ -42,7 +52,8 @@ error, and it does not change the command's exit code.
   ```
 
 - `--max-size 20G` also removes the oldest generations while a profile directory is over 20G.
-  It never removes the newest generation.
+  It never removes the newest generation, or anything the last run used: a build that needs
+  more than the cap stays over it.
 
 ## In GitHub Actions
 
