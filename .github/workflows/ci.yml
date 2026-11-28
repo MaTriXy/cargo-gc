@@ -72,6 +72,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.89
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --locked
+      # Against the oldest Cargo it supports: Cargo 1.95 and older log units from another module.
+      - run: cargo test --locked --test cargo_gc
   release-scripts:
     runs-on: ubuntu-latest
     steps:

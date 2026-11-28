@@ -33,9 +33,12 @@ pub struct LoggedPackage {
     pub dir: Option<PathBuf>,
 }
 
-/// The `CARGO_LOG` directive that logs each unit's fingerprint path, and little else: only
-/// events within planning (`prepare_target`), from the fingerprint module.
-pub const DIRECTIVE: &str = "cargo::compiler::fingerprint[prepare_target]=debug";
+/// The `CARGO_LOG` directives that log each unit's fingerprint path, and little else: only
+/// events within planning (`prepare_target`), from the fingerprint module. Cargo moved that
+/// module from `cargo::core::compiler` to `cargo::compiler` between 1.95 and 1.99, so this
+/// names both; a directive for a module a Cargo does not have matches nothing.
+pub const DIRECTIVE: &str =
+    "cargo::core::compiler::fingerprint[prepare_target]=debug,cargo::compiler::fingerprint[prepare_target]=debug";
 
 /// What the event's message says before the path.
 const FINGERPRINT_AT: &[u8] = b"fingerprint at: ";

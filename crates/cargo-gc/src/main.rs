@@ -117,7 +117,7 @@ fn collect_used(run: &CargoRun, command: &[OsString], settings: Settings, printe
         if !run.units.is_empty() {
             printer.warn("this Cargo lays out its build directory in a way cargo-gc does not know; nothing collected");
         } else if run.status.success() && builds_units(command) {
-            printer.warn("Cargo's log named no units, so nothing was collected; is this Cargo newer than cargo-gc?");
+            printer.warn("Cargo's log named no units, so nothing was collected; this Cargo logs them in a way cargo-gc does not know");
         }
     }
     for (profile, used) in used_by_profile {

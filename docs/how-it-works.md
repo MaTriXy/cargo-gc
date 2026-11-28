@@ -7,11 +7,13 @@ remove, why removing it only ever costs a rebuild, and what it costs to run.
 
 While planning a build, Cargo checks every unit in the graph, fresh or not. With
 `CARGO_LOG=cargo::compiler::fingerprint[prepare_target]=debug`, it logs each unit's
-fingerprint path to stderr. cargo-gc sets that, reads Cargo's stderr, and removes those lines
-before they reach you. On macOS and Linux, Cargo's stderr is a pseudo-terminal, so colors and
-progress bars behave as they do without cargo-gc. On Windows, it is a pipe, and cargo-gc tells
-Cargo what a console would: colors, a progress bar, and its width. Units that builds outside
-cargo-gc wrote since it last looked count as used too.
+fingerprint path to stderr; Cargo 1.95 and older log it from
+`cargo::core::compiler::fingerprint`, so cargo-gc asks for both. cargo-gc sets that, reads
+Cargo's stderr, and removes those lines before they reach you. On macOS and Linux, Cargo's
+stderr is a pseudo-terminal, so colors and progress bars behave as they do without cargo-gc.
+On Windows, it is a pipe, and cargo-gc tells Cargo what a console would: colors, a progress
+bar, and its width. Units that builds outside cargo-gc wrote since it last looked count as
+used too.
 
 ## Outdated units
 
