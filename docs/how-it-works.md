@@ -88,7 +88,9 @@ reads the fingerprint of every unit. Any build that compiles something hides it.
 - On Windows, programs that `cargo run` and `cargo test` start see a pipe for stderr, not a
   console, and `--max-size` counts file lengths rather than allocated space.
 - It relies on the wording of one Cargo debug log line. If a Cargo release changes it,
-  cargo-gc warns that it saw no units, and removes nothing.
+  cargo-gc warns that Cargo built units its log did not name, and removes nothing. A build
+  that compiles nothing, like `cargo build` in a package that has only examples, is not
+  warned about.
 - Units that only commands outside cargo-gc use, and that those commands do not rebuild, age
   out and are rebuilt when next needed. The usual case is rust-analyzer's `cargo check`; give
   it its own directory with `"rust-analyzer.cargo.targetDir": true`, or run its check through

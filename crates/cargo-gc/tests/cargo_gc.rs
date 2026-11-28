@@ -224,6 +224,50 @@ fn a_cargo_log_the_person_asked_for_is_shown() {
     assert!(run.stderr().contains("fingerprint"), "{}", run.stderr());
 }
 
+// dioxus's workspace root is a package with only examples: `cargo build` there compiles
+// nothing, which is not a Cargo whose log cargo-gc cannot read. Units of earlier builds are
+// on disk, as they would be.
+#[test]
+fn a_build_that_compiles_nothing_warns_about_nothing() {
+    let project = Project::new();
+    project.cargo_gc(&["build"]).ok();
+    project.write(
+        "Cargo.toml",
+        "[package]\nname = \"examples-only\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[workspace]\n",
+    );
+    project.write("examples/hello.rs", "fn main() {}\n");
+    for _ in 0..2 {
+        let run = project.cargo_gc(&["build"]).ok();
+        assert!(!run.stderr().contains("cargo-gc"), "{}", run.stderr());
+    }
+}
+
+/// A Cargo whose log cargo-gc cannot read: one that drops `CARGO_LOG`, so its log names no
+/// units, though it builds them.
+#[cfg(unix)]
+#[test]
+fn a_cargo_whose_log_names_no_units_is_warned_about_and_nothing_is_removed() {
+    use std::os::unix::fs::PermissionsExt;
+    let project = Project::new();
+    project.cargo_gc(&["build"]).ok();
+    project.cargo_gc(&["build", "--features", "app/extra"]).ok();
+    let units = project.units("dep");
+    let silent = project.path().join("silent-cargo");
+    fs::write(&silent, format!("#!/bin/sh\nunset CARGO_LOG\nexec '{}' \"$@\"\n", cargo().display())).unwrap();
+    fs::set_permissions(&silent, fs::Permissions::from_mode(0o755)).unwrap();
+    project.write("dep/src/lib.rs", "pub fn value() -> u32 {\n    3\n}\n");
+    let run = Run(project
+        .command(env!("CARGO_BIN_EXE_cargo-gc"))
+        .env("CARGO", &silent)
+        .args(["gc", "--keep", "1", "build"])
+        .output()
+        .unwrap())
+    .ok();
+    assert!(run.stderr().contains("warning: cargo-gc: Cargo built units its log did not name"), "{}", run.stderr());
+    // With --keep 1, a log naming the units would have collected the `extra` build of dep.
+    assert_eq!(project.units("dep"), units, "nothing removed");
+}
+
 #[test]
 fn cargo_failures_exit_the_same_way() {
     let project = Project::new();

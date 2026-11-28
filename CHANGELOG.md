@@ -29,6 +29,8 @@ The first version.
   `.fingerprint/`, `deps/`, `build/<package>-<hash>/` (older Cargo).
 - macOS, Linux and Windows, with Cargo 1.89 and newer: CI runs the integration tests against
   Cargo 1.89 too.
+- If Cargo builds units its log does not name, as a Cargo release that changed its log would,
+  cargo-gc warns and removes nothing. A build that compiles nothing is not warned about.
 - A GitHub Action, `leostera/cargo-gc@main`, that installs cargo-gc (building it once per
   runner OS, then from its cache), and can cache the build directory between runs while
   cargo gc keeps it collected.

@@ -76,5 +76,5 @@ that share a job. Do not also cache `target/` with another action.
   worktree has its own `target/` unless they share one.
 - Builds that do not go through cargo gc still count as used when it next runs, but
   artifacts that only they use age out. rust-analyzer's `cargo check` is the usual one.
-- If it warns that Cargo's log named no units, it removed nothing. Report the warning with
-  `cargo --version`; do not work around it.
+- If it warns that Cargo built units its log did not name, it removed nothing. Report the
+  warning with `cargo --version`; do not work around it.

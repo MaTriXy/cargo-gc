@@ -24,6 +24,7 @@ use std::ffi::OsString;
 use std::io;
 use std::path::PathBuf;
 use std::process::{Command, Stdio, exit};
+use std::time::SystemTime;
 
 use serde::Deserialize;
 
@@ -116,8 +117,8 @@ fn collect_used(run: &CargoRun, command: &[OsString], settings: Settings, printe
     if used_by_profile.is_empty() {
         if !run.units.is_empty() {
             printer.warn("this Cargo lays out its build directory in a way cargo-gc does not know; nothing collected");
-        } else if run.status.success() && builds_units(command) {
-            printer.warn("Cargo's log named no units, so nothing was collected; this Cargo logs them in a way cargo-gc does not know");
+        } else if run.status.success() && builds_units(command) && wrote_units_since(run.started_at) {
+            printer.warn("Cargo built units its log did not name, so nothing was collected; this Cargo logs them in a way cargo-gc does not know");
         }
     }
     for (profile, used) in used_by_profile {
@@ -135,6 +136,21 @@ fn collect_used(run: &CargoRun, command: &[OsString], settings: Settings, printe
             Err(err) => printer.warn(&format!("could not collect {}: {err}", profile.display())),
         }
     }
+}
+
+/// Whether Cargo wrote any unit in the workspace's build directory since `since`. A build
+/// whose log names no units either built none, as `cargo build` does in a package that has
+/// only examples, or logged them in a way cargo-gc does not know: only the second writes
+/// units. Yes when the build directory cannot be read, so that the warning still shows.
+fn wrote_units_since(since: SystemTime) -> bool {
+    // Cargo already printed what it had to say about the manifests.
+    let Ok(build_dir) = build_directory(Stdio::null()) else { return true };
+    let Ok(profiles) = layout::profile_dirs(&build_dir) else { return true };
+    profiles.iter().any(|profile| {
+        layout::scan(profile).map_or(true, |artifacts| {
+            artifacts.iter().any(|artifact| artifact.modified.is_some_and(|modified| modified >= since))
+        })
+    })
 }
 
 /// Whether `command` is one of Cargo's own that always plans a build.
@@ -158,7 +174,7 @@ fn collect_workspace(options: Options, retention: Result<Retention, String>) -> 
             exit(101);
         }
     };
-    let build_dir = match build_directory() {
+    let build_dir = match build_directory(Stdio::inherit()) {
         Ok(dir) => dir,
         Err(err) => {
             eprintln!("error: cargo-gc could not find the build directory: {err}");
@@ -188,8 +204,9 @@ fn collect_workspace(options: Options, retention: Result<Retention, String>) -> 
     exit(i32::from(failed))
 }
 
-/// The workspace's build directory, as `cargo metadata` reports it.
-fn build_directory() -> io::Result<PathBuf> {
+/// The workspace's build directory, as `cargo metadata` reports it, with its warnings sent
+/// to `stderr`.
+fn build_directory(stderr: Stdio) -> io::Result<PathBuf> {
     #[derive(Deserialize)]
     struct Metadata {
         target_directory: PathBuf,
@@ -200,7 +217,7 @@ fn build_directory() -> io::Result<PathBuf> {
     let output = Command::new(cargo)
         .args(["metadata", "--format-version", "1", "--no-deps"])
         .stdin(Stdio::null())
-        .stderr(Stdio::inherit())
+        .stderr(stderr)
         .output()?;
     if !output.status.success() {
         return Err(io::Error::other("`cargo metadata` failed"));
