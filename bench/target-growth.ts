@@ -11,16 +11,25 @@
  * holds, how long the command took, and what the step changed: Cargo.lock, manifests, or only
  * other files. Results are written after every step, so an interrupted run still leaves data.
  *
+ * Cargo runs in `--dir`, the workspace's directory in the checkout, with the toolchain the project
+ * pins there, as rustup picks it; each step records which. A run whose first commit does not build
+ * stops there.
+ *
  *   bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --steps 24
  *   bun bench/target-growth.ts --repo https://github.com/nushell/nushell --commits all --steps 100
+ *   bun bench/target-growth.ts --repo https://github.com/openai/codex --dir codex-rs --commits all --steps 50
  */
 import { existsSync, mkdirSync, readdirSync, renameSync, statfsSync, writeFileSync } from "node:fs";
 import { arch, cpus, platform, release, totalmem } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-/** 2 added `config.commits`, `changes`, `incrementalBytes` and `stoppedEarly`. */
-export const schemaVersion = 2;
+/**
+ * 2 added `config.commits`, `changes`, `incrementalBytes` and `stoppedEarly`. 3 added `config.dir`
+ * and each step's `rustc`, counts units in Cargo's flat layout too, and stops when the first
+ * commit does not build.
+ */
+export const schemaVersion = 3;
 
 export interface Measurement {
   exitCode: number;
@@ -29,7 +38,7 @@ export interface Measurement {
   profileBytes: number;
   /** Of those, the bytes in `incremental/`, rustc's incremental compilation caches. */
   incrementalBytes: number;
-  /** Units in the profile directory: `build/<package>/<hash>/` directories. */
+  /** Units in the profile directory: `build/<package>/<hash>/` or `.fingerprint/<unit>/` directories. */
   units: number;
 }
 
@@ -47,6 +56,8 @@ export interface Step {
   committedAt: string;
   subject: string;
   changes: Changes | null;
+  /** `rustc --version` in the workspace: the toolchain the project pinned at this commit. */
+  rustc: string;
   plain: Measurement;
   gc: Measurement;
 }
@@ -56,6 +67,8 @@ export type CommitSelection = "all" | "lockfile";
 export interface Config {
   name: string;
   repo: string;
+  /** The workspace's directory, relative to the checkout. */
+  dir: string;
   commits: CommitSelection;
   steps: number;
   command: string[];
@@ -92,6 +105,7 @@ function parseConfig(argv: string[]): Config {
     options: {
       repo: { type: "string" },
       name: { type: "string" },
+      dir: { type: "string", default: "." },
       commits: { type: "string", default: "lockfile" },
       steps: { type: "string", default: "24" },
       command: { type: "string", default: "build --locked" },
@@ -114,6 +128,7 @@ function parseConfig(argv: string[]): Config {
   return {
     name: values.name ?? values.repo.replace(/\.git$/, "").split("/").at(-1)!,
     repo: values.repo,
+    dir: values.dir!,
     commits,
     steps: positive("steps", values.steps!),
     command: values.command!.split(/\s+/).filter(Boolean),
@@ -155,13 +170,18 @@ function allocatedBytes(path: string): number {
   return kib * 1024;
 }
 
+/** Units in either of Cargo's layouts: split (1.100 and newer), or flat with `.fingerprint/`. */
 function units(profile: string): number {
   const build = join(profile, "build");
-  if (!existsSync(build)) return 0;
-  return readdirSync(build, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => readdirSync(join(build, entry.name)).filter((name) => /^[0-9a-f]{16}$/.test(name)).length)
-    .reduce((sum, count) => sum + count, 0);
+  const split = existsSync(build)
+    ? readdirSync(build, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => readdirSync(join(build, entry.name)).filter((name) => /^[0-9a-f]{16}$/.test(name)).length)
+        .reduce((sum, count) => sum + count, 0)
+    : 0;
+  const fingerprints = join(profile, ".fingerprint");
+  const flat = existsSync(fingerprints) ? readdirSync(fingerprints).length : 0;
+  return split + flat;
 }
 
 function freeBytes(path: string): number {
@@ -208,7 +228,8 @@ function main() {
   const checkout = join(config.work, config.name);
   if (!existsSync(checkout)) output(["git", "clone", "--quiet", config.repo, checkout]);
   const head = output(["git", "rev-parse", "origin/HEAD"], checkout);
-  const paths = config.commits === "lockfile" ? ["--", "Cargo.lock"] : [];
+  const workspace = join(checkout, config.dir);
+  const paths = config.commits === "lockfile" ? ["--", join(config.dir, "Cargo.lock")] : [];
   // `git log -n --reverse` limits first, so these are the latest commits, oldest first.
   const commits = output(
     ["git", "log", "--first-parent", "--reverse", `-n${config.steps}`, "--format=%H%x09%cI%x09%s", head, ...paths],
@@ -228,6 +249,11 @@ function main() {
   const logs = join(config.work, `${config.name}${suffix}-logs`);
   mkdirSync(logs, { recursive: true });
 
+  // The first commit's toolchain is the run's: rustup installs a pinned one here, untimed.
+  output(["git", "checkout", "--quiet", "--detach", "--force", commits[0]!.commit], checkout);
+  const rustc = () => output(["rustc", "--version"], workspace);
+  rustc();
+
   const generatedAt = new Date().toISOString();
   const file = join(root, "bench/results", `${generatedAt.slice(0, 10)}-${config.name}${suffix}.json`);
   const what = config.commits === "all" ? "commits" : "commits that changed Cargo.lock";
@@ -243,15 +269,15 @@ function main() {
         commit: output(["git", "rev-parse", "HEAD"], root),
         dirty: output(["git", "status", "--porcelain", "--", "crates", "Cargo.lock"], root) !== "",
       },
-      cargo: output([config.cargo, "--version"]),
-      rustc: output(["rustc", "--version"]),
+      cargo: output([config.cargo, "--version"], workspace),
+      rustc: rustc(),
       machine: machine(),
       project: { repo: config.repo, commits: commits.length },
     },
     notes: [
       `Each step checks out the next of the project's last ${commits.length} ${what} on the first-parent history, then runs the command once plain and once through cargo gc, each in its own target directory, one after the other.`,
       "Changes are the files that differ from the previous step's commit: whether Cargo.lock changed, and how many Cargo.toml files did.",
-      "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories (Cargo's split layout).",
+      "Sizes are allocated bytes (du -sk) of the profile directory and of its incremental/, after the command. Units are build/<package>/<hash>/ directories in Cargo's split layout (1.100 and newer), .fingerprint/<unit>/ ones in its flat layout.",
       "Times are wall-clock seconds of one run each, not repeated; they include compilation and, for cargo gc, its collection.",
       `cargo gc keeps artifacts for ${config.keep} generations after their last use (CARGO_GC_KEEP).`,
     ],
@@ -274,7 +300,7 @@ function main() {
     output(["git", "checkout", "--quiet", "--detach", "--force", commit], checkout);
     const measure = (kind: "plain" | "gc", command: string[]): Measurement => {
       const result = run(command, {
-        cwd: checkout,
+        cwd: workspace,
         // CARGO is what Cargo sets for a subcommand: the Cargo cargo-gc runs.
         env: {
           CARGO: config.cargo,
@@ -293,9 +319,13 @@ function main() {
         units: units(profile),
       };
     };
+    const toolchain = rustc();
     const plain = measure("plain", [config.cargo, ...config.command]);
     const gc = measure("gc", [config.cargoGc, "gc", ...config.command]);
-    results.steps.push({ step: index + 1, commit, committedAt, subject, changes, plain, gc });
+    results.steps.push({ step: index + 1, commit, committedAt, subject, changes, rustc: toolchain, plain, gc });
+    if (index === 0 && plain.exitCode !== 0) {
+      results.stoppedEarly = `the first commit does not build: exit ${plain.exitCode}, in ${join(logs, "001-plain.log")}`;
+    }
     save(file, results);
     previous = commit;
     const gib = (bytes: number) => (bytes / 2 ** 30).toFixed(2);
@@ -303,10 +333,14 @@ function main() {
       ? `${changes.lockfile ? "lock " : ""}${changes.manifests ? `${changes.manifests}toml ` : ""}${changes.files}f`
       : "clean";
     console.log(
-      `${index + 1}/${commits.length} ${commit.slice(0, 8)} [${changed}] ` +
+      `${index + 1}/${commits.length} ${commit.slice(0, 8)} [${changed}] ${toolchain.split(" ")[1]} ` +
         `plain ${gib(plain.profileBytes)}GiB (inc ${gib(plain.incrementalBytes)}) ${plain.units}u ${plain.seconds.toFixed(1)}s exit ${plain.exitCode} | ` +
         `gc ${gib(gc.profileBytes)}GiB (inc ${gib(gc.incrementalBytes)}) ${gc.units}u ${gc.seconds.toFixed(1)}s exit ${gc.exitCode}  ${subject}`,
     );
+    if (results.stoppedEarly) {
+      console.log(`stopped: ${results.stoppedEarly}`);
+      break;
+    }
   }
   console.log(`wrote ${file}`);
 }

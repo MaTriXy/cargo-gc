@@ -30,24 +30,41 @@ bun install --cwd bench
 bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --commits all --steps 50 --cargo "$(command -v cargo)"
 ```
 
-Flags: `--steps`, `--command` (default `build --locked`), `--profile` (default `debug`),
+Cargo runs in the workspace's directory, `--dir` (default `.`; `codex-rs` for codex), with
+whatever toolchain the project pins there, as rustup picks it, and each step records its
+`rustc --version`. A run whose first commit does not build stops after it.
+
+Flags: `--steps`, `--dir`, `--command` (default `build --locked`), `--profile` (default `debug`),
 `--keep` (default 8), `--cargo`, `--cargo-gc` (default `target/release/cargo-gc`) and
 `--work` (default `/tmp/cargo-gc-bench`, where the clone and both target directories go; a
 run refuses to reuse target directories). A run stops, and says why in `stoppedEarly`, when
 the work directory's disk has less than `--min-free-gib` (default 10) free: plain Cargo's
 build directory can fill a disk.
 
+**Machines.** The macOS runs are on an Apple M4 Pro with 12 cores, on APFS. The Linux runs
+are on an AMD Ryzen Threadripper 2990WX with 64 threads, Ubuntu 26.04, on ext4. The Windows
+runs are on Windows 11 in a 16-core virtual machine on that same computer, on NTFS, with Git
+for Windows' `du`. Linux and Windows results are named `-linux` and `-windows`; macOS ones
+have no suffix. Each run replays the last 50 commits as of the day it ran, so different
+systems' runs of a project can cover different commits.
+
+`bun bench/compiled.ts <work>/<project>-commits-logs` compares, step by step, the crates each
+build compiled plain and through cargo gc, from the `Compiling` lines of their logs, and fails
+if any step differs.
+
 `results/2026-11-27-overhead-nushell.json` holds the hyperfine runs behind the README's
 overhead numbers, with their provenance.
 
 Results before `schemaVersion` 2 have no `commits`, `changes`, `incrementalBytes` or
-`stoppedEarly`; they were all `--commits lockfile` runs.
+`stoppedEarly`; they were all `--commits lockfile` runs. Before 3 they have no `dir` or per-step
+`rustc`, and count units in the split layout only.
 
 **Caveats.**
 
-- One machine, one run. Sizes are deterministic for a given Cargo and project history;
-  times are not, and the cargo gc build always runs second, with warm caches, so the times
-  are recorded only to show that no step rebuilt much more through cargo gc.
+- One machine per system, one run. Sizes are deterministic for a given Cargo, system and
+  project history; times are not: the cargo gc build always runs second, with warm caches,
+  and the Linux and Windows runs shared one computer at the same time. Times are recorded
+  only to show that no step rebuilt much more through cargo gc.
 - Replaying commits covers dependency updates, manifest changes and source edits, as they
   happened. Toolchain updates, profile changes and switching branches also grow a build
   directory; they are not replayed here.
