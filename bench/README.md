@@ -30,23 +30,45 @@ bun install --cwd bench
 bun bench/target-growth.ts --repo https://github.com/sharkdp/bat --commits all --steps 50 --cargo "$(command -v cargo)"
 ```
 
-Each step checks out the commit with its submodules. Cargo runs in the workspace's directory, `--dir` (default `.`; `codex-rs` for codex), with
-whatever toolchain the project pins there, as rustup picks it, and each step records its
+Each step checks out the commit with its submodules. Cargo runs in the workspace's directory,
+`--dir` (default `.`; `codex-rs` for codex), with whatever toolchain the project pins there,
+as rustup picks it, or 1.100.0 where it pins none, and each step records its
 `rustc --version`. A run whose first commit does not build stops after it.
 
-Flags: `--steps`, `--dir`, `--command` (default `build --locked`), `--profile` (default `debug`),
-`--keep` (default 8), `--cargo`, `--cargo-gc` (default `target/release/cargo-gc`) and
-`--work` (default `/tmp/cargo-gc-bench`, where the clone and both target directories go; a
+Flags: `--steps`, `--dir`, `--command` (default `build --locked`), `--profile` (default
+`debug`), `--keep` (default 8), `--cargo`, `--cargo-gc` (default `target/release/cargo-gc`)
+and `--work` (default `/tmp/cargo-gc-bench`, where the clone and both target directories go; a
 run refuses to reuse target directories). A run stops, and says why in `stoppedEarly`, when
 the work directory's disk has less than `--min-free-gib` (default 10) free: plain Cargo's
 build directory can fill a disk.
 
-**Machines.** The macOS runs are on an Apple M4 Pro with 12 cores, on APFS. The Linux runs
-are on an AMD Ryzen Threadripper 2990WX with 64 threads, Ubuntu 26.04, on ext4. The Windows
-runs are on Windows 11 in a 16-core virtual machine on that same computer, on NTFS, with Git
-for Windows' `du`. Linux and Windows results are named `-linux` and `-windows`; macOS ones
-have no suffix. Each run replays the last 50 commits as of the day it ran, so different
-systems' runs of a project can cover different commits.
+**Machines.** The macOS runs of the CLI tools are on an Apple M4 Pro with 12 cores, and those
+of the larger projects on an Apple M1 Ultra with 20, both on APFS. The Linux runs are on an
+AMD Ryzen Threadripper 2990WX with 64 threads, Ubuntu 26.04, on ext4; the larger projects run
+in a container built from `linux.Dockerfile`, which has the system libraries they link, with
+the work directory mounted from that ext4 file system and 32 build jobs each. The Windows runs
+are on Windows 11 in a 16-core virtual machine on that same computer, on NTFS, with Git for
+Windows' `du`. Linux and Windows results are named `-linux` and `-windows`; macOS ones have no
+suffix. Each run replays the last 50 commits as of the day it ran, so different systems' runs
+of a project can cover different commits. The larger projects build several at a time on each
+machine, so their times say little.
+
+**What some projects need.** The results record the command, not the environment, so this is
+where the rest is. Every build of a project, plain and through cargo gc, had the same.
+
+- codex links V8 that openai publishes with its releases, as its CI's `setup-rusty-v8` action
+  does: `RUSTY_V8_ARCHIVE` and `RUSTY_V8_SRC_BINDING_PATH` point at the `rusty-v8-v152.2.0`
+  release's archive and binding for the target, checked against the release's sums. All 50
+  commits use V8 152.2.0.
+- rustdesk links vpx, yuv, opus, aom and jpeg from vcpkg: `VCPKG_ROOT` holds vcpkg at
+  `9e593bb`, the commit rustdesk's CI pins, with its `vcpkg.json` installed for `arm64-osx`,
+  `x64-linux` or `x64-windows-static`.
+- deno links with `-fuse-ld=lld` on macOS, and the Mac's Homebrew lld did not start, so Rust's
+  own lld, from the toolchain's `gcc-ld`, was first on `PATH`.
+- On macOS, GStreamer, NASM and yasm are from Homebrew. On Windows, LLVM (`LIBCLANG_PATH`),
+  CMake, NASM, protoc, Strawberry Perl, Ninja, Python and GStreamer (`PKG_CONFIG_PATH`) are
+  from winget, with 12 build jobs, as the CLI tools' runs went on beside them.
+- `HELIX_DISABLE_AUTO_GRAMMAR_BUILD=1`, so helix's build does not fetch tree-sitter grammars.
 
 `bun bench/compiled.ts <work>/<project>-commits-logs` compares, step by step, the crates each
 build compiled plain and through cargo gc, from the `Compiling` lines of their logs, and fails
@@ -56,8 +78,8 @@ if any step differs.
 overhead numbers, with their provenance.
 
 Results before `schemaVersion` 2 have no `commits`, `changes`, `incrementalBytes` or
-`stoppedEarly`; they were all `--commits lockfile` runs. Before 3 they have no `dir` or per-step
-`rustc`, and count units in the split layout only.
+`stoppedEarly`; they were all `--commits lockfile` runs. Before 3 they have no `dir` or
+per-step `rustc`, and count units in the split layout only.
 
 **Caveats.**
 
