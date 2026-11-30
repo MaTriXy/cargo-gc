@@ -40,8 +40,7 @@ cargo install --git https://github.com/leostera/cargo-gc --locked
 ```
 
 Release archives with SHA-256 sums are on the
-[releases page](https://github.com/leostera/cargo-gc/releases). The `cargo-gc` name on
-crates.io belongs to an unrelated placeholder, so `cargo install cargo-gc` is not it.
+[releases page](https://github.com/leostera/cargo-gc/releases).
 
 ## How much it saves
 

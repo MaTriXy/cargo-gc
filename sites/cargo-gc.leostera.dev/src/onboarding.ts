@@ -54,7 +54,7 @@ cargo gc --version
 
 To upgrade, run \`brew upgrade leostera/cargo-gc/cargo-gc\`, \`scoop update cargo-gc\`, or the Cargo command again with \`--force\`. Keep only one installed, so they do not shadow each other on PATH.
 
-Do not run \`cargo install cargo-gc\`: that name on crates.io is held by an unrelated placeholder. Release archives with SHA-256 sums are at ${RELEASES}; do not invent a curl-to-shell installer.
+Release archives with SHA-256 sums are at ${RELEASES}; do not invent a curl-to-shell installer.
 
 ## Set up
 

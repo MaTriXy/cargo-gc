@@ -9,8 +9,7 @@ readme.workspace = true
 repository.workspace = true
 keywords = ["cargo", "gc", "target", "build", "cache"]
 categories = ["development-tools::cargo-plugins"]
-# The crates.io name `cargo-gc` is held by a placeholder; publishing needs a new name.
-publish = false
+publish = true
 
 [dependencies]
 serde = { version = "1.0.229", features = ["derive"] }

@@ -113,4 +113,3 @@ reads the fingerprint of every unit. Any build that compiles something hides it.
   for `--keep` generations loses its cache, and compiles once from scratch when next edited.
   rustc's cache names cannot be traced to units, so a crate keeps as many caches as it has
   units left, the newest: when two crates share a name, a wrong guess costs the same.
-- The `cargo-gc` name on crates.io is held by a placeholder, so install from Git.

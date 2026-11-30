@@ -19,8 +19,7 @@ Read AGENTS.md, .github/workflows/{ci,release}.yml and scripts/ before acting.
   on, never patch versions; Cargo.toml holds `X.Y.0`, and `cargo-gc --version` prints `X.Y`.
 - Work in the real main clone (`~/Developer/github.com/leostera/cargo-gc/main`), clean and
   equal to fresh origin/main. Ship what is on main; do not invent fixes.
-- `gh release list` and `git tag -l` must not have the tag yet. crates.io is not a channel:
-  the `cargo-gc` name there is held by a placeholder, and the crate has `publish = false`.
+- `gh release list` and `git tag -l` must not have the tag yet. crates.io is not a release channel yet.
 - The `release` environment on GitHub must still require a reviewer.
 
 ## 2. Prepare

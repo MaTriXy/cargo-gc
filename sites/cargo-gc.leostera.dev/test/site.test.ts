@@ -225,7 +225,6 @@ test('llms.txt tells an agent how to check, install, set up and use cargo-gc', a
   expect(text).toContain(installCommand);
   expect(text).toContain(brewTap);
   expect(text).toContain(brewInstall);
-  expect(text).toContain('Do not run `cargo install cargo-gc`');
   expect(text).toContain('cargo gc --unused --dry-run');
   expect(text).toContain('cargo gc +nightly build');
   expect(text).toContain('uses: leostera/cargo-gc@main');
