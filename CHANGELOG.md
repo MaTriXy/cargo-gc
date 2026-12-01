@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## [0.2] — 2026-12-01
+
+- `cargo gc run`, `test` and `bench` collect only directories Cargo builds into. A program
+  they start writes to the same stderr as Cargo's log, so a line it printed in that log's
+  format made cargo-gc collect whatever directory it named, without any lock
+  ([#1](https://github.com/leostera/cargo-gc/issues/1), reported by @cantoramann).
+- cargo-gc is published on crates.io.
+
 ## [0.1] — 2026-11-28
 
 The first version.
