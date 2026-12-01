@@ -93,6 +93,10 @@ pub struct Report {
 /// Every artifact written since the previous run looked counts as used too: that covers
 /// builds that did not go through cargo-gc, as far as they rebuilt something.
 pub fn collect_profile(profile: &Path, run: Option<&RunEvidence>, settings: Settings) -> io::Result<Report> {
+    // Anything unknown is left alone: only a directory Cargo builds into is collected.
+    if !layout::is_profile_dir(profile) {
+        return Err(io::Error::other(format!("{} is not a directory Cargo builds into", profile.display())));
+    }
     let gc_dir = GcDir::of(profile);
     if settings.dry_run {
         return dry_run(profile, &gc_dir, run, settings.retention);
@@ -598,6 +602,16 @@ mod tests {
         let names: BTreeSet<String> = current.packages.unwrap().into_iter().map(|p| p.name).collect();
         assert_eq!(names, BTreeSet::from(["itoa".to_owned(), "memchr".to_owned()]));
         assert_eq!(current.rustc, Some(BTreeSet::from([7, 8])));
+    }
+
+    #[test]
+    fn a_directory_cargo_does_not_build_into_is_not_collected() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::create_dir_all(dir.path().join("incremental/notes-2024")).unwrap();
+        let settings = Settings { retention: Retention::default(), dry_run: false };
+        assert!(collect_profile(dir.path(), None, settings).is_err());
+        assert!(dir.path().join("incremental/notes-2024").is_dir());
+        assert!(!dir.path().join(".cargo-gc").exists());
     }
 
     #[test]

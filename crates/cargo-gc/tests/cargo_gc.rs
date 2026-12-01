@@ -548,3 +548,27 @@ fn a_dependency_bump_collects_what_was_built_from_the_old_version() {
     assert_eq!(run.stdout(), "1\n");
     assert!(!run.stderr().contains("Compiling"), "collecting made Cargo rebuild:\n{}", run.stderr());
 }
+
+/// Programs `cargo gc run` and `cargo gc test` start write to the stderr Cargo's log is read
+/// from, so a line one prints can name any directory: only Cargo's own are collected (#1).
+#[test]
+fn a_directory_a_program_names_in_its_output_is_left_alone() {
+    let project = Project::new();
+    let elsewhere = project.path().join("elsewhere");
+    project.write("elsewhere/incremental/notes-2024/draft.md", "draft\n");
+    project.write("elsewhere/build/thesis/fedcba9876543210/chapter2.tex", "two\n");
+    let fingerprint = elsewhere.join("build/thesis/0123456789abcdef/fingerprint/lib-thesis");
+    project.write(
+        "app/src/main.rs",
+        &format!(
+            "fn main() {{\n    eprintln!(\"   0.1s DEBUG prepare_target{{{{force=false}}}}: cargo::compiler::fingerprint: fingerprint at: {{}}\", {:?});\n}}\n",
+            fingerprint.display().to_string()
+        ),
+    );
+    let run = project.cargo_gc(&["--unused", "run", "-p", "app"]).ok();
+    assert!(!run.stderr().contains("warning: cargo-gc"), "{}", run.stderr());
+    assert!(elsewhere.join("incremental/notes-2024/draft.md").is_file());
+    assert!(elsewhere.join("build/thesis/fedcba9876543210/chapter2.tex").is_file());
+    assert!(!elsewhere.join(".cargo-gc").exists());
+    assert!(project.profile().join(".cargo-gc").is_dir(), "the build directory is still collected");
+}

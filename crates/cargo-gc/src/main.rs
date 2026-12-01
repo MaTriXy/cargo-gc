@@ -122,6 +122,11 @@ fn collect_used(run: &CargoRun, command: &[OsString], settings: Settings, printe
         }
     }
     for (profile, used) in used_by_profile {
+        // The programs `cargo run` and `cargo test` start write to the stderr Cargo logs to, so a
+        // logged path names a profile directory only if Cargo builds there, as its lock shows.
+        if !layout::is_profile_dir(&profile) {
+            continue;
+        }
         let used_packages = used
             .iter()
             .filter_map(|artifact| match artifact {
