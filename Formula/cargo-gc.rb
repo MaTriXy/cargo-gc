@@ -1,7 +1,7 @@
 class CargoGc < Formula
   desc "Generational garbage collection for Cargo build directories"
   homepage "https://cargo-gc.leostera.dev"
-  version "0.1"
+  version "0.2"
   license "MIT"
   head "https://github.com/leostera/cargo-gc.git", branch: "main"
 
@@ -9,23 +9,23 @@ class CargoGc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-aarch64-apple-darwin.tar.gz"
-      sha256 "af96596951d1bb49a0c140caf29be11f61b1f2d89c75faf77d9556e9b74a4594"
+      url "https://github.com/leostera/cargo-gc/releases/download/v0.2/cargo-gc-v0.2-aarch64-apple-darwin.tar.gz"
+      sha256 "1dd6e44687254c6e2d8581faaf655de76583465ad520135109809e73be99a846"
     end
     on_intel do
-      url "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-x86_64-apple-darwin.tar.gz"
-      sha256 "6320eb9eedaff27b1ce4772da9b87c6898f05e4f6895959309ac9a238f3172fe"
+      url "https://github.com/leostera/cargo-gc/releases/download/v0.2/cargo-gc-v0.2-x86_64-apple-darwin.tar.gz"
+      sha256 "c37b356b112004f19a7702e4db724e8a37aa9698d78987f9dfffd330d807efac"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "29476ae8128827cda3e3a3ed9b46bbe482966ecdd8d7eaf2543f54d88a3db260"
+      url "https://github.com/leostera/cargo-gc/releases/download/v0.2/cargo-gc-v0.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d9c54f01095e39195173db70d97e792545a8d4745d30e80aabde33f2aa486601"
     end
     on_arm do
-      url "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "74291a050e0d2c258eebed7979b80e0d65b6f6684ff7cb03b6650f5a85ed1470"
+      url "https://github.com/leostera/cargo-gc/releases/download/v0.2/cargo-gc-v0.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "4b7e766d5e603efb5bfa274ba4c5f67b3b9b531c48930899b173930fe349178c"
     end
   end
 

@@ -1,5 +1,5 @@
 {
-    "version": "0.1",
+    "version": "0.2",
     "description": "Generational garbage collection for Cargo build directories",
     "homepage": "https://cargo-gc.leostera.dev",
     "license": "MIT",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/leostera/cargo-gc/releases/download/v0.1/cargo-gc-v0.1-x86_64-pc-windows-msvc.zip",
-            "hash": "38ccb1ade65ba7f39e1538358c5346f8815cdb8bee2835e8c186083ceb7976a9"
+            "url": "https://github.com/leostera/cargo-gc/releases/download/v0.2/cargo-gc-v0.2-x86_64-pc-windows-msvc.zip",
+            "hash": "f7ae458ec2d38b7cdffcf0423ebbf03fd5fc3b0c003bb66ce717c3818850aac9"
         }
     },
     "bin": "cargo-gc.exe"
